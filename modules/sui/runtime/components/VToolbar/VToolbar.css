@@ -1,0 +1,16 @@
+.v-toolbar {
+  transition: 0.2s var(--v-ease-in-out);
+  transition-property: height, width, transform, max-width, left, right, top,
+    bottom, box-shadow;
+}
+
+.v-toolbar--absolute {
+  position: absolute;
+}
+
+.v-toolbar__image {
+  position: absolute;
+  display: flex;
+  opacity: var(--v-toolbar-image-opacity, 1);
+  transition-property: opacity;
+}

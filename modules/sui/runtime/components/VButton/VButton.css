@@ -1,0 +1,50 @@
+:root {
+  --v-button-disabled-opacity: 0.26;
+}
+
+.v-button {
+  transition-property: box-shadow, transform, opacity, background;
+  transition-duration: 0.28s;
+  transition-timing-function: var(--v-ease-in-out);
+  user-select: none;
+  vertical-align: middle;
+}
+
+.v-button--block {
+  display: flex;
+  flex: 1 0 auto;
+  min-width: 100%;
+}
+
+.v-button--disabled {
+  pointer-events: none;
+  opacity: var(--v-button-disabled-opacity);
+}
+
+.v-button--disabled:hover {
+  opacity: var(--v-button-disabled-opacity);
+}
+
+.v-button--loading {
+  pointer-events: none;
+}
+
+.v-button--loading .v-button__content {
+  opacity: 0;
+}
+
+.v-button--stacked .v-button__content {
+  flex-direction: column;
+}
+
+.v-button__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform, opacity 0.2s ease-in-out;
+  white-space: nowrap;
+}
+
+.v-button--stacked .v-button__content {
+  white-space: normal;
+}

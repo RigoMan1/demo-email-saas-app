@@ -1,0 +1,14 @@
+.v-footer {
+  position: relative;
+  transition: 0.2s var(--v-ease-in-out);
+  transition-property: height, width, transform, max-width, left, right, top,
+    bottom;
+}
+
+.v-footer--fixed {
+  position: fixed;
+}
+
+.v-footer--absolute {
+  position: absolute;
+}

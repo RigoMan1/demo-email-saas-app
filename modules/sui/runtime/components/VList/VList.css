@@ -1,0 +1,29 @@
+.v-list {
+  overflow: auto;
+  position: relative;
+  outline: none;
+}
+
+.v-list--disabled {
+  pointer-events: none;
+  user-select: none;
+}
+
+.v-list-subheader {
+  background: inherit;
+  transition: 0.2s min-height cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.v-list-subheader__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v-list-subheader--sticky {
+  background: inherit;
+  left: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}

@@ -1,0 +1,5 @@
+.v-item-group {
+  flex: 0 1 auto;
+  position: relative;
+  transition: 0.2s var(--v-ease-in-out);
+}

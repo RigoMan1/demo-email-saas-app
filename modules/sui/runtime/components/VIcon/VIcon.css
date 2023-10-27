@@ -1,0 +1,59 @@
+:root {
+  --v-icon-size-multiplier: 1;
+}
+
+.v-icon {
+  align-items: center;
+  display: inline-flex;
+  font-feature-settings: 'liga';
+  height: 1rem;
+  justify-content: center;
+  letter-spacing: normal;
+  line-height: 1;
+  position: relative;
+  text-indent: 0;
+  text-align: center;
+  user-select: none;
+  vertical-align: middle;
+  width: 1rem;
+  min-width: 1rem;
+}
+
+.v-icon--clickable {
+  cursor: pointer;
+}
+
+.v-icon--size-xs {
+  --size: calc(var(--v-icon-size-multiplier) * 1rem);
+  font-size: var(--size);
+  height: var(--size);
+  width: var(--size);
+}
+
+.v-icon--size-sm {
+  --size: calc(var(--v-icon-size-multiplier) * 1.25rem);
+  font-size: var(--size);
+  height: var(--size);
+  width: var(--size);
+}
+
+.v-icon--size-base {
+  --size: calc(var(--v-icon-size-multiplier) * 1.5rem);
+  font-size: var(--size);
+  height: var(--size);
+  width: var(--size);
+}
+
+.v-icon--size-lg {
+  --size: calc(var(--v-icon-size-multiplier) * 1.75rem);
+  font-size: var(--size);
+  height: var(--size);
+  width: var(--size);
+}
+
+.v-icon--size-xl {
+  --size: calc(var(--v-icon-size-multiplier) * 2rem);
+  font-size: var(--size);
+  height: var(--size);
+  width: var(--size);
+}
