@@ -7,6 +7,8 @@ import type { PropType } from 'vue'
 import type { MaybeRef } from '../util'
 
 export const allowedColors = [
+  'listcleanser',
+
   'primary',
   'secondary',
 

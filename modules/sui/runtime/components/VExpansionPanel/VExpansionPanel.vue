@@ -10,7 +10,8 @@ import { useGroupItem } from '../../composables/group';
 import { makeVExpansionPanelProps } from './props';
 
 // Utilities
-import { provide, SlotsType } from 'vue';
+import { provide } from 'vue';
+import type { SlotsType } from 'vue';
 
 export default defineComponent({
   name: 'VExpansionPanel',

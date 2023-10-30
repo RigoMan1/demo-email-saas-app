@@ -5,6 +5,8 @@
   "singleQuote": true,
   "singleAttributePerLine": true,
   "bracketSameLine": false,
+  "htmlWhitespaceSensitivity": "ignore",
+  "parser": "vue",
   "plugins": [
     "prettier-plugin-tailwindcss"
   ]

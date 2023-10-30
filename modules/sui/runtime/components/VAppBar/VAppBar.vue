@@ -1,5 +1,6 @@
 <script lang="ts">
-import { computed, toRef, ref, shallowRef, watchEffect, SlotsType } from 'vue';
+import { computed, toRef, ref, shallowRef, watchEffect } from 'vue';
+import type { SlotsType } from 'vue';
 
 // Composables
 import { useProxiedModel } from '../../composables/proxiedModel';

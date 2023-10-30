@@ -1,6 +1,8 @@
 :root {
   --v-divider-opacity: 1;
   --v-divider-vertical-border-width: 0 thin 0 0;
+  --v-divider-color: #d0d5dd;
+  --v-divider-text-color: #6c7789;
 }
 
 .v-divider {
@@ -10,6 +12,7 @@
   max-height: 0px;
   opacity: var(--v-divider-opacity);
   transition: inherit;
+  border-color: var(--v-divider-color);
 }
 
 .v-divider--vertical {
@@ -22,4 +25,28 @@
   max-width: 0px;
   vertical-align: text-bottom;
   width: 0px;
+}
+
+.v-divider--text {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.v-divider--text::before,
+.v-divider--text::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--v-divider-color);
+}
+
+.v-divider--text:not(:empty)::before {
+  margin-right: 0.5em;
+}
+
+.v-divider--text:not(:empty)::after {
+  margin-left: 0.5em;
 }

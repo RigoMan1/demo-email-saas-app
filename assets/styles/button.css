@@ -1,0 +1,190 @@
+:root {
+  --button-disabled-opacity: 1 !important;
+
+  --color-listcleanser-500: #369350;
+  --color-listcleanser-300: #7ec736;
+
+  --color-brand-700: theme('colors.primary.700');
+  --color-brand-600: theme('colors.primary.600');
+  --color-brand-500: #8a6be0;
+
+  --gradient-primary: linear-gradient(
+    86deg,
+    var(--color-listcleanser-500) 15.29%,
+    var(--color-listcleanser-300) 58.19%
+  );
+}
+
+@tailwind utilities;
+@layer utilities {
+  .bg-brand-700 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(105, 65, 198, var(--tw-bg-opacity));
+  }
+
+  .border-brand-700 {
+    --tw-border-opacity: 1;
+    border-color: rgba(105, 65, 198, var(--tw-border-opacity));
+  }
+
+  .text-brand-700 {
+    --tw-text-opacity: 1;
+    color: rgba(105, 65, 198, var(--tw-text-opacity));
+  }
+
+  .bg-brand-600 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(127, 86, 217, var(--tw-bg-opacity));
+  }
+
+  .border-brand-600 {
+    --tw-border-opacity: 1;
+    border-color: rgba(127, 86, 217, var(--tw-border-opacity));
+  }
+
+  .text-brand-600 {
+    --tw-text-opacity: 1;
+    color: rgba(127, 86, 217, var(--tw-text-opacity));
+  }
+
+  .bg-brand-500 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(138, 107, 224, var(--tw-bg-opacity));
+  }
+
+  .border-brand-500 {
+    --tw-border-opacity: 1;
+    border-color: rgba(138, 107, 224, var(--tw-border-opacity));
+  }
+
+  .text-brand-500 {
+    --tw-text-opacity: 1;
+    color: rgba(138, 107, 224, var(--tw-text-opacity));
+  }
+}
+
+.v-button {
+  @apply cursor-pointer whitespace-nowrap capitalize;
+  /* @apply outline-none focus-visible:ring-2 focus-visible:ring-slate-300; */
+  transition-duration: 0.2s !important;
+  /* v-button__content */
+  @apply inline-flex items-center justify-center gap-3 font-medium;
+}
+
+/* variants */
+.v-button--variant-filled {
+  @apply !text-white;
+}
+
+.v-button--variant-outlined {
+  --tw-bg-opacity: 0 !important;
+  border: 1px solid;
+}
+
+.v-button--variant-outlined:hover {
+  --tw-bg-opacity: 0.08 !important;
+}
+
+.v-button--variant-tonal {
+  --tw-bg-opacity: 0.1 !important;
+}
+
+.v-button--variant-text {
+  --tw-bg-opacity: 0 !important;
+}
+
+.v-button--variant-text:hover {
+  --tw-bg-opacity: 0.2 !important;
+}
+
+.v-button--variant-link {
+  background-color: transparent !important;
+}
+
+/* colors */
+
+.v-button--color-listcleanser.v-button--variant-filled {
+  @apply text-white;
+  background: var(--gradient-primary);
+  background-size: 200%;
+}
+
+.v-button--color-listcleanser.v-button--variant-text {
+  @apply text-[#369350];
+}
+
+.v-button--color-listcleanser:hover {
+  background-position: 28% 0;
+}
+
+.v-button--color-primary {
+  @apply bg-brand-500 border-brand-500 text-brand-500;
+  @apply hover:bg-brand-600 hover:border-brand-600;
+}
+
+.v-button--color-success {
+  @apply border-green-500 bg-green-500 text-green-500;
+  @apply hover:border-green-600 hover:bg-green-600;
+}
+
+.v-button--color-warning {
+  @apply border-yellow-500 bg-yellow-500 text-yellow-500;
+  @apply hover:border-yellow-600 hover:bg-yellow-600;
+}
+
+.v-button--color-error {
+  @apply border-[#FF4F4F] bg-[#FF4F4F] text-[#FF4F4F];
+  @apply hover:border-red-600 hover:bg-red-600;
+}
+
+.v-button--color-info {
+  @apply border-blue-500 bg-blue-500 text-blue-500;
+  @apply hover:border-blue-600 hover:bg-blue-600;
+}
+
+.v-button--color-light {
+  @apply border-gray-300 bg-gray-400 text-[#344054];
+  @apply hover:border-gray-400 hover:bg-gray-400;
+}
+
+.v-button--color-dark {
+  @apply border-gray-800 bg-gray-800 text-gray-800;
+  @apply hover:border-gray-900 hover:bg-gray-900;
+}
+
+/* sizes */
+
+.v-button--size-sm {
+  @apply h-10 rounded-md px-4;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem; /* 142.857% */
+}
+
+.v-button--size-base {
+  @apply h-11 rounded-lg px-[1.12rem];
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5rem; /* 150% */
+}
+
+.v-button--size-lg {
+  @apply h-12 rounded-lg px-5;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 160%; /* 1.6rem */
+}
+
+.v-button--size-xl {
+  @apply h-14 rounded-full px-10;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 160%; /* 2rem */
+}
+
+/* states */
+.v-button--disabled {
+  @apply cursor-not-allowed border-gray-500 bg-gray-500 text-gray-500 opacity-50;
+}

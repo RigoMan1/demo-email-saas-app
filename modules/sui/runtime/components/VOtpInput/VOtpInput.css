@@ -1,0 +1,65 @@
+:root {
+  --otp-input-content-gap: 0.5rem;
+  --otp-input-content-height: 64px;
+  --otp-input-content-padding: 0.5rem;
+  --otp-input-divider-margin: 0 8px;
+}
+
+.v-otp-input {
+  border-radius: 4px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.v-otp-input .v-field {
+  height: 100%;
+}
+
+.v-otp-input__divider {
+  margin: var(--otp-input-divider-margin);
+}
+
+.v-otp-input__content {
+  align-items: center;
+  display: flex;
+  gap: var(--otp-input-content-gap);
+  height: var(--otp-input-content-height);
+  padding: var(--otp-input-content-padding);
+  justify-content: center;
+  position: relative;
+  border-radius: inherit;
+}
+
+.v-otp-input__field {
+  color: inherit;
+
+  height: 100%;
+  outline: none;
+  text-align: center;
+  width: 100%;
+}
+
+.v-otp-input__field[type='number']::-webkit-outer-spin-button,
+.v-otp-input__field[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.v-otp-input__field[type='number'] {
+  -moz-appearance: textfield;
+}
+
+.v-otp-input__loader {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.v-otp-input--disabled {
+  opacity: var(--v-opacity-disabled);
+  pointer-events: none;
+}

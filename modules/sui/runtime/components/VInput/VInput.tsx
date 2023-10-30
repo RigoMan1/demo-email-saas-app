@@ -21,6 +21,7 @@ export interface VInputSlot {
 export type VInputSlots = {
   default: VInputSlot;
   label: VInputSlot;
+  labelHint: VInputSlot;
   prepend: VInputSlot;
   append: VInputSlot;
   details: VInputSlot;
@@ -100,6 +101,8 @@ export const VInput = genericComponent<VInputSlots>()({
           {hasLabel && (
             <div class="v-input__label">
               <v-label>{slots.label?.(slotProps.value) || props.label}</v-label>
+
+              {slots.labelHint?.(slotProps.value)}
             </div>
           )}
 

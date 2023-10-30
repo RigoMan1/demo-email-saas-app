@@ -42,6 +42,8 @@
 .v-input__label {
   grid-area: label;
   margin-bottom: var(--v-input-vertical-spacing);
+  display: flex;
+  justify-content: space-between;
 }
 
 .v-input--horizontal .v-input__prepend {

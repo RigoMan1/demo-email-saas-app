@@ -1,0 +1,22 @@
+@import './button.css';
+@import './typography.css';
+@import './form.css';
+
+.bd,
+[bd] {
+  border: 1px solid magenta;
+}
+
+body {
+  /* background-color: #f4f6f9; */
+}
+
+a,
+button,
+input,
+select,
+textarea,
+[tabindex] {
+  @apply outline-primary-600;
+  outline-offset: 2px;
+}

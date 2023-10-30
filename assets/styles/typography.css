@@ -1,0 +1,68 @@
+@import url('https://rsms.me/inter/inter.css');
+
+html {
+  font-family: 'Inter', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #101828;
+}
+
+p,
+span,
+div {
+  color: #667085;
+}
+
+.v-heading-1 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 130%; /* 2.6rem */
+}
+
+.v-heading-2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25rem; /* 100% */
+}
+
+.v-heading-3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.875rem; /* 166.667% */
+}
+
+.v-subtitle-1 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 120%; /* 1.2rem */
+}
+
+.v-subtitle-2 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem; /* 142.857% */
+}
+
+.v-body-1 {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5rem; /* 150% */
+}
+
+.v-body-2 {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 140%; /* 1.225rem */
+}
+
+.v-caption {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.0625rem;
+}

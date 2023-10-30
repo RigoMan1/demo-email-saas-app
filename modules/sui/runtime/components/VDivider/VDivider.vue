@@ -15,6 +15,7 @@ export const makeVDividerProps = propsFactory(
     length: [Number, String],
     thickness: [Number, String],
     vertical: Boolean,
+    text: String,
   },
   'VDivider'
 );
@@ -42,19 +43,25 @@ export default defineComponent({
       return styles;
     });
 
+    const tag = computed(() => (props.text ? 'span' : 'hr'));
+
     return {
       dividerStyles,
       attrs,
+
+      tag,
     };
   },
 });
 </script>
 
 <template>
-  <hr
+  <component
+    :is="tag"
     class="v-divider"
     :class="{
       'v-divider--vertical': vertical,
+      'v-divider--text': text,
     }"
     :style="dividerStyles"
     :aria-orientation="
@@ -65,5 +72,7 @@ export default defineComponent({
         : undefined
     "
     :role="`${attrs.role || 'separator'}`"
-  />
+  >
+    {{ text }}
+  </component>
 </template>

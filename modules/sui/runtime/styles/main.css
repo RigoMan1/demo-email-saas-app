@@ -25,7 +25,9 @@
 @import '../components/VInput/VInput.css';
 @import '../components/VSwitch/VSwitch.css';
 @import '../components/VSelectionControl/VSelectionControl.css';
+@import '../components/VOtpInput/VOtpInput.css';
 
+/* Other */
 @import '../components/VDialog/VDialog.css';
 @import '../components/VProgressCircular/VProgressCircular.css';
 @import '../components/VProgressLinear/VProgressLinear.css';
