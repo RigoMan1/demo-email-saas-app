@@ -39,9 +39,8 @@ export default defineNuxtConfig({
     exposeConfig: true,
     configPath: './tailwind.config.ts',
   },
-
   build: {
-    transpile: ['vue-clerk'],
+    transpile: ['vue-clerk', '@clerk/clerk-js'],
   },
   runtimeConfig: {
     public: {
