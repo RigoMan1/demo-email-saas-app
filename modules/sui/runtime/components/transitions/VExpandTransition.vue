@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { PropType, camelize } from 'vue';
+import { camelize } from 'vue';
+import type { PropType } from 'vue';
 
 interface HTMLExpandElement extends HTMLElement {
   _parent?: (Node & ParentNode & HTMLElement) | null;

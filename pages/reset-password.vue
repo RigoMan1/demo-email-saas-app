@@ -2,7 +2,9 @@
 import { string, object } from 'yup';
 import { useSignIn } from 'vue-clerk';
 
-const { signIn } = useSignIn();
+const clerkError = ref<string | null>(null);
+
+const { signIn, setActive } = useSignIn();
 
 const steps = reactive({
   firstFactor: false,
@@ -16,7 +18,6 @@ const emailSchema = object({
 
 const create = async (email: string) => {
   try {
-    console.log('create');
     const result = await signIn.value?.create({
       strategy: 'reset_password_email_code',
       identifier: email,
@@ -26,7 +27,7 @@ const create = async (email: string) => {
       steps.firstFactor = true;
     }
   } catch (error: any) {
-    console.error(error.errors[0].longMessage);
+    clerkError.value = error.errors[0].longMessage;
   }
 };
 
@@ -46,7 +47,7 @@ const verify = async (code: string) => {
       steps.needsNewPassword = true;
     }
   } catch (error: any) {
-    console.error(error.errors[0].longMessage);
+    clerkError.value = error.errors[0].longMessage;
   }
 };
 
@@ -54,20 +55,23 @@ const pwSchema = object({
   password: string().required().min(6),
 });
 
+const loading = ref(false);
 const reset = async (password: string) => {
   try {
     const result = await signIn.value?.resetPassword({
       password,
+      signOutOfOtherSessions: true,
     });
+    loading.value = true;
 
-    if (result) {
-      console.log('pw reset', result);
-
+    if (result?.status === 'complete') {
+      await setActive.value!({ session: result.createdSessionId });
       steps.needsNewPassword = false;
       steps.complete = true;
+      loading.value = false;
     }
   } catch (error: any) {
-    console.error(error.errors[0].longMessage);
+    clerkError.value = error.errors[0].longMessage;
   }
 };
 </script>
@@ -75,6 +79,12 @@ const reset = async (password: string) => {
 <template>
   <div>
     <div class="gradient-bg h-[700px]">
+      <VBanner
+        v-if="clerkError"
+        color="error"
+        :text="clerkError"
+      />
+
       <div class="p-8">
         <AppLogo light />
       </div>
@@ -126,7 +136,6 @@ const reset = async (password: string) => {
           <VeeForm
             v-slot="{ values, handleSubmit }"
             :validation-schema="codeSchema"
-            class="text-center"
           >
             <VeeOtpField
               name="code"
@@ -140,16 +149,19 @@ const reset = async (password: string) => {
             >
               Reset password
             </v-button>
+          </VeeForm>
 
+          <!-- <div class="text-center">
             <v-button
               variant="text"
               size="sm"
               color="listcleanser"
               class="mt-8"
+              @click.prevent="create"
             >
               send new code
             </v-button>
-          </VeeForm>
+          </div> -->
         </template>
 
         <template v-else-if="steps.needsNewPassword">
@@ -173,6 +185,7 @@ const reset = async (password: string) => {
             />
 
             <v-button
+              :loading="loading"
               color="listcleanser"
               block
               @click.prevent="handleSubmit(() => reset(values.password))"
@@ -185,15 +198,14 @@ const reset = async (password: string) => {
           <v-heading-1>Reset Password</v-heading-1>
 
           <v-text class="mt-2">
-            Your password has been reset. You can now sign in with your new
-            password.
+            Your password has been reset. Continue to dashboard.
           </v-text>
 
           <nuxt-link
-            to="sign-in"
+            to="/"
             class="mt-8 block text-center font-semibold text-[#369350]"
           >
-            Sign in
+            Continue
           </nuxt-link>
         </template>
       </div>

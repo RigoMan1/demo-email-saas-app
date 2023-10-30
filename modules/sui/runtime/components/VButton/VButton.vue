@@ -25,6 +25,22 @@ const { colorClasses } = useColor(props);
 const component = computed(() =>
   props.to || props.href ? resolveComponent('NuxtLink') : props.tag
 );
+
+const buttonClasses = computed(() => {
+  if (props.unstyled) return '';
+  return [
+    'v-button',
+    {
+      'v-button--block': props.block,
+      'v-button--disabled': props.disabled,
+      'v-button--stacked': props.stacked,
+      'v-button--loading': props.loading,
+    },
+    variantClasses.value,
+    colorClasses.value,
+    sizeClasses.value,
+  ];
+});
 </script>
 
 <template>
@@ -37,23 +53,10 @@ const component = computed(() =>
     :active-class="activeClass"
     :exact-active-class="exactActiveClass"
     :aria-current-value="ariaCurrentValue"
-    :class="[
-      'v-button',
-      {
-        'v-button--block': props.block,
-        'v-button--disabled': props.disabled,
-        'v-button--stacked': props.stacked,
-        'v-button--loading': props.loading,
-      },
-      variantClasses,
-      colorClasses,
-      sizeClasses,
-    ]"
+    :class="buttonClasses"
     :style="[locationStyles, sizeStyles]"
     :disabled="props.disabled || undefined"
   >
-    <!-- <span class="v-button__content" bd> -->
-    <slot></slot>
-    <!-- </span> -->
+    <slot />
   </component>
 </template>

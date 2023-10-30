@@ -1,5 +1,5 @@
 import { propsFactory } from '../../util/propsFactory'
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 
 import { makeLocationStrategyProps } from './locationStrategies';
 import { makeTransitionProps } from '../../composables/transition';

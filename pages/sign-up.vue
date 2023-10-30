@@ -5,13 +5,19 @@ import { useSignUp } from 'vue-clerk';
 const { handleSubmit } = useForm({
   validationSchema: {
     email: string().required().email(),
-    password: string().required().min(6),
-    // .matches(
-    //   /.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?].*/,
-    //   'Password must include a special character'
-    // ),
+    password: string()
+      .required()
+      .min(8)
+      .max(50)
+      .matches(
+        /.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?].*/,
+        'Password must include a special character'
+      )
+      .matches(/.*[0-9].*/, 'Password must include a number'),
   },
 });
+
+const clerkError = ref<string | null>(null);
 
 const { signUp, setActive } = useSignUp();
 
@@ -31,7 +37,7 @@ const signUpWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
       navigateTo('/');
     }
   } catch (error: any) {
-    console.error(error.errors[0].longMessage);
+    clerkError.value = error.errors[0].longMessage;
   }
 });
 
@@ -43,34 +49,19 @@ async function signUpWith(strategy: any) {
       redirectUrlComplete: '/',
     });
   } catch (error: any) {
-    console.error(error.errors[0].longMessage);
+    clerkError.value = error.errors[0].longMessage;
   }
 }
-
-const features = [
-  {
-    title: '99% Deliverability Guarantee',
-    icon: 'security-check.png',
-    description:
-      'Our 20+ point email verification engine is battle-tested and engineered to give you the most accurate and reliable results.',
-  },
-  {
-    title: 'Private and secure',
-    icon: 'lock-sync.png',
-    description: `Our system's data is stored in ISO 27001 and SOC 2 certified facilities, and all data is transmitted with 256-bit TLS encryption.`,
-  },
-  {
-    title: 'Top-notch support',
-    icon: 'message-multiple.png',
-    description:
-      'Our customer support team is always ready to help and answer your questions quickly.',
-  },
-];
 </script>
 
 <template>
   <div class="flex h-screen">
     <div class="w-full lg:w-1/2">
+      <VBanner
+        v-if="clerkError"
+        color="error"
+        :text="clerkError"
+      />
       <div class="p-8">
         <AppLogo />
       </div>
@@ -80,7 +71,9 @@ const features = [
 
         <v-text class="mt-2">
           <span>and receive</span>
-          <span class="font-semibold text-[#369350]">500 free credits</span>
+          <span class="ml-1 font-semibold text-[#369350]">
+            500 free credits
+          </span>
         </v-text>
 
         <v-grid class="mt-10">
@@ -172,7 +165,25 @@ const features = [
 
       <div class="relative mt-16 max-w-[500px]">
         <div
-          v-for="feature in features"
+          v-for="feature in [
+            {
+              title: '99% Deliverability Guarantee',
+              icon: 'security-check.png',
+              description:
+                'Our 20+ point email verification engine is battle-tested and engineered to give you the most accurate and reliable results.',
+            },
+            {
+              title: 'Private and secure',
+              icon: 'lock-sync.png',
+              description: `Our system's data is stored in ISO 27001 and SOC 2 certified facilities, and all data is transmitted with 256-bit TLS encryption.`,
+            },
+            {
+              title: 'Top-notch support',
+              icon: 'message-multiple.png',
+              description:
+                'Our customer support team is always ready to help and answer your questions quickly.',
+            },
+          ]"
           :key="feature.title"
           class="card-bg mt-6 rounded-xl p-6 pl-12"
         >

@@ -12,29 +12,16 @@
 }
 
 /* TEXT FIELD */
-.v-text-field-wrapper input {
-  @apply w-full rounded-md border-gray-300 px-16 py-2;
-}
-
-.v-text-field-prefix {
-  @apply absolute inset-y-0 left-0 flex items-center pl-3;
-}
-
-.v-text-field-suffix {
-  @apply absolute inset-y-0 right-0 flex items-center pr-3;
-}
-
 .v-label {
   @apply text-base font-medium leading-normal text-gray-700;
 }
 
 .v-text-field {
-  @apply inline-flex items-center justify-start gap-2 self-stretch rounded-lg border-2  bg-white px-3.5 py-2.5;
+  @apply inline-flex items-center justify-start gap-2 self-stretch rounded-lg border-2 bg-white px-3.5 py-2.5;
   @apply shrink grow basis-0 text-base font-normal leading-normal text-gray-500;
 }
 
 /* OTP INPUT */
-
 .v-otp-input__field {
   @apply rounded-md border border-gray-300 text-xl;
 }

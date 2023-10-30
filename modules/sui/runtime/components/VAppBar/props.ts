@@ -1,4 +1,4 @@
-import { PropType } from 'vue';
+import type { PropType } from 'vue';
 import { makeLayoutItemProps } from '../../composables/layout';
 import { makeScrollProps } from '../../composables/scroll';
 import { makeVToolbarProps } from '../VToolbar/props';

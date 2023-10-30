@@ -14,6 +14,7 @@ import { makeColorProps } from '../../composables/color';
 
 
 export const makeVButtonProps = propsFactory({
+  unstyled: Boolean,
   disabled: Boolean,
   block: Boolean,
   stacked: Boolean,

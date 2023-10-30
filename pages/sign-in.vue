@@ -5,15 +5,12 @@ import { useSignIn } from 'vue-clerk';
 const { handleSubmit } = useForm({
   validationSchema: {
     email: string().required().email(),
-    password: string().required().min(6),
-    // .matches(
-    //   /.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?].*/,
-    //   'Password must include a special character'
-    // ),
+    password: string().required(),
   },
 });
 
 const clerkError = ref<string | null>(null);
+
 const { signIn, setActive } = useSignIn();
 
 const signInWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
@@ -50,6 +47,12 @@ async function signInWith(strategy: any) {
 
 <template>
   <div>
+    <VBanner
+      v-if="clerkError"
+      color="error"
+      :text="clerkError"
+    />
+
     <div class="gradient-bg h-[700px]">
       <div class="p-8">
         <AppLogo light />

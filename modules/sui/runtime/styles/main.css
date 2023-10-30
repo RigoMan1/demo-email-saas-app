@@ -34,3 +34,6 @@
 
 @import '../components/VList/VList.css';
 @import '../components/VList/VListItem.css';
+
+@import '../components/VBanner/VBanner.css';
+@import '../components/VAvatar/VAvatar.css';

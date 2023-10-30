@@ -1,0 +1,45 @@
+.v-banner {
+  display: grid;
+  flex: 1 1;
+  grid-template-areas: 'prepend content actions';
+  grid-template-columns: max-content auto max-content;
+  grid-template-rows: max-content max-content;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.v-banner--sticky {
+  position: sticky;
+}
+
+.v-banner--sticky {
+  top: 0;
+}
+
+.v-banner__content {
+  align-items: center;
+  display: flex;
+  grid-area: content;
+}
+
+.v-banner__prepend {
+  align-self: center;
+  grid-area: prepend;
+  margin-inline-end: 24px;
+}
+
+.v-banner-actions {
+  align-self: flex-end;
+  display: flex;
+  flex: 0 1;
+  grid-area: actions;
+  justify-content: flex-end;
+}
+
+.v-banner-text {
+  width: 100%;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  overflow: hidden;
+}

@@ -1,7 +1,15 @@
 <script setup lang="ts">
+import { useClerk } from 'vue-clerk';
+
 definePageMeta({
   middleware: 'auth',
 });
+
+const { signOut } = useClerk();
+function handleSignOut() {
+  signOut();
+  navigateTo('/sign-in');
+}
 </script>
 
 <template>
@@ -16,7 +24,7 @@ definePageMeta({
         <div class="flex-1" />
 
         <div class="text-right">
-          <v-heading-2 class="text-white"> 0 </v-heading-2>
+          <v-heading-2 class="text-white">0</v-heading-2>
           <v-text
             tag="div"
             variant="body-2"
@@ -42,9 +50,106 @@ definePageMeta({
         </v-button>
 
         <!-- avatar -->
+        <v-menu :close-on-content-click="false">
+          <template #activator="{ props }">
+            <v-button
+              unstyled
+              class="ml-5 max-h-[4rem] rounded-full pr-2 text-white"
+              v-bind="props"
+            >
+              <v-avatar
+                size="lg"
+                class="bg-primary-600"
+              >
+                <!-- image="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=60&w=500&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cHJvZmlsZXxlbnwwfHwwfHx8MA%3D%3D" -->
+                <span class="text-h5">RA</span>
+              </v-avatar>
+
+              <v-icon
+                size="xs"
+                class="ml-1 text-white"
+                name="i-heroicons-chevron-down"
+              />
+            </v-button>
+          </template>
+          <template #menu>
+            <div class="w-[12.5rem]">
+              <div class="flex items-center py-2">
+                <v-button
+                  scale="3rem"
+                  class="mx-3 !rounded-full"
+                  variant="tonal"
+                >
+                  <v-avatar size="xl">RA</v-avatar>
+                </v-button>
+
+                <div>
+                  <v-text variant="subtitle-2">Rahul A</v-text>
+                  <v-text
+                    tag="div"
+                    variant="caption"
+                    class="text-[#9C99A4]"
+                  >
+                    Admin
+                  </v-text>
+                </div>
+
+                <v-button
+                  :size="null"
+                  variant="text"
+                  color="light"
+                  class="ml-auto mr-2 rounded"
+                >
+                  <v-icon name="i-heroicons-chevron-up-down" />
+                </v-button>
+              </div>
+
+              <v-divider />
+
+              <v-list>
+                <v-list-item
+                  v-for="item in [
+                    { title: 'Profile', icon: 'i-heroicons-solid-user' },
+                    {
+                      title: 'Settings',
+                      icon: 'i-heroicons-solid-question-mark-circle',
+                    },
+                  ]"
+                  :key="item.title"
+                  class="px-4 py-3 font-medium text-[#344054]"
+                >
+                  <template #prepend>
+                    <v-icon
+                      class="text-[#6C7789]"
+                      :name="item.icon"
+                    ></v-icon>
+                  </template>
+
+                  <span class="ml-4">{{ item.title }}</span>
+                </v-list-item>
+
+                <!-- <SignOutButton> -->
+                <v-list-item
+                  class="my-1 rounded px-4 py-2 font-medium text-[#344054]"
+                  @click="handleSignOut"
+                >
+                  <template #prepend>
+                    <v-icon
+                      class="text-[#6C7789]"
+                      name="i-heroicons-arrow-left-on-rectangle"
+                    ></v-icon>
+                  </template>
+
+                  <span class="ml-4">Logout</span>
+                </v-list-item>
+                <!-- </SignOutButton> -->
+              </v-list>
+            </div>
+          </template>
+        </v-menu>
       </div>
     </VAppBar>
-    <v-main> </v-main>
+    <v-main></v-main>
   </v-app>
 </template>
 

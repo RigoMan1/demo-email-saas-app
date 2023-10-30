@@ -8,14 +8,13 @@
   --color-brand-600: theme('colors.primary.600');
   --color-brand-500: #8a6be0;
 
-  --gradient-primary: linear-gradient(
-    86deg,
-    var(--color-listcleanser-500) 15.29%,
-    var(--color-listcleanser-300) 58.19%
-  );
+  --gradient-primary: linear-gradient(86deg,
+      var(--color-listcleanser-500) 15.29%,
+      var(--color-listcleanser-300) 58.19%);
 }
 
 @tailwind utilities;
+
 @layer utilities {
   .bg-brand-700 {
     --tw-bg-opacity: 1;
@@ -153,12 +152,21 @@
 }
 
 /* sizes */
+.v-button--size-xs {
+  @apply h-8 rounded px-2;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  /* 133.333% */
+}
+
 
 .v-button--size-sm {
   @apply h-10 rounded-md px-4;
   font-size: 0.875rem;
   font-weight: 600;
-  line-height: 1.25rem; /* 142.857% */
+  line-height: 1.25rem;
+  /* 142.857% */
 }
 
 .v-button--size-base {
@@ -166,7 +174,8 @@
   font-size: 1rem;
   font-style: normal;
   font-weight: 600;
-  line-height: 1.5rem; /* 150% */
+  line-height: 1.5rem;
+  /* 150% */
 }
 
 .v-button--size-lg {
@@ -174,14 +183,16 @@
   font-size: 1rem;
   font-style: normal;
   font-weight: 600;
-  line-height: 160%; /* 1.6rem */
+  line-height: 160%;
+  /* 1.6rem */
 }
 
 .v-button--size-xl {
   @apply h-14 rounded-full px-10;
   font-size: 1.25rem;
   font-weight: 600;
-  line-height: 160%; /* 2rem */
+  line-height: 160%;
+  /* 2rem */
 }
 
 /* states */

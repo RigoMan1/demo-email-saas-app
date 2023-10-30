@@ -9,9 +9,6 @@ defineProps({
     default: false,
   },
 });
-
-import { useSession, SignOutButton } from 'vue-clerk';
-const { isLoaded, session } = useSession();
 </script>
 
 <template>
@@ -33,10 +30,5 @@ const { isLoaded, session } = useSession();
         ListCleanser
       </div>
     </nuxt-link>
-
-    <SignOutButton
-      v-if="isLoaded && session"
-      class="v-button v-button--color-warning v-button--variant-filled v-button--size-base"
-    />
   </div>
 </template>
