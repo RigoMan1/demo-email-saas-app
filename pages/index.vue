@@ -1,13 +1,19 @@
 <script setup lang="ts">
-import { useClerk } from 'vue-clerk';
+import { useClerk, useUser } from 'vue-clerk';
 
 definePageMeta({
   middleware: 'auth',
 });
 
 const { signOut } = useClerk();
+const { user } = useUser();
 function handleSignOut() {
   signOut();
+  navigateTo('/sign-in');
+}
+
+function deleteUser() {
+  user.value?.delete();
   navigateTo('/sign-in');
 }
 </script>
@@ -142,14 +148,23 @@ function handleSignOut() {
 
                   <span class="ml-4">Logout</span>
                 </v-list-item>
-                <!-- </SignOutButton> -->
+
+                <v-list-item
+                  class="my-1 mt-20 rounded px-4 py-2 font-medium text-red-500"
+                  @click="deleteUser"
+                >
+                  <template #prepend>
+                    <v-icon name="i-heroicons-trash"></v-icon>
+                  </template>
+
+                  <span class="ml-4">Delete User</span>
+                </v-list-item>
               </v-list>
             </div>
           </template>
         </v-menu>
       </div>
     </VAppBar>
-    <v-main></v-main>
   </v-app>
 </template>
 
