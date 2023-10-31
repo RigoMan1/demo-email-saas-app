@@ -39,20 +39,24 @@ const signUpWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
       navigateTo('/');
     }
   } catch (error: any) {
+    loading.value = false;
     clerkError.value = error.errors[0].longMessage;
   }
-
-  loading.value = false;
 });
 
+const socialLoading = ref('');
 async function signUpWith(strategy: any) {
+  socialLoading.value = strategy;
+
   try {
     await signUp.value?.authenticateWithRedirect({
       strategy,
-      redirectUrl: '/sso-callback',
+      redirectUrl: '/sign-in',
       redirectUrlComplete: '/',
     });
   } catch (error: any) {
+    socialLoading.value = '';
+
     clerkError.value = error.errors[0].longMessage;
   }
 }
@@ -87,24 +91,28 @@ async function signUpWith(strategy: any) {
           <v-cell span-x="6">
             <button-social
               type="google"
+              :loading="socialLoading === 'oauth_google'"
               @click="signUpWith('oauth_google')"
             />
           </v-cell>
           <v-cell span-x="6">
             <button-social
               type="microsoft"
+              :loading="socialLoading === 'oauth_microsoft'"
               @click="signUpWith('oauth_microsoft')"
             />
           </v-cell>
           <v-cell span-x="6">
             <button-social
               type="github"
+              :loading="socialLoading === 'oauth_github'"
               @click="signUpWith('oauth_github')"
             />
           </v-cell>
           <v-cell span-x="6">
             <button-social
               type="linkedin"
+              :loading="socialLoading === 'oauth_linkedin_oidc'"
               @click="signUpWith('oauth_linkedin_oidc')"
             />
           </v-cell>

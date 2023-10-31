@@ -6,6 +6,10 @@ defineProps({
     type: String as PropType<'google' | 'microsoft' | 'github' | 'linkedin'>,
     required: true,
   },
+  loading: {
+    type: Boolean,
+    default: false,
+  },
 });
 </script>
 
@@ -15,25 +19,30 @@ defineProps({
     variant="outlined"
     color="light"
   >
-    <template v-if="type === 'google'">
-      <GoogleLogo />
-      Google
+    <template #prepend>
+      <VProgressCircular
+        v-if="loading"
+        indeterminate
+        size="sm"
+        thickness="3"
+      />
+
+      <GoogleLogo v-if="type === 'google' && !loading" />
+
+      <MicrosoftLogo v-if="type === 'microsoft' && !loading" />
+
+      <GithubLogo v-if="type === 'github' && !loading" />
+
+      <LinkedInLogo v-if="type === 'linkedin' && !loading" />
     </template>
 
-    <template v-if="type === 'microsoft'">
-      <MicrosoftLogo />
-      Microsoft
-    </template>
+    <template v-if="type === 'google'">Google</template>
 
-    <template v-if="type === 'github'">
-      <GithubLogo />
-      Github
-    </template>
+    <template v-if="type === 'microsoft'">Microsoft</template>
 
-    <template v-if="type === 'linkedin'">
-      <LinkedInLogo />
-      LinkedIn
-    </template>
+    <template v-if="type === 'github'">Github</template>
+
+    <template v-if="type === 'linkedin'">LinkedIn</template>
   </v-button>
 </template>
 

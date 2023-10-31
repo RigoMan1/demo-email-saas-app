@@ -28,13 +28,15 @@ const signInWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
       navigateTo('/');
     }
   } catch (error: any) {
+    loading.value = false;
     clerkError.value = error.errors[0].longMessage;
   }
-
-  loading.value = false;
 });
 
+const socialLoading = ref('');
 async function signInWith(strategy: any) {
+  socialLoading.value = strategy;
+
   try {
     await signIn.value?.authenticateWithRedirect({
       strategy,
@@ -42,6 +44,7 @@ async function signInWith(strategy: any) {
       redirectUrlComplete: '/',
     });
   } catch (error: any) {
+    socialLoading.value = '';
     clerkError.value = error.errors[0].longMessage;
   }
 }
@@ -72,28 +75,33 @@ async function signInWith(strategy: any) {
           <v-cell span-x="6">
             <button-social
               type="google"
+              :loading="socialLoading === 'oauth_google'"
               @click="signInWith('oauth_google')"
             />
           </v-cell>
           <v-cell span-x="6">
             <button-social
               type="microsoft"
+              :loading="socialLoading === 'oauth_microsoft'"
               @click="signInWith('oauth_microsoft')"
             />
           </v-cell>
           <v-cell span-x="6">
             <button-social
               type="github"
+              :loading="socialLoading === 'oauth_github'"
               @click="signInWith('oauth_github')"
             />
           </v-cell>
           <v-cell span-x="6">
             <button-social
               type="linkedin"
+              :loading="socialLoading === 'oauth_linkedin_oidc'"
               @click="signInWith('oauth_linkedin_oidc')"
             />
           </v-cell>
         </v-grid>
+        
         <v-divider
           text="Or sign in with email"
           class="mb-12 mt-16"
