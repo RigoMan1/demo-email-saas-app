@@ -19,6 +19,10 @@ export const makeVButtonProps = propsFactory({
   block: Boolean,
   stacked: Boolean,
   loading: Boolean,
+  loadingText: String,
+  text: String,
+  prependIcon: String,
+  appendIcon: String,
   ripple: {
     type: [Boolean, Object] as PropType<RippleDirectiveBinding['value']>,
     default: true,

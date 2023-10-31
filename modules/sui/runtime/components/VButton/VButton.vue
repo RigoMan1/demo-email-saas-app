@@ -12,6 +12,8 @@ import { useSize } from '../../composables/size';
 import { useVariant } from '../../composables/variant';
 import { makeVButtonProps } from './props';
 import { useColor } from '../../composables/color';
+import { useSlots } from 'vue';
+import type { VProgressCircular } from '#build/components';
 
 defineOptions({ name: 'VButton' });
 
@@ -41,6 +43,10 @@ const buttonClasses = computed(() => {
     sizeClasses.value,
   ];
 });
+
+const slots = useSlots();
+const hasPrepend = !!(props.prependIcon || slots.prepend);
+const hasAppend = !!(props.appendIcon || slots.append);
 </script>
 
 <template>
@@ -57,6 +63,48 @@ const buttonClasses = computed(() => {
     :style="[locationStyles, sizeStyles]"
     :disabled="props.disabled || undefined"
   >
-    <slot />
+    <span
+      v-if="hasPrepend || props.loading"
+      key="prepend"
+      class="v-button__prepend"
+    >
+      <VIcon
+        v-if="props.prependIcon && !props.loading"
+        :name="props.prependIcon"
+        class="v-button__prepend-icon"
+      />
+
+      <VProgressCircular
+        v-if="props.loading"
+        indeterminate
+        size="sm"
+        thickness="3"
+      />
+      <slot name="prepend" />
+    </span>
+
+    <slot
+      v-if="(!!slots.loading || props.loadingText) && props.loading"
+      name="loading"
+    >
+      {{ props.loadingText }}
+    </slot>
+    <slot v-else>
+      {{ props.text }}
+    </slot>
+
+    <span
+      v-if="hasAppend"
+      key="append"
+      class="v-button__append"
+    >
+      <VIcon
+        v-if="props.appendIcon"
+        :name="props.appendIcon"
+        class="v-button__append-icon"
+      />
+
+      <slot name="append" />
+    </span>
   </component>
 </template>

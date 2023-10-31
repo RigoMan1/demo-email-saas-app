@@ -1,6 +1,7 @@
 :root {
-  --vpc-track-color: theme('colors.gray.300');
-  --vpc-fill-color: theme('colors.gray.500');
+  --vpc-fill-color: #fff;
+  --vpc-track-color: rgba(255, 255, 255, 0.3);
+  --vpc-size: 24px;
 }
 
 .v-progress-circular {
@@ -9,8 +10,11 @@
   justify-content: center;
   position: relative;
   vertical-align: middle;
+  height: var(--vpc-size);
+  width: var(--vpc-size);
 }
-.v-progress-circular > svg {
+
+.v-progress-circular>svg {
   width: 100%;
   height: 100%;
   margin: auto;
@@ -41,31 +45,31 @@
 }
 
 .v-progress-circular--size-xs {
-  height: 16px;
-  width: 16px;
-}
-.v-progress-circular--size-sm {
-  height: 24px;
-  width: 24px;
-}
-.v-progress-circular--size-base {
-  height: 32px;
-  width: 32px;
-}
-.v-progress-circular--size-lg {
-  height: 48px;
-  width: 48px;
-}
-.v-progress-circular--size-xl {
-  height: 64px;
-  width: 64px;
+  --vpc-size: 16px;
 }
 
-.v-progress-circular--indeterminate > svg {
+.v-progress-circular--size-sm {
+  --vpc-size: 20px;
+}
+
+.v-progress-circular--size-base {
+  --vpc-size: 24px;
+}
+
+.v-progress-circular--size-lg {
+  --vpc-size: 32px;
+}
+
+.v-progress-circular--size-xl {
+  --vpc-size: 40px;
+}
+
+.v-progress-circular--indeterminate>svg {
   animation: progress-circular-rotate 1.4s linear infinite;
   transform-origin: center center;
   transition: all 0.2s ease-in-out;
 }
+
 .v-progress-circular--indeterminate .v-progress-circular__overlay {
   animation: progress-circular-dash 1.4s ease-in-out infinite,
     progress-circular-rotate 1.4s linear infinite;
@@ -76,16 +80,16 @@
   transform: rotate(-90deg);
 }
 
-.v-progress-circular--disable-shrink > svg {
+.v-progress-circular--disable-shrink>svg {
   animation-duration: 0.7s;
 }
+
 .v-progress-circular--disable-shrink .v-progress-circular__overlay {
   animation: none;
 }
 
-.v-progress-circular--indeterminate:not(.v-progress-circular--visible) > svg,
-.v-progress-circular--indeterminate:not(.v-progress-circular--visible)
-  .v-progress-circular__overlay {
+.v-progress-circular--indeterminate:not(.v-progress-circular--visible)>svg,
+.v-progress-circular--indeterminate:not(.v-progress-circular--visible) .v-progress-circular__overlay {
   animation-play-state: paused !important;
 }
 
@@ -94,15 +98,18 @@
     stroke-dasharray: 1, 200;
     stroke-dashoffset: 0px;
   }
+
   50% {
     stroke-dasharray: 100, 200;
     stroke-dashoffset: -15px;
   }
+
   100% {
     stroke-dasharray: 100, 200;
     stroke-dashoffset: -124px;
   }
 }
+
 @keyframes progress-circular-rotate {
   100% {
     transform: rotate(270deg);
