@@ -57,3 +57,7 @@
   margin: .5rem;
   color: var(--v-banner-close-color);
 }
+
+.v-banner__close + .v-banner__content {
+  padding-right: 2rem;
+}
