@@ -17,6 +17,7 @@ export const makeVButtonProps = propsFactory({
   unstyled: Boolean,
   disabled: Boolean,
   block: Boolean,
+  icon: [Boolean, String],
   stacked: Boolean,
   loading: Boolean,
   loadingText: String,

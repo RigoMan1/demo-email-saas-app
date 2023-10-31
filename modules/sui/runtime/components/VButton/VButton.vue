@@ -13,7 +13,6 @@ import { useVariant } from '../../composables/variant';
 import { makeVButtonProps } from './props';
 import { useColor } from '../../composables/color';
 import { useSlots } from 'vue';
-import type { VProgressCircular } from '#build/components';
 
 defineOptions({ name: 'VButton' });
 
@@ -33,6 +32,7 @@ const buttonClasses = computed(() => {
   return [
     'v-button',
     {
+      'v-button--icon': props.icon,
       'v-button--block': props.block,
       'v-button--disabled': props.disabled,
       'v-button--stacked': props.stacked,
@@ -45,14 +45,15 @@ const buttonClasses = computed(() => {
 });
 
 const slots = useSlots();
-const hasPrepend = !!(props.prependIcon || slots.prepend);
-const hasAppend = !!(props.appendIcon || slots.append);
+const hasPrepend = computed(() => !!(props.prependIcon || slots.prepend));
+const hasAppend = computed(() => !!(props.appendIcon || slots.append));
+const hasIcon = computed(() => !!(props.icon && props.icon !== true));
 </script>
 
 <template>
   <component
     :is="component"
-    v-ripple="!props.disabled && props.ripple && variant !== 'link'"
+    v-ripple="!props.disabled && props.ripple"
     :to="props.to"
     :href="props.href"
     :replace="props.replace"
@@ -90,6 +91,13 @@ const hasAppend = !!(props.appendIcon || slots.append);
       {{ props.loadingText }}
     </slot>
     <slot v-else>
+      <VIcon
+        v-if="hasIcon"
+        :name="(props.icon as string)"
+        :size="props.size"
+        class="v-button__icon"
+      />
+
       {{ props.text }}
     </slot>
 

@@ -1,5 +1,6 @@
 :root {
   --v-button-disabled-opacity: 0.26;
+  --v-button-icon-size: 1rem;
 }
 
 .v-button {
@@ -8,6 +9,15 @@
   transition-timing-function: var(--v-ease-in-out);
   user-select: none;
   vertical-align: middle;
+
+}
+
+.v-button--icon {
+  border-radius: 9999px !important;
+  padding: 0;
+
+  width: var(--v-button-icon-size) !important;
+  height: var(--v-button-icon-size) !important;
 }
 
 .v-button--block {
@@ -47,4 +57,24 @@
 
 .v-button--stacked .v-button__content {
   white-space: normal;
+}
+
+.v-button.v-button--icon.v-button--size-xs {
+  --v-button-icon-size: 2rem;
+}
+
+.v-button.v-button--icon.v-button--size-sm {
+  --v-button-icon-size: 2.5rem;
+}
+
+.v-button.v-button--icon.v-button--size-base {
+  --v-button-icon-size: 3rem;
+}
+
+.v-button.v-button--icon.v-button--size-lg {
+  --v-button-icon-size: 3.5rem;
+}
+
+.v-button.v-button--icon.v-button--size-xl {
+  --v-button-icon-size: 4rem;
 }
