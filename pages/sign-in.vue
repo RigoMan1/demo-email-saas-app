@@ -38,7 +38,7 @@ async function signInWith(strategy: any) {
   try {
     await signIn.value?.authenticateWithRedirect({
       strategy,
-      redirectUrl: '/sso-callback',
+      redirectUrl: '/sign-up',
       redirectUrlComplete: '/',
     });
   } catch (error: any) {
