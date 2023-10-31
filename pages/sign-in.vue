@@ -54,6 +54,8 @@ async function signInWith(strategy: any) {
       color="error"
       :text="clerkError"
       sticky
+      closeable
+      @click:close="clerkError = null"
     />
 
     <div class="gradient-bg h-[700px]">

@@ -2,6 +2,7 @@
   --v-banner-bg-color: #e2e8f0;
   --v-banner-text-color: #334155;
   --v-banner-border-color: #64748b;
+  --v-banner-close-color: #fff;
 }
 
 .v-banner {
@@ -50,4 +51,9 @@
   display: -webkit-box;
   overflow: hidden;
   color: var(--v-banner-text-color);
+}
+
+.v-banner__close {
+  margin: .5rem;
+  color: var(--v-banner-close-color);
 }

@@ -66,6 +66,8 @@ async function signUpWith(strategy: any) {
         color="error"
         :text="clerkError"
         sticky
+        closeable
+        @click:close="clerkError = null"
       />
       <div class="pl-8 pt-8">
         <AppLogo />

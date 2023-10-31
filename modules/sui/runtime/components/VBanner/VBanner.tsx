@@ -1,5 +1,5 @@
 // Components
-import { VBannerActions } from './VBannerActions';
+import VButton from '../VButton/VButton.vue';
 import VIcon from '../VIcon/VIcon.vue';
 
 // Composables
@@ -23,6 +23,7 @@ export const makeVBannerProps = propsFactory(
     icon: String,
     sticky: Boolean,
     text: String,
+    closeable: Boolean,
 
     ...makeComponentProps(),
     ...makeLocationProps(),
@@ -38,10 +39,16 @@ export const VBanner = genericComponent<VBannerSlots>()({
 
   props: makeVBannerProps(),
 
-  setup(props, { slots }) {
+  emits: ['click:close'],
+
+  setup(props, { slots, emit }) {
     const { locationStyles } = useLocation(props);
-    const {colorClasses} = useColor(props);
-    const {variantClasses} = useVariant(props);
+    const { colorClasses } = useColor(props);
+    const { variantClasses } = useVariant(props);
+
+    function handleClose() {
+      emit('click:close');
+    }
 
     useRender(() => {
       const hasPrependMedia = !!props.icon;
@@ -62,6 +69,17 @@ export const VBanner = genericComponent<VBannerSlots>()({
           style={[locationStyles.value, props.style]}
           role="banner"
         >
+          {props.closeable && (
+            <VButton
+              class={'v-banner__close'}
+              location="top right"
+              size="sm"
+              variant={'text'}
+              icon="i-heroicons-x-mark"
+              onClick={handleClose}
+            />
+          )}
+
           {hasPrepend && (
             <div
               key="prepend"
@@ -87,12 +105,15 @@ export const VBanner = genericComponent<VBannerSlots>()({
             </p>
           </div>
 
-          {slots.actions && (
-            <VBannerActions
-              key="actions"
-              v-slots:default={slots.actions}
-            />
-          )}
+          {slots.actions ||
+            (props.closeable && (
+              <div
+                class={['v-banner-actions', props.class]}
+                style={props.style}
+              >
+                {slots.actions?.()}
+              </div>
+            ))}
         </props.tag>
       );
     });

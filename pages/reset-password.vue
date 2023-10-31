@@ -94,6 +94,8 @@ const reset = async (password: string) => {
       color="error"
       :text="clerkError"
       sticky
+      closeable
+      @click:close="clerkError = null"
     />
 
     <div class="absolute left-0 top-0 p-8">
@@ -101,7 +103,7 @@ const reset = async (password: string) => {
     </div>
 
     <div
-      class="mx-auto bg-white px-8 py-14 sm:max-w-[550px] sm:rounded-xl sm:pt-14 sm:pb-12 sm:shadow-lg"
+      class="mx-auto bg-white px-8 py-14 sm:max-w-[550px] sm:rounded-xl sm:pb-12 sm:pt-14 sm:shadow-lg"
     >
       <template
         v-if="!steps.complete && !steps.needsNewPassword && !steps.firstFactor"
@@ -159,18 +161,6 @@ const reset = async (password: string) => {
             @click.prevent="handleSubmit(() => verify(values.code))"
           />
         </VeeForm>
-
-        <!-- <div class="text-center">
-            <v-button
-              variant="text"
-              size="sm"
-              color="listcleanser"
-              class="mt-8"
-              @click.prevent="create"
-            >
-              send new code
-            </v-button>
-          </div> -->
       </template>
 
       <template v-else-if="steps.needsNewPassword">
@@ -208,13 +198,6 @@ const reset = async (password: string) => {
         <v-text class="mt-2">
           Your password has been reset. Continue to dashboard.
         </v-text>
-
-        <!-- <nuxt-link
-          to="/"
-          class="mt-8 block text-center font-semibold text-[#369350]"
-        >
-          Continue
-        </nuxt-link> -->
 
         <div class="mt-8 text-center">
           <v-button
