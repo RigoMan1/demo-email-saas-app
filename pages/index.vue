@@ -7,6 +7,7 @@ definePageMeta({
 
 const { signOut } = useClerk();
 const { user } = useUser();
+console.log(user.value);
 function handleSignOut() {
   signOut();
   navigateTo('/sign-in');
@@ -16,6 +17,13 @@ function deleteUser() {
   user.value?.delete();
   navigateTo('/sign-in');
 }
+
+// user initial
+const userInitial = computed(() => {
+  if (!user.value) return '';
+  const { firstName, lastName } = user.value;
+  return `${firstName[0]}${lastName[0]}`;
+});
 </script>
 
 <template>
@@ -67,7 +75,7 @@ function deleteUser() {
                 size="lg"
                 class="bg-primary-600 !text-white"
               >
-                <span class="text-h5">RA</span>
+                <span class="text-h5">{{ userInitial }}</span>
               </v-avatar>
 
               <v-icon
@@ -85,11 +93,15 @@ function deleteUser() {
                   class="mx-3 !rounded-full"
                   variant="tonal"
                 >
-                  <v-avatar size="xl">RA</v-avatar>
+                  <v-avatar size="xl">
+                    {{ userInitial }}
+                  </v-avatar>
                 </v-button>
 
                 <div>
-                  <v-text variant="subtitle-2">Rahul A</v-text>
+                  <v-text variant="subtitle-2">
+                    {{ user?.firstName }}
+                  </v-text>
                   <v-text
                     tag="div"
                     variant="caption"
