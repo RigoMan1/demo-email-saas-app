@@ -12,11 +12,15 @@ const steps = reactive({
   complete: false,
 });
 
+const loading = ref(false);
+
 const emailSchema = object({
   email: string().required().email(),
 });
 
 const create = async (email: string) => {
+  loading.value = true;
+
   try {
     const result = await signIn.value?.create({
       strategy: 'reset_password_email_code',
@@ -29,6 +33,8 @@ const create = async (email: string) => {
   } catch (error: any) {
     clerkError.value = error.errors[0].longMessage;
   }
+
+  loading.value = false;
 };
 
 const codeSchema = object({
@@ -36,6 +42,8 @@ const codeSchema = object({
 });
 
 const verify = async (code: string) => {
+  loading.value = true;
+
   try {
     const result = await signIn.value?.attemptFirstFactor({
       strategy: 'reset_password_email_code',
@@ -49,109 +57,110 @@ const verify = async (code: string) => {
   } catch (error: any) {
     clerkError.value = error.errors[0].longMessage;
   }
+
+  loading.value = false;
 };
 
 const pwSchema = object({
   password: string().required().min(6),
 });
 
-const loading = ref(false);
 const reset = async (password: string) => {
+  loading.value = true;
+
   try {
     const result = await signIn.value?.resetPassword({
       password,
       signOutOfOtherSessions: true,
     });
-    loading.value = true;
 
     if (result?.status === 'complete') {
       await setActive.value!({ session: result.createdSessionId });
       steps.needsNewPassword = false;
       steps.complete = true;
-      loading.value = false;
     }
   } catch (error: any) {
     clerkError.value = error.errors[0].longMessage;
   }
+
+  loading.value = false;
 };
 </script>
 
 <template>
-  <div>
-    <div class="gradient-bg h-[700px]">
-      <VBanner
-        v-if="clerkError"
-        color="error"
-        :text="clerkError"
-      />
+  <div class="gradient-bg flex h-full flex-col items-center justify-center">
+    <VBanner
+      v-if="clerkError"
+      color="error"
+      :text="clerkError"
+      sticky
+    />
 
-      <div class="p-8">
-        <AppLogo light />
-      </div>
+    <div class="absolute left-0 top-0 p-8">
+      <AppLogo light />
+    </div>
 
-      <div
-        class="mx-auto mt-64 bg-white px-8 py-14 sm:max-w-[550px] sm:rounded-xl sm:p-14 sm:shadow-lg"
+    <div
+      class="mx-auto bg-white px-8 py-14 sm:max-w-[550px] sm:rounded-xl sm:pt-14 sm:pb-12 sm:shadow-lg"
+    >
+      <template
+        v-if="!steps.complete && !steps.needsNewPassword && !steps.firstFactor"
       >
-        <template
-          v-if="
-            !steps.complete && !steps.needsNewPassword && !steps.firstFactor
-          "
+        <v-heading-1>Reset Password</v-heading-1>
+
+        <v-text class="mt-2">
+          Enter your email address and we’ll send you a link to reset your
+          password.
+        </v-text>
+
+        <VeeForm
+          v-slot="{ values, handleSubmit }"
+          :validation-schema="emailSchema"
         >
-          <v-heading-1>Reset Password</v-heading-1>
+          <VeeTextField
+            class="mt-8"
+            name="email"
+            label="Email you used to sign up"
+            placeholder="Enter your email"
+            autocomplete="email"
+          />
 
-          <v-text class="mt-2">
-            Enter your email address and we’ll send you a link to reset your
-            password.
-          </v-text>
+          <v-button
+            block
+            color="listcleanser"
+            text="Send password reset"
+            :loading="loading"
+            @click.prevent="handleSubmit(() => create(values.email))"
+          />
+        </VeeForm>
+      </template>
 
-          <VeeForm
-            v-slot="{ values, handleSubmit }"
-            :validation-schema="emailSchema"
-          >
-            <VeeTextField
-              class="mt-8"
-              name="email"
-              label="Email you used to sign up"
-              placeholder="Enter your email"
-              autocomplete="email"
-            />
+      <template v-else-if="steps.firstFactor">
+        <v-heading-1>Reset Password</v-heading-1>
 
-            <v-button
-              block
-              color="listcleanser"
-              @click.prevent="handleSubmit(() => create(values.email))"
-            >
-              Send password reset
-            </v-button>
-          </VeeForm>
-        </template>
+        <v-text class="mt-2">
+          Enter the code we sent to your email address.
+        </v-text>
 
-        <template v-else-if="steps.firstFactor">
-          <v-heading-1>Reset Password</v-heading-1>
+        <VeeForm
+          v-slot="{ values, handleSubmit }"
+          :validation-schema="codeSchema"
+        >
+          <VeeOtpField
+            name="code"
+            class="my-6"
+          />
 
-          <v-text class="mt-2">
-            Enter the code we sent to your email address.
-          </v-text>
+          <v-button
+            color="listcleanser"
+            block
+            text="Reset password"
+            :loading="loading"
+            @click.prevent="handleSubmit(() => verify(values.code))"
+          />
+        </VeeForm>
 
-          <VeeForm
-            v-slot="{ values, handleSubmit }"
-            :validation-schema="codeSchema"
-          >
-            <VeeOtpField
-              name="code"
-              class="my-6"
-            />
-
-            <v-button
-              color="listcleanser"
-              block
-              @click.prevent="handleSubmit(() => verify(values.code))"
-            >
-              Reset password
-            </v-button>
-          </VeeForm>
-
-          <!-- <div class="text-center">
+        <!-- <div class="text-center">
             <v-button
               variant="text"
               size="sm"
@@ -162,73 +171,81 @@ const reset = async (password: string) => {
               send new code
             </v-button>
           </div> -->
-        </template>
+      </template>
 
-        <template v-else-if="steps.needsNewPassword">
-          <v-heading-1>Reset Password</v-heading-1>
+      <template v-else-if="steps.needsNewPassword">
+        <v-heading-1>Reset Password</v-heading-1>
 
-          <v-text class="mt-2">Enter your new password.</v-text>
+        <v-text class="mt-2">Enter your new password.</v-text>
 
-          <VeeForm
-            v-slot="{ values, handleSubmit }"
-            :validation-schema="pwSchema"
-            class="text-center"
-          >
-            <!-- @submit="reset" -->
-            <VeeTextField
-              class="mt-8"
-              name="password"
-              label="Create a new password"
-              placeholder="Enter your new password"
-              autocomplete="new-password"
-              type="password"
-            />
+        <VeeForm
+          v-slot="{ values, handleSubmit }"
+          :validation-schema="pwSchema"
+          class="text-center"
+        >
+          <!-- @submit="reset" -->
+          <VeeTextField
+            class="mt-8"
+            name="password"
+            label="Create a new password"
+            placeholder="Enter your new password"
+            autocomplete="new-password"
+            type="password"
+          />
 
-            <v-button
-              :loading="loading"
-              color="listcleanser"
-              block
-              @click.prevent="handleSubmit(() => reset(values.password))"
-            >
-              Reset password
-            </v-button>
-          </VeeForm>
-        </template>
-        <template v-else-if="steps.complete">
-          <v-heading-1>Reset Password</v-heading-1>
+          <v-button
+            color="listcleanser"
+            text="Reset password"
+            :loading="loading"
+            block
+            @click.prevent="handleSubmit(() => reset(values.password))"
+          />
+        </VeeForm>
+      </template>
+      <template v-else-if="steps.complete">
+        <v-heading-1>Reset Password</v-heading-1>
 
-          <v-text class="mt-2">
-            Your password has been reset. Continue to dashboard.
-          </v-text>
+        <v-text class="mt-2">
+          Your password has been reset. Continue to dashboard.
+        </v-text>
 
-          <nuxt-link
+        <!-- <nuxt-link
+          to="/"
+          class="mt-8 block text-center font-semibold text-[#369350]"
+        >
+          Continue
+        </nuxt-link> -->
+
+        <div class="mt-8 text-center">
+          <v-button
+            class="!text-[#369350]"
             to="/"
-            class="mt-8 block text-center font-semibold text-[#369350]"
-          >
-            Continue
-          </nuxt-link>
-        </template>
-      </div>
+            text="Continue"
+            variant="link"
+          />
+        </div>
+      </template>
+    </div>
 
-      <div class="mx-auto mt-8 flex w-[200px] justify-around">
-        <nuxt-link
-          to="sign-up"
-          class="font-semibold text-[#369350]"
-        >
-          Sign in
-        </nuxt-link>
-        <v-divider
-          class="border-[#D0D5DD]"
-          thickness="2"
-          vertical
-        />
-        <nuxt-link
-          to="sign-up"
-          class="font-semibold text-[#369350]"
-        >
-          Sign up
-        </nuxt-link>
-      </div>
+    <div class="mx-auto mt-8 flex w-[200px] justify-around">
+      <v-button
+        to="sign-up"
+        text="Sign in"
+        variant="link"
+        class="!text-white"
+      />
+
+      <v-divider
+        class="my-2.5 border-[#D0D5DD]"
+        thickness="2"
+        vertical
+      />
+      <v-button
+        to="sign-up"
+        text="Sign up"
+        variant="link"
+        class="!text-white"
+      />
     </div>
   </div>
 </template>

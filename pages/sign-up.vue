@@ -21,14 +21,16 @@ const clerkError = ref<string | null>(null);
 
 const { signUp, setActive } = useSignUp();
 
+const loading = ref(false);
+
 const signUpWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
+  loading.value = true;
+
   try {
     const result = await signUp.value?.create({
       emailAddress: email,
       password: password,
     });
-
-    console.log('register', email, password);
 
     if (result?.status === 'complete') {
       console.log('Account created successfully');
@@ -39,11 +41,13 @@ const signUpWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
   } catch (error: any) {
     clerkError.value = error.errors[0].longMessage;
   }
+
+  loading.value = false;
 });
 
 async function signUpWith(strategy: any) {
   try {
-    const result = await signUp.value?.authenticateWithRedirect({
+    await signUp.value?.authenticateWithRedirect({
       strategy,
       redirectUrl: '/sso-callback',
       redirectUrlComplete: '/',
@@ -55,18 +59,19 @@ async function signUpWith(strategy: any) {
 </script>
 
 <template>
-  <div class="flex h-screen">
-    <div class="w-full lg:w-1/2">
+  <div class="flex h-full">
+    <div class="pb-16 lg:w-1/2">
       <VBanner
         v-if="clerkError"
         color="error"
         :text="clerkError"
+        sticky
       />
-      <div class="p-8">
+      <div class="pl-8 pt-8">
         <AppLogo />
       </div>
 
-      <div class="mx-auto mt-20 max-w-[540px] px-8">
+      <div class="mx-auto mt-12 max-w-[540px] px-8 md:mt-16">
         <v-heading-1>Sign up for free</v-heading-1>
 
         <v-text class="mt-2">
@@ -127,10 +132,11 @@ async function signUpWith(strategy: any) {
           <v-button
             class="mt-8"
             color="listcleanser"
+            text="Create Account"
+            loading-text="Creating Account..."
+            :loading="loading"
             block
-          >
-            Create Account
-          </v-button>
+          />
         </form>
 
         <v-text
@@ -150,7 +156,7 @@ async function signUpWith(strategy: any) {
 
     <!-- Feature Cards -->
     <div
-      class="gradient-bg hidden w-1/2 flex-col items-center justify-center p-8 text-white lg:flex"
+      class="gradient-bg hidden w-1/2 flex-col items-center pt-28 text-white md:pt-32 lg:flex"
     >
       <v-heading-1 class="max-w-[400px] text-center !leading-normal text-white">
         <span class="text-emphasis relative inline-block text-[#06BE67]">
@@ -163,7 +169,7 @@ async function signUpWith(strategy: any) {
         email verification
       </v-heading-1>
 
-      <div class="relative mt-16 max-w-[500px]">
+      <div class="relative mt-16 max-w-[460px]">
         <div
           v-for="feature in [
             {
@@ -191,11 +197,12 @@ async function signUpWith(strategy: any) {
             :src="`/images/feature-icons/${feature.icon}`"
             class="absolute left-[-5%] h-12 w-12"
           />
-          <v-heading-3 class="text-white">
+          <v-heading-3 class="text-gray-100">
             {{ feature.title }}
           </v-heading-3>
+
           <v-text
-            class="mt-2 text-[#94A5A8]"
+            class="mt-2 !text-[#94A5A8]"
             variant="body-2"
           >
             {{ feature.description }}
@@ -214,6 +221,7 @@ async function signUpWith(strategy: any) {
     rgba(1, 11, 15, 0.53) 100%
   );
 }
+
 .gradient-bg {
   background: #102730;
   background-image: radial-gradient(

@@ -13,28 +13,30 @@ const clerkError = ref<string | null>(null);
 
 const { signIn, setActive } = useSignIn();
 
+const loading = ref(false);
+
 const signInWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
+  loading.value = true;
   try {
     const result = await signIn.value?.create({
       identifier: email,
       password: password,
     });
 
-    console.log('result', result);
     if (result?.status === 'complete') {
-      console.log('complete', result);
       await setActive.value!({ session: result.createdSessionId });
-
       navigateTo('/');
     }
   } catch (error: any) {
     clerkError.value = error.errors[0].longMessage;
   }
+
+  loading.value = false;
 });
 
 async function signInWith(strategy: any) {
   try {
-    const result = await signIn.value?.authenticateWithRedirect({
+    await signIn.value?.authenticateWithRedirect({
       strategy,
       redirectUrl: '/sso-callback',
       redirectUrlComplete: '/',
@@ -51,6 +53,7 @@ async function signInWith(strategy: any) {
       v-if="clerkError"
       color="error"
       :text="clerkError"
+      sticky
     />
 
     <div class="gradient-bg h-[700px]">
@@ -59,7 +62,7 @@ async function signInWith(strategy: any) {
       </div>
 
       <div
-        class="mx-auto bg-white p-8 sm:mt-20 sm:max-w-[550px] sm:rounded-xl sm:p-16 sm:shadow-lg"
+        class="mx-auto bg-white p-8 sm:mt-12 sm:max-w-[550px] sm:rounded-xl sm:p-16 sm:shadow-lg"
       >
         <v-heading-1>Sign in</v-heading-1>
 
@@ -122,10 +125,11 @@ async function signInWith(strategy: any) {
           <v-button
             class="mt-4"
             color="listcleanser"
+            text="Sign In"
+            loading-text="Signing in..."
+            :loading="loading"
             block
-          >
-            Sign In
-          </v-button>
+          />
         </form>
       </div>
 

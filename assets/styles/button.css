@@ -97,6 +97,7 @@
 }
 
 .v-button--variant-link {
+  @apply hover:opacity-75;
   background-color: transparent !important;
 }
 

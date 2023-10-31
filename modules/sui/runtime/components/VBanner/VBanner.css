@@ -1,3 +1,9 @@
+:root {
+  --v-banner-bg-color: #e2e8f0;
+  --v-banner-text-color: #334155;
+  --v-banner-border-color: #64748b;
+}
+
 .v-banner {
   display: grid;
   flex: 1 1;
@@ -7,6 +13,7 @@
   overflow: hidden;
   position: relative;
   width: 100%;
+  background: var(--v-banner-bg-color);
 }
 
 .v-banner--sticky {
@@ -42,4 +49,5 @@
   -webkit-box-orient: vertical;
   display: -webkit-box;
   overflow: hidden;
+  color: var(--v-banner-text-color);
 }

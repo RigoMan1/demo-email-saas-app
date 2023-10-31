@@ -52,7 +52,7 @@ const hasAppend = !!(props.appendIcon || slots.append);
 <template>
   <component
     :is="component"
-    v-ripple="!props.disabled && props.ripple"
+    v-ripple="!props.disabled && props.ripple && variant !== 'link'"
     :to="props.to"
     :href="props.href"
     :replace="props.replace"
