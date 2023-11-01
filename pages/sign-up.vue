@@ -64,7 +64,7 @@ async function signUpWith(strategy: any) {
 
 <template>
   <div class="flex h-full">
-    <div class="pb-16 lg:w-1/2">
+    <div class="w-full pb-16 lg:w-1/2">
       <VBanner
         v-if="clerkError"
         color="error"
