@@ -22,8 +22,7 @@
 
 .v-button--block {
   display: flex;
-  flex: 1 0 auto;
-  min-width: 100%;
+  width: 100%;
 }
 
 .v-button--disabled {

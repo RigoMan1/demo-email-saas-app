@@ -33,7 +33,6 @@ const signUpWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
     });
 
     if (result?.status === 'complete') {
-      console.log('Account created successfully');
       await setActive.value!({ session: result.createdSessionId });
 
       navigateTo('/');

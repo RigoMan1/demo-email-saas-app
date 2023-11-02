@@ -54,7 +54,7 @@
   }
 
   .v-caption {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
-    line-height: 1.0625rem;
+    line-height: normal;
   }
