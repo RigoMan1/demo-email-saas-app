@@ -76,7 +76,7 @@ async function signUpWith(strategy: any) {
         <AppLogo />
       </div>
 
-      <div class="mx-auto mt-12 max-w-[540px] px-8 md:mt-16">
+      <div class="mx-auto mt-[6vh] max-w-[480px] px-8">
         <v-heading-1>Sign up for free</v-heading-1>
 
         <v-text class="mt-2">
@@ -86,40 +86,17 @@ async function signUpWith(strategy: any) {
           </span>
         </v-text>
 
-        <v-grid class="mt-10">
-          <v-cell span-x="6">
-            <button-social
-              type="google"
-              :loading="socialLoading === 'oauth_google'"
-              @click="signUpWith('oauth_google')"
-            />
-          </v-cell>
-          <v-cell span-x="6">
-            <button-social
-              type="microsoft"
-              :loading="socialLoading === 'oauth_microsoft'"
-              @click="signUpWith('oauth_microsoft')"
-            />
-          </v-cell>
-          <v-cell span-x="6">
-            <button-social
-              type="github"
-              :loading="socialLoading === 'oauth_github'"
-              @click="signUpWith('oauth_github')"
-            />
-          </v-cell>
-          <v-cell span-x="6">
-            <button-social
-              type="linkedin"
-              :loading="socialLoading === 'oauth_linkedin_oidc'"
-              @click="signUpWith('oauth_linkedin_oidc')"
-            />
-          </v-cell>
-        </v-grid>
+        <AuthFormButtonGrid
+          :social-loading="socialLoading"
+          @click:github="signUpWith('oauth_github')"
+          @click:google="signUpWith('oauth_google')"
+          @click:linkedin="signUpWith('oauth_linkedin_oidc')"
+          @click:microsoft="signUpWith('oauth_microsoft')"
+        />
 
         <v-divider
           text="Or sign up with email"
-          class="mb-12 mt-16"
+          class="mb-9 mt-12"
         />
 
         <form @submit="signUpWithEmailAndPassword">
@@ -165,9 +142,11 @@ async function signUpWith(strategy: any) {
 
     <!-- Feature Cards -->
     <div
-      class="gradient-bg hidden w-1/2 flex-col items-center pt-28 text-white md:pt-32 lg:flex"
+      class="gradient-bg hidden w-1/2 flex-col items-center pt-16 text-white lg:flex"
     >
-      <v-heading-1 class="max-w-[400px] text-center !leading-normal text-white">
+      <v-heading-1
+        class="mt-[6vh] max-w-[400px] text-center !leading-normal text-white"
+      >
         <span class="text-emphasis relative inline-block text-[#06BE67]">
           Accurate
         </span>

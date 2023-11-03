@@ -1,4 +1,8 @@
 /* V-INPUT */
+.v-label {
+  @apply text-base font-medium leading-normal text-gray-700;
+}
+
 .v-input--error {
   @apply text-red-500;
 }
@@ -7,18 +11,28 @@
   @apply !border-red-500;
 }
 
+.v-input__details {
+  /* @apply text-sm; */
+  @apply text-sm;
+}
+
+.v-messages__message {
+  @apply first-letter:uppercase;
+}
+
+/* TEXT FIELD */
 .v-text-field-wrapper {
   @apply relative rounded-md shadow-sm;
 }
 
-/* TEXT FIELD */
-.v-label {
-  @apply text-base font-medium leading-normal text-gray-700;
+.v-text-field {
+  @apply my-4;
 }
 
-.v-text-field {
+.v-text-field__input {
   @apply inline-flex items-center justify-start gap-2 self-stretch rounded-lg border-2 bg-white px-3.5 py-2.5;
   @apply shrink grow basis-0 text-base font-normal leading-normal text-gray-500;
+  @apply outline-none focus:border-primary-600;
 }
 
 /* OTP INPUT */

@@ -22,6 +22,7 @@ const { value, errorMessage } = useField(() => props.name);
 
 <template>
   <VInput
+    class="v-text-field"
     :error-messages="errorMessage"
     :label="label"
     :class="props.class"
@@ -35,7 +36,7 @@ const { value, errorMessage } = useField(() => props.name);
 
     <input
       v-model.lazy="value"
-      class="v-text-field outline-none focus:border-primary-600"
+      class="v-text-field__input"
       :name="name"
       :placeholder="placeholder"
       v-bind="$attrs"

@@ -17,8 +17,8 @@ function deleteUser() {
 // user initial
 const userInitial = computed(() => {
   if (!user.value) return '';
-  const { firstName, lastName } = user.value;
-  return `${firstName![0]}${lastName![0]}`;
+
+  return user.value.primaryEmailAddress?.emailAddress[0].toUpperCase() || '';
 });
 
 const rootMenu = ref(false);
@@ -60,6 +60,7 @@ const dialog = ref(false);
         <VeeTextField
           label="Company Name"
           placeholder="Enter your company name"
+          name="organizationName"
         />
       </div>
 
@@ -108,7 +109,9 @@ const dialog = ref(false);
   >
     <div class="root-menu">
       <UserInfoTile
-        :first-name="user?.firstName || ''"
+        :first-name="
+          user?.firstName || user?.primaryEmailAddress?.emailAddress || ''
+        "
         :user-initial="userInitial"
       >
         <v-button
@@ -205,9 +208,12 @@ const dialog = ref(false);
       </div>
 
       <v-divider />
+
       <div class="p-4">
         <UserInfoTile
-          :first-name="user?.firstName || ''"
+          :first-name="
+            user?.firstName || user?.primaryEmailAddress?.emailAddress || ''
+          "
           :user-initial="userInitial"
           active
         />

@@ -145,7 +145,12 @@ export const VInput = genericComponent<VInputSlots>()({
           )}
 
           {hasDetails && (
-            <div class="v-input__details">
+            <div class={[
+              'v-input__details',
+              {
+                'v-input__details--error': hasErrors.value,
+              }
+            ]}>
               <VMessages
                 id={messagesId.value}
                 active={hasMessages}

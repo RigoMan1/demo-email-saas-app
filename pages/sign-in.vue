@@ -67,94 +67,73 @@ async function signInWith(strategy: any) {
       </div>
 
       <div
-        class="mx-auto bg-white p-8 sm:mt-12 sm:max-w-[550px] sm:rounded-xl sm:p-16 sm:shadow-lg"
+        class="mx-auto bg-white px-8 py-12 sm:mt-12 sm:max-w-[550px] sm:rounded-xl sm:p-16 sm:shadow-lg"
       >
-        <v-heading-1>Sign in</v-heading-1>
+        <div class="mx-auto max-w-[400px]">
+          <v-heading-1>Sign in</v-heading-1>
 
-        <v-grid class="mt-10">
-          <v-cell span-x="6">
-            <button-social
-              type="google"
-              :loading="socialLoading === 'oauth_google'"
-              @click="signInWith('oauth_google')"
-            />
-          </v-cell>
-          <v-cell span-x="6">
-            <button-social
-              type="microsoft"
-              :loading="socialLoading === 'oauth_microsoft'"
-              @click="signInWith('oauth_microsoft')"
-            />
-          </v-cell>
-          <v-cell span-x="6">
-            <button-social
-              type="github"
-              :loading="socialLoading === 'oauth_github'"
-              @click="signInWith('oauth_github')"
-            />
-          </v-cell>
-          <v-cell span-x="6">
-            <button-social
-              type="linkedin"
-              :loading="socialLoading === 'oauth_linkedin_oidc'"
-              @click="signInWith('oauth_linkedin_oidc')"
-            />
-          </v-cell>
-        </v-grid>
-        
-        <v-divider
-          text="Or sign in with email"
-          class="mb-12 mt-16"
-        />
-
-        <form @submit="signInWithEmailAndPassword">
-          <VeeTextField
-            name="email"
-            label="Email"
-            placeholder="Enter your email"
-            autocomplete="email"
+          <AuthFormButtonGrid
+            :social-loading="socialLoading"
+            @click:github="signInWith('oauth_github')"
+            @click:google="signInWith('oauth_google')"
+            @click:linkedin="signInWith('oauth_linkedin_oidc')"
+            @click:microsoft="signInWith('oauth_microsoft')"
           />
 
-          <VeeTextField
-            name="password"
-            label="Password"
-            placeholder="Create a password"
-            type="password"
-            autocomplete="current-password"
-          >
-            <template #labelHint>
-              <nuxt-link
-                to="reset-password"
-                class="text-sm font-semibold text-[#369350]"
-              >
-                Forgot password?
-              </nuxt-link>
-            </template>
-          </VeeTextField>
-
-          <v-button
-            class="mt-4"
-            color="listcleanser"
-            text="Sign In"
-            loading-text="Signing in..."
-            :loading="loading"
-            block
+          <v-divider
+            text="Or sign in with email"
+            class="mb-9 mt-12"
           />
-        </form>
-      </div>
 
-      <v-text
-        class="mt-8 block text-center"
-        variant="body-2"
-      >
-        Don’t have an account yet?
-        <nuxt-link
-          to="sign-up"
-          class="font-semibold text-[#369350]"
+          <form @submit="signInWithEmailAndPassword">
+            <VeeTextField
+              name="email"
+              label="Email"
+              placeholder="Enter your email"
+              autocomplete="email"
+            />
+
+            <VeeTextField
+              name="password"
+              label="Password"
+              placeholder="Create a password"
+              type="password"
+              autocomplete="current-password"
+            >
+              <template #labelHint>
+                <nuxt-link
+                  to="reset-password"
+                  class="text-sm font-semibold text-[#369350]"
+                >
+                  Forgot password?
+                </nuxt-link>
+              </template>
+            </VeeTextField>
+
+            <v-button
+              class="mt-6"
+              color="listcleanser"
+              text="Sign In"
+              loading-text="Signing in..."
+              :loading="loading"
+              block
+            />
+          </form>
+        </div>
+
+        <v-text
+          class="mt-8 block pb-16 text-center"
+          variant="body-2"
         >
-          Sign up
-        </nuxt-link>
-      </v-text>
+          Don’t have an account yet?
+          <nuxt-link
+            to="sign-up"
+            class="font-semibold text-[#369350]"
+          >
+            Sign up
+          </nuxt-link>
+        </v-text>
+      </div>
     </div>
   </div>
 </template>
