@@ -5,9 +5,15 @@ definePageMeta({
 </script>
 
 <template>
-  <v-app>
-    <AppBar />
-  </v-app>
+  <div>
+    <EmailVerifyBanner />
+    <v-app>
+      <AppBar />
+      <v-main>
+        <div class="container mt-12"></div>
+      </v-main>
+    </v-app>
+  </div>
 </template>
 
 <style></style>
