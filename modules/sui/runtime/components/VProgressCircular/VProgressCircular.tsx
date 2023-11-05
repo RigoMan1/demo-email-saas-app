@@ -34,7 +34,9 @@ export const makeVProgressCircularProps = propsFactory(
       default: 4,
     },
 
-    ...makeColorProps(),
+    ...makeColorProps({
+      color: null,      
+    }),
     ...makeComponentProps(),
     ...makeSizeProps(),
     ...makeTagProps({ tag: 'div' }),
