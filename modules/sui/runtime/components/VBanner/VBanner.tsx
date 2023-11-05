@@ -97,23 +97,20 @@ export const VBanner = genericComponent<VBannerSlots>()({
           )}
 
           <div class="v-banner__content">
-            <p
-              class={['v-banner-text']}
-              key="text"
-            >
+            
               {slots.default?.() ?? props.text}
-            </p>
+            
           </div>
 
-          {slots.actions ||
-            (props.closeable && (
+          {slots.actions &&
+             (
               <div
-                class={['v-banner-actions', props.class]}
+                class={['v-banner-actions']}
                 style={props.style}
               >
                 {slots.actions?.()}
               </div>
-            ))}
+            )}
         </props.tag>
       );
     });

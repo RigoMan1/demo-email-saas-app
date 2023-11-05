@@ -15,7 +15,7 @@
 
 
 .v-banner {
-  @apply p-4 text-center;
+  @apply p-3.5;
 }
 
 .v-banner--color-error {

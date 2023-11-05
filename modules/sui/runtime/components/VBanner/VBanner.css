@@ -10,7 +10,7 @@
   flex: 1 1;
   grid-template-areas: 'prepend content actions';
   grid-template-columns: max-content auto max-content;
-  grid-template-rows: max-content max-content;
+  grid-template-rows: auto;
   overflow: hidden;
   position: relative;
   width: 100%;
@@ -26,9 +26,13 @@
 }
 
 .v-banner__content {
-  align-items: center;
+  height: 100%;
   display: flex;
+  align-items: center;
+  justify-content: center;
   grid-area: content;
+
+  color: var(--v-banner-text-color);
 }
 
 .v-banner__prepend {
@@ -45,19 +49,11 @@
   justify-content: flex-end;
 }
 
-.v-banner-text {
-  width: 100%;
-  -webkit-box-orient: vertical;
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--v-banner-text-color);
-}
-
 .v-banner__close {
   margin: .5rem;
   color: var(--v-banner-close-color);
 }
 
-.v-banner__close + .v-banner__content {
+.v-banner__close+.v-banner__content {
   padding-right: 2rem;
 }
