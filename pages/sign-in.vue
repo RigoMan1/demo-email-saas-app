@@ -69,7 +69,7 @@ async function signInWith(strategy: any) {
       </div>
 
       <div
-        class="mx-auto bg-white px-8 py-12 sm:mt-12 sm:max-w-[550px] sm:rounded-xl sm:p-16 sm:shadow-lg"
+        class="mx-auto bg-white px-8 py-12 pb-16 sm:mt-12 sm:max-w-[550px] sm:rounded-xl sm:p-16 sm:shadow-lg"
       >
         <div class="mx-auto max-w-[400px]">
           <v-heading-1>Sign in</v-heading-1>
@@ -124,7 +124,7 @@ async function signInWith(strategy: any) {
         </div>
 
         <v-text
-          class="mt-8 block pb-16 text-center"
+          class="mt-8 block text-center"
           variant="body-2"
         >
           Don’t have an account yet?
