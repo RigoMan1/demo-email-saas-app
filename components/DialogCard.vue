@@ -5,25 +5,30 @@ const props = withDefaults(
   defineProps<{
     modelValue: boolean;
 
-    color: Color;
-
     icon?: string;
+    iconColor?: Color;
 
     title?: string;
     text?: string;
 
-    primaryActionText?: string;
     secondaryActionText?: string;
+    secondaryActionColor?: Color;
+
+    primaryActionText?: string;
+    primaryActionColor?: Color;
   }>(),
   {
-    color: 'primary',
+    iconColor: 'primary',
     icon: '',
 
     title: '',
     text: '',
 
-    primaryActionText: '',
     secondaryActionText: '',
+    secondaryActionColor: 'light',
+
+    primaryActionText: '',
+    primaryActionColor: 'primary',
   }
 );
 
@@ -52,7 +57,8 @@ const dialog = computed({
     <div class="mx-auto w-full rounded-lg bg-white p-6 text-center shadow-xl">
       <VAvatar
         size="lg"
-        class="bg-primary-600 bg-opacity-20 text-primary-600"
+        variant="tonal"
+        :color="iconColor"
         :icon="icon"
       >
         <VProgressCircular
@@ -70,7 +76,7 @@ const dialog = computed({
           <v-button
             v-if="secondaryActionText"
             variant="outlined"
-            color="light"
+            :color="secondaryActionColor"
             :text="secondaryActionText"
             block
             @click="emit('click:secondary-action')"
@@ -78,7 +84,7 @@ const dialog = computed({
           <v-button
             v-if="primaryActionText"
             :text="primaryActionText"
-            :color="color"
+            :color="primaryActionColor"
             block
             @click="emit('click:primary-action')"
           />

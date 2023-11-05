@@ -8,16 +8,21 @@
   border: 1px solid magenta;
 }
 
-
 .v-divider {
   color: #6C7789;
 }
 
-
-
-
 .v-banner__content {
   @apply p-3.5;
+}
+
+.v-progress-circular--color-primary {
+  --vpc-fill-color: theme('colors.primary.600');
+  --vpc-track-color: #D5C4F5;
+}
+
+.v-menu .v-overlay__content>div {
+  @apply flex flex-col rounded-md bg-white shadow-md;
 }
 
 .v-banner--color-error {
@@ -30,11 +35,22 @@
   --v-banner-text-color: theme('colors.white');
 }
 
-.v-progress-circular--color-primary {
-  --vpc-fill-color: theme('colors.primary.600');
-  --vpc-track-color: #D5C4F5;
+.v-avatar--color-primary {
+  @apply bg-primary-600 text-primary-600;
 }
 
-.v-menu .v-overlay__content>div {
-  @apply flex flex-col rounded-md bg-white shadow-md;
+.v-avatar--color-error {
+  @apply bg-red-500 text-red-500;
+}
+
+.v-avatar--color-white {
+  @apply bg-white text-white;
+}
+
+.v-avatar--variant-filled {
+  @apply !text-white;
+}
+
+.v-avatar--variant-tonal {
+  @apply bg-opacity-20;
 }

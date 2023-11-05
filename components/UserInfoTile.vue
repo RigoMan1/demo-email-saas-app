@@ -22,7 +22,10 @@ defineProps({
       class="mx-3 !rounded-full"
       variant="tonal"
     >
-      <v-avatar size="xl">
+      <v-avatar
+        size="lg"
+        variant="tonal"
+      >
         {{ userInitial }}
       </v-avatar>
     </v-button>

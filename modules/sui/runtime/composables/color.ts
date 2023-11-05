@@ -19,6 +19,9 @@ export const allowedColors = [
 
   'light',
   'dark',
+
+  'white',
+  'black',
   null
 ] as const
 

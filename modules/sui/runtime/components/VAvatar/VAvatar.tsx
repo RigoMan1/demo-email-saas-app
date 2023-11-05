@@ -5,6 +5,8 @@ import VIcon from '../VIcon/VIcon.vue';
 import { makeComponentProps } from '../../composables/component';
 import { makeSizeProps, useSize } from '../../composables/size';
 import { makeTagProps } from '../../composables/tag';
+import { makeColorProps, useColor } from '../../composables/color';
+import { makeVariantProps, useVariant } from '../../composables/variant';
 
 // Utilities
 import { genericComponent, propsFactory, useRender } from '../../util';
@@ -17,6 +19,8 @@ export const makeVAvatarProps = propsFactory(
     ...makeComponentProps(),
     ...makeSizeProps(),
     ...makeTagProps(),
+    ...makeColorProps(),
+    ...makeVariantProps(),
   },
   'VAvatar'
 );
@@ -28,10 +32,12 @@ export const VAvatar = genericComponent()({
 
   setup(props, { slots }) {
     const { sizeClasses, sizeStyles } = useSize(props);
+    const { colorClasses } = useColor(props);
+    const { variantClasses } = useVariant(props);
 
     useRender(() => (
       <props.tag
-        class={['v-avatar', sizeClasses.value, props.class]}
+        class={['v-avatar', colorClasses.value, variantClasses.value, sizeClasses.value, props.class]}
         style={[sizeStyles.value, props.style]}
       >
         {props.image ? (

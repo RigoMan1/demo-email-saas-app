@@ -136,7 +136,6 @@ const countdown = computed(() => {
   <div>
     <DialogCard
       v-model="dialogs.code"
-      color="primary"
       icon="i-heroicons-lock-closed"
       title="Enter the code we sent to your email."
       secondary-action-text="Cancel"
@@ -155,7 +154,6 @@ const countdown = computed(() => {
 
     <DialogCard
       v-model="dialogs.loading"
-      color="primary"
       loading
       title="Verifying your email..."
       text="Your free credits are on the way!"
@@ -163,7 +161,6 @@ const countdown = computed(() => {
 
     <DialogCard
       v-model="dialogs.success"
-      color="primary"
       icon="i-heroicons-check-circle"
       title="Success! Your email was verified."
       text="Click below to claim your free credits."
@@ -173,7 +170,7 @@ const countdown = computed(() => {
 
     <DialogCard
       v-model="dialogs.error"
-      color="primary"
+      icon-color="error"
       icon="i-heroicons-exclamation-circle"
       title="There was an error verifying your email."
       text="Please try again or contact support for help. support@listcleanser.com"
@@ -205,7 +202,9 @@ const countdown = computed(() => {
           <template v-else>
             <VAvatar
               size="lg"
-              class="mr-4 bg-white bg-opacity-20"
+              color="white"
+              variant="tonal"
+              class="mr-4"
               icon="i-heroicons-exclamation-triangle"
             />
 

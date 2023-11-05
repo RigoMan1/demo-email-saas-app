@@ -88,10 +88,7 @@ const dialog = ref(false);
     class="ml-5 max-h-[4rem] rounded-full pr-2 text-white"
     @click="handleRootMenu"
   >
-    <v-avatar
-      size="lg"
-      class="bg-primary-600 !text-white"
-    >
+    <v-avatar size="lg">
       <span class="text-h5">{{ userInitial }}</span>
     </v-avatar>
 
