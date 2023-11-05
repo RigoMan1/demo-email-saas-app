@@ -52,14 +52,16 @@ async function signInWith(strategy: any) {
 
 <template>
   <div>
-    <VBanner
-      v-if="clerkError"
-      color="error"
-      :text="clerkError"
-      sticky
-      closeable
-      @click:close="clerkError = null"
-    />
+    <VExpandTransition>
+      <VBanner
+        v-if="clerkError"
+        color="error"
+        :text="clerkError"
+        sticky
+        closeable
+        @click:close="clerkError = null"
+      />
+    </VExpandTransition>
 
     <div class="gradient-bg h-[700px]">
       <div class="p-8">

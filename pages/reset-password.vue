@@ -89,15 +89,18 @@ const reset = async (password: string) => {
 
 <template>
   <div class="gradient-bg flex h-full flex-col items-center justify-center">
-    <VBanner
-      v-if="clerkError"
-      color="error"
-      :text="clerkError"
-      sticky
-      closeable
-      @click:close="clerkError = null"
-    />
-
+    <div class="w-full">
+      <VExpandTransition>
+        <VBanner
+          v-if="clerkError"
+          color="error"
+          :text="clerkError"
+          sticky
+          closeable
+          @click:close="clerkError = null"
+        />
+      </VExpandTransition>
+    </div>
     <div class="w-full p-8">
       <AppLogo light />
     </div>

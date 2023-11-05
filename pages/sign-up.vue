@@ -64,14 +64,16 @@ async function signUpWith(strategy: any) {
 <template>
   <div class="flex h-full">
     <div class="w-full pb-16 lg:w-1/2">
-      <VBanner
-        v-if="clerkError"
-        color="error"
-        :text="clerkError"
-        sticky
-        closeable
-        @click:close="clerkError = null"
-      />
+      <VExpandTransition>
+        <VBanner
+          v-if="clerkError"
+          color="error"
+          :text="clerkError"
+          sticky
+          closeable
+          @click:close="clerkError = null"
+        />
+      </VExpandTransition>
       <div class="pl-8 pt-8">
         <AppLogo />
       </div>
