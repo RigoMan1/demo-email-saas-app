@@ -7,12 +7,11 @@ import { useProxiedModel } from '../../composables/proxiedModel';
 import { makeComponentProps } from '../../composables/component';
 
 // Utilities
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import {
   filterInputAttrs,
   focusChild,
   genericComponent,
-  IN_BROWSER,
   propsFactory,
   useRender,
 } from '../../util';
@@ -100,8 +99,6 @@ export const VOtpInput = genericComponent<VOtpInputSlots>()({
         target = model.value.length;
       } else if (focusIndex.value + 1 !== Number(props.length)) {
         target = 'next';
-      } else {
-        requestAnimationFrame(() => current.value?.blur());
       }
 
       if (target) focusChild(contentRef.value!, target);
@@ -178,10 +175,9 @@ export const VOtpInput = genericComponent<VOtpInputSlots>()({
     watch(focusIndex, (val) => {
       if (val < 0) return;
 
-      IN_BROWSER &&
-        window.requestAnimationFrame(() => {
-          inputRef.value[val]?.select();
-        });
+      nextTick(() => {
+        inputRef.value[val]?.select();
+      });
     });
 
     useRender(() => {
@@ -226,7 +222,7 @@ export const VOtpInput = genericComponent<VOtpInputSlots>()({
                     autofocus={i === 0 && props.autofocus}
                     autocomplete="one-time-code"
                     class={['v-otp-input__field']}
-                    inputmode="text"
+                    inputmode={ props.type === 'number' ? 'numeric' : 'text' }
                     min={props.type === 'number' ? 0 : undefined}
                     maxlength="1"
                     placeholder={props.placeholder}
