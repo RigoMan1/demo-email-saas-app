@@ -42,11 +42,10 @@
 }
 
 .v-banner-actions {
-  align-self: flex-end;
+  grid-area: actions;
   display: flex;
   flex: 0 1;
-  grid-area: actions;
-  justify-content: flex-end;
+  align-self: center;
 }
 
 .v-banner__close {

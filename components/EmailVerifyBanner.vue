@@ -173,17 +173,28 @@ const countdown = computed(() => {
       icon-color="error"
       icon="i-heroicons-exclamation-circle"
       title="There was an error verifying your email."
-      text="Please try again or contact support for help. support@listcleanser.com"
+      text="Please try again or contact support for help."
       secondary-action-text="Cancel"
       primary-action-text="Try Again"
+      @click:secondary-action="closeDialog('error')"
       @click:primary-action="tryAgain"
-    />
+    >
+      <span class="underline">support@listcleanser.com</span>
+    </DialogCard>
 
     <VExpandTransition>
       <VBanner
         v-if="verificationStatus !== 'verified'"
         class="bg-primary-600 text-white"
       >
+        <template #actions>
+          <v-button
+            color="white"
+            text="Verify"
+            variant="tonal"
+            @click="openDialog('code')"
+          />
+        </template>
         <div class="flex items-center justify-center">
           <template v-if="isResending">
             <VProgressCircular

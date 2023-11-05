@@ -12,6 +12,10 @@
   color: #6C7789;
 }
 
+.v-banner {
+  @apply px-4
+}
+
 .v-banner__content {
   @apply p-3.5;
 }

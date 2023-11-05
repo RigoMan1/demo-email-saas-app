@@ -142,6 +142,15 @@
   @apply hover:border-blue-600 hover:bg-blue-600;
 }
 
+.v-button--color-white {
+  @apply border-white bg-white text-white;
+  @apply hover:border-gray-200 hover:bg-gray-200;
+}
+
+.v-button--color-white.v-button--variant-filled {
+  @apply !text-[#344054];
+}
+
 .v-button--color-light {
   @apply border-gray-300 bg-gray-400 text-[#344054];
   @apply hover:border-gray-400 hover:bg-gray-400;
