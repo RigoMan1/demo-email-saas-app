@@ -74,15 +74,17 @@ function switchOrg() {
 </script>
 
 <template>
-  <div class="flex w-full items-center py-2">
+  <div class="flex w-full items-center px-4 py-3">
     <v-button
       scale="3rem"
       class="!rounded-full"
       variant="tonal"
+      unstyled
     >
       <v-avatar
         size="lg"
         variant="tonal"
+        :color="active ? 'primary' : 'light'"
       >
         {{ displayInitial }}
       </v-avatar>
@@ -106,31 +108,31 @@ function switchOrg() {
 
     <div class="flex-1" />
 
-    <slot />
+    <slot>
+      <v-button
+        v-if="orgInvite"
+        variant="outlined"
+        size="xs"
+        @click="orgInvite.accept"
+      >
+        Accept
+      </v-button>
 
-    <v-button
-      v-if="orgInvite"
-      variant="outlined"
-      size="xs"
-      @click="orgInvite.accept"
-    >
-      Accept
-    </v-button>
+      <v-button
+        v-if="showSwitchOrgButton"
+        variant="text"
+        size="xs"
+        color="light"
+        icon="i-heroicons-arrows-right-left"
+        @click="switchOrg"
+      />
 
-    <v-button
-      v-if="showSwitchOrgButton"
-      variant="text"
-      size="xs"
-      color="light"
-      icon="i-heroicons-arrows-right-left"
-      @click="switchOrg"
-    />
-
-    <span
-      v-if="active"
-      class="inline-flex h-5 w-14 items-center justify-center gap-1 rounded bg-violet-200 px-1.5 py-0.5 text-center text-xs font-semibold uppercase text-violet-500"
-    >
-      active
-    </span>
+      <span
+        v-if="active"
+        class="inline-flex h-5 w-14 items-center justify-center gap-1 rounded bg-violet-200 px-1.5 py-0.5 text-center text-xs font-semibold uppercase text-violet-500"
+      >
+        active
+      </span>
+    </slot>
   </div>
 </template>

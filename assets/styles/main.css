@@ -51,6 +51,10 @@
   @apply bg-white text-white;
 }
 
+.v-avatar--color-light {
+  @apply bg-gray-400 text-gray-500;
+}
+
 .v-avatar--variant-filled {
   @apply !text-white;
 }

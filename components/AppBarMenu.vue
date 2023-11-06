@@ -1,8 +1,33 @@
 <script setup lang="ts">
-import { useClerk, useUser } from 'vue-clerk';
+import type {
+  UserOrganizationInvitationResource,
+  ClerkPaginatedResponse,
+  OrganizationMembershipResource,
+} from '@clerk/types';
+import { useClerk, useUser, useAuth } from 'vue-clerk';
 
 const { signOut } = useClerk();
 const { user } = useUser();
+
+const auth = useAuth();
+
+const activeOrg = computed(() => {
+  if (auth.orgId.value) {
+    return orgMemberships.value?.find(
+      (org) => org.organization.id === auth.orgId.value
+    );
+  }
+  return null;
+});
+
+const orgMemberships = ref<OrganizationMembershipResource[]>();
+const orgInvites =
+  ref<ClerkPaginatedResponse<UserOrganizationInvitationResource>>();
+
+watchEffect(async () => {
+  orgInvites.value = await user.value?.getOrganizationInvitations();
+  orgMemberships.value = await user.value?.getOrganizationMemberships();
+});
 
 function handleSignOut() {
   signOut();
@@ -15,7 +40,7 @@ function deleteUser() {
 }
 
 const rootMenu = ref(false);
-const switchTeamMenu = ref(true);
+const switchTeamMenu = ref(false);
 
 function handleRootMenu() {
   rootMenu.value = true;
@@ -29,11 +54,13 @@ function handleSwitchTeamMenu() {
 
 const dialog = ref(false);
 
-// user initial
-const userInitial = computed(() => {
-  if (!user.value) return '';
-
-  return user.value.primaryEmailAddress?.emailAddress[0].toUpperCase() || '';
+// Display Name
+const displayInitial = computed(() => {
+  if (activeOrg.value) {
+    return activeOrg.value.organization.name[0].toUpperCase() || '';
+  } else if (user.value) {
+    return user.value.primaryEmailAddress?.emailAddress[0].toUpperCase() || '';
+  }
 });
 </script>
 
@@ -89,7 +116,7 @@ const userInitial = computed(() => {
     @click="handleRootMenu"
   >
     <v-avatar size="lg">
-      <span class="text-h5">{{ userInitial }}</span>
+      <span class="text-h5">{{ displayInitial }}</span>
     </v-avatar>
 
     <v-icon
@@ -106,8 +133,24 @@ const userInitial = computed(() => {
   >
     <div class="root-menu">
       <ProfileInfoTile
-        v-if="user"
+        v-if="!activeOrg && user"
         :user="user"
+        active
+      >
+        <v-button
+          size="xs"
+          variant="text"
+          color="light"
+          class="ml-auto mr-1 rounded"
+          @click="handleSwitchTeamMenu"
+        >
+          <v-icon name="i-heroicons-chevron-up-down" />
+        </v-button>
+      </ProfileInfoTile>
+      <ProfileInfoTile
+        v-else-if="activeOrg"
+        :org="activeOrg"
+        active
       >
         <v-button
           size="xs"
@@ -180,7 +223,19 @@ const userInitial = computed(() => {
     </div>
   </v-menu>
 
-  <OrgSwitcher />
+  <v-menu
+    v-model="switchTeamMenu"
+    :close-on-content-click="false"
+    content-class="right-8 top-20 origin-top-right"
+  >
+    <OrgSwitcher
+      :user="user"
+      :org-memberships="orgMemberships"
+      :org-invites="orgInvites"
+      :active-org="activeOrg"
+      @click:header-button="handleRootMenu"
+    />
+  </v-menu>
 </template>
 
 <style></style>
