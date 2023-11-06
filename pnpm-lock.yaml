@@ -1,6 +1,7 @@
 lockfileVersion: 5.3
 
 specifiers:
+  '@clerk/types': ^3.57.1
   '@egoist/tailwindcss-icons': ^1.4.0
   '@iconify-json/heroicons': ^1.1.13
   '@iconify-json/heroicons-solid': ^1.1.8
@@ -23,6 +24,7 @@ specifiers:
   yup: ^1.3.2
 
 dependencies:
+  '@clerk/types': 3.57.1
   '@egoist/tailwindcss-icons': 1.4.0
   '@iconify-json/heroicons': 1.1.13
   '@iconify-json/heroicons-solid': 1.1.8
@@ -489,6 +491,13 @@ packages:
 
   /@clerk/types/3.57.0:
     resolution: {integrity: sha512-i+XqgqRbcMn5gMwWGiA3W6lCTSDYdonDAgoJgNyRemQg7Zesnbd4OoJZfqyW6vN3wvD9Bl+gMb7gQ3VquNWUOA==}
+    engines: {node: '>=14'}
+    dependencies:
+      csstype: 3.1.1
+    dev: false
+
+  /@clerk/types/3.57.1:
+    resolution: {integrity: sha512-x7eIEwEf3S/vvhBPt6gyojtiKInpM5EF03OUUib3eDwDvuSxAjf55K553yZkclbJ+LOLmIdonuSDaOrKvyhwKw==}
     engines: {node: '>=14'}
     dependencies:
       csstype: 3.1.1

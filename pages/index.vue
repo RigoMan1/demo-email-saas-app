@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { OrganizationSwitcher } from 'vue-clerk';
 definePageMeta({
   middleware: 'auth',
 });
@@ -10,7 +11,9 @@ definePageMeta({
     <v-app>
       <AppBar />
       <v-main>
-        <div class="container mt-12"></div>
+        <div class="container mt-12">
+          <OrganizationSwitcher />
+        </div>
       </v-main>
     </v-app>
   </div>

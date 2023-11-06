@@ -14,15 +14,8 @@ function deleteUser() {
   navigateTo('/sign-in');
 }
 
-// user initial
-const userInitial = computed(() => {
-  if (!user.value) return '';
-
-  return user.value.primaryEmailAddress?.emailAddress[0].toUpperCase() || '';
-});
-
 const rootMenu = ref(false);
-const switchTeamMenu = ref(false);
+const switchTeamMenu = ref(true);
 
 function handleRootMenu() {
   rootMenu.value = true;
@@ -35,6 +28,13 @@ function handleSwitchTeamMenu() {
 }
 
 const dialog = ref(false);
+
+// user initial
+const userInitial = computed(() => {
+  if (!user.value) return '';
+
+  return user.value.primaryEmailAddress?.emailAddress[0].toUpperCase() || '';
+});
 </script>
 
 <template>
@@ -105,11 +105,9 @@ const dialog = ref(false);
     content-class="right-8 top-20 origin-top-right"
   >
     <div class="root-menu">
-      <UserInfoTile
-        :first-name="
-          user?.firstName || user?.primaryEmailAddress?.emailAddress || ''
-        "
-        :user-initial="userInitial"
+      <ProfileInfoTile
+        v-if="user"
+        :user="user"
       >
         <v-button
           size="xs"
@@ -120,7 +118,7 @@ const dialog = ref(false);
         >
           <v-icon name="i-heroicons-chevron-up-down" />
         </v-button>
-      </UserInfoTile>
+      </ProfileInfoTile>
 
       <v-divider />
 
@@ -182,54 +180,7 @@ const dialog = ref(false);
     </div>
   </v-menu>
 
-  <v-menu
-    v-model="switchTeamMenu"
-    :close-on-content-click="false"
-    content-class="right-8 top-20 origin-top-right"
-  >
-    <div class="w-[260px]">
-      <div class="p-4">
-        <v-button
-          variant="outlined"
-          color="light"
-          scale="2.25rem"
-          class="rounded-md"
-          @click="handleRootMenu"
-        >
-          <v-icon
-            size="sm"
-            name="i-heroicons-chevron-left"
-          />
-        </v-button>
-        <v-heading-3 class="ml-4 inline">Switch Team</v-heading-3>
-      </div>
-
-      <v-divider />
-
-      <div class="p-4">
-        <UserInfoTile
-          :first-name="
-            user?.firstName || user?.primaryEmailAddress?.emailAddress || ''
-          "
-          :user-initial="userInitial"
-          active
-        />
-      </div>
-
-      <v-divider />
-
-      <div class="p-4">
-        <v-button
-          text="New Team"
-          prepend-icon="i-heroicons-plus"
-          variant="outlined"
-          color="light"
-          block
-          @click="dialog = true"
-        />
-      </div>
-    </div>
-  </v-menu>
+  <OrgSwitcher />
 </template>
 
 <style></style>
