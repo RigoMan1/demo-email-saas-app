@@ -99,60 +99,59 @@ const countdown = computed(() => {
 </script>
 
 <template>
+  <DialogCard
+    v-model="dialogs.code"
+    icon="i-heroicons-lock-closed"
+    title="Enter the code we sent to your email."
+    secondary-action-text="Cancel"
+    primary-action-text="Confirm"
+    @click:primary-action="handleVerifyEmail"
+    @click:secondary-action="closeDialog('code')"
+  >
+    <form>
+      <VeeOtpField
+        :error-messages="clerkError"
+        name="code"
+        class="my-6"
+      />
+    </form>
+  </DialogCard>
+
+  <DialogCard
+    v-model="dialogs.loading"
+    loading
+    title="Verifying your email..."
+    text="Your free credits are on the way!"
+  />
+
+  <DialogCard
+    v-model="dialogs.success"
+    icon="i-heroicons-check-circle"
+    title="Success! Your email was verified."
+    text="Click below to claim your free credits."
+    primary-action-text="Add 500 Free Credits"
+    @click:primary-action="closeDialog('success')"
+  />
+
+  <DialogCard
+    v-model="dialogs.error"
+    icon-color="error"
+    icon="i-heroicons-exclamation-circle"
+    title="There was an error verifying your email."
+    text="Please try again or contact support for help."
+    secondary-action-text="Cancel"
+    primary-action-text="Try Again"
+    @click:secondary-action="closeDialog('error')"
+    @click:primary-action="openDialog('code')"
+  >
+    <span class="underline">support@listcleanser.com</span>
+  </DialogCard>
   <v-app-bar
     v-if="user && verificationStatus !== 'verified'"
     class="w-full"
     height="76"
   >
-    <DialogCard
-      v-model="dialogs.code"
-      icon="i-heroicons-lock-closed"
-      title="Enter the code we sent to your email."
-      secondary-action-text="Cancel"
-      primary-action-text="Confirm"
-      @click:primary-action="handleVerifyEmail"
-      @click:secondary-action="closeDialog('code')"
-    >
-      <form>
-        <VeeOtpField
-          :error-messages="clerkError"
-          name="code"
-          class="my-6"
-        />
-      </form>
-    </DialogCard>
-
-    <DialogCard
-      v-model="dialogs.loading"
-      loading
-      title="Verifying your email..."
-      text="Your free credits are on the way!"
-    />
-
-    <DialogCard
-      v-model="dialogs.success"
-      icon="i-heroicons-check-circle"
-      title="Success! Your email was verified."
-      text="Click below to claim your free credits."
-      primary-action-text="Add 500 Free Credits"
-      @click:primary-action="closeDialog('success')"
-    />
-
-    <DialogCard
-      v-model="dialogs.error"
-      icon-color="error"
-      icon="i-heroicons-exclamation-circle"
-      title="There was an error verifying your email."
-      text="Please try again or contact support for help."
-      secondary-action-text="Cancel"
-      primary-action-text="Try Again"
-      @click:secondary-action="closeDialog('error')"
-      @click:primary-action="openDialog('code')"
-    >
-      <span class="underline">support@listcleanser.com</span>
-    </DialogCard>
-
-    <VBanner class="bg-primary-600 text-white">
+    <VBanner class="h-full bg-primary-600 text-white">
       <template #actions>
         <v-button
           color="white"
