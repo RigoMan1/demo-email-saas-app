@@ -1,21 +1,14 @@
 <script setup lang="ts">
 import { OrganizationSwitcher } from 'vue-clerk';
+
 definePageMeta({
   middleware: 'auth',
 });
 </script>
 
 <template>
-  <div>
-    <EmailVerifyBanner />
-    <v-app>
-      <AppBar />
-      <v-main>
-        <div class="container mt-12">
-          <OrganizationSwitcher />
-        </div>
-      </v-main>
-    </v-app>
+  <div class="container mt-12 h-[200vh]">
+    <OrganizationSwitcher />
   </div>
 </template>
 

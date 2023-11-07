@@ -2,6 +2,8 @@
 import { string } from 'yup';
 import { useSignUp } from 'vue-clerk';
 
+definePageMeta({ layout: 'auth' });
+
 const { handleSubmit } = useForm({
   validationSchema: {
     email: string().required().email(),

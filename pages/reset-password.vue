@@ -2,6 +2,8 @@
 import { string, object } from 'yup';
 import { useSignIn } from 'vue-clerk';
 
+definePageMeta({ layout: 'auth' });
+
 const clerkError = ref<string | null>(null);
 
 const { signIn, setActive } = useSignIn();
