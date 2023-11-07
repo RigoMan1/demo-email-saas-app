@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { string } from 'yup';
 import type {
   UserOrganizationInvitationResource,
   ClerkPaginatedResponse,
@@ -6,7 +7,7 @@ import type {
 } from '@clerk/types';
 import { useClerk, useUser, useAuth } from 'vue-clerk';
 
-const { signOut } = useClerk();
+const { signOut, createOrganization } = useClerk();
 const { user } = useUser();
 
 const auth = useAuth();
@@ -39,10 +40,29 @@ function deleteUser() {
   navigateTo('/sign-in');
 }
 
-const { dialogs, closeDialog, openDialog } = useDialogManager({
+// Create New Team
+const { dialogs, closeDialog, openDialog, onCloseDialog } = useDialogManager({
   rootMenu: false,
   switchTeamMenu: false,
   newTeam: false,
+});
+
+onCloseDialog('newTeam', () => {
+  resetField('orgName');
+});
+
+const { handleSubmit, resetField } = useForm({
+  validationSchema: { orgName: string() },
+});
+
+const isLoading = ref(false);
+const createNewTeam = handleSubmit(async ({ orgName }) => {
+  isLoading.value = true;
+
+  await createOrganization({ name: orgName });
+  closeDialog('newTeam');
+
+  isLoading.value = false;
 });
 
 // Display Name
@@ -60,6 +80,7 @@ const displayInitial = computed(() => {
     <v-dialog
       v-model="dialogs.newTeam"
       class="w-[460px]"
+      persistent
     >
       <div class="mx-auto w-full rounded-lg bg-white shadow-xl">
         <div class="flex items-center justify-between px-6 py-3">
@@ -79,7 +100,7 @@ const displayInitial = computed(() => {
           <VeeTextField
             label="Company Name"
             placeholder="Enter your company name"
-            name="organizationName"
+            name="orgName"
           />
         </div>
 
@@ -96,7 +117,9 @@ const displayInitial = computed(() => {
 
           <v-button
             text="Create Team"
+            :loading="isLoading"
             block
+            @click="createNewTeam"
           />
         </div>
       </div>
