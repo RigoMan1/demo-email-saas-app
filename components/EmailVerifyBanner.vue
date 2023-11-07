@@ -2,37 +2,18 @@
 import { string } from 'yup';
 import { useUser } from 'vue-clerk';
 
-// dialogs
-const dialogs = ref({
+const { dialogs, closeDialog, openDialog, onCloseDialog } = useDialogManager({
   code: false,
   success: false,
   error: false,
   loading: false,
 });
 
-const closeAllDialogs = () => {
-  dialogs.value = {
-    code: false,
-    success: false,
-    error: false,
-    loading: false,
-  };
-};
+onCloseDialog('code', () => {
+  clerkError.value = '';
+  resetField('code');
+});
 
-const dialogOverlay = ref(false);
-
-function openDialog(dialog: keyof typeof dialogs.value) {
-  dialogOverlay.value = true;
-  closeAllDialogs();
-  dialogs.value[dialog] = true;
-}
-
-function closeDialog(dialog: keyof typeof dialogs.value) {
-  dialogOverlay.value = false;
-  dialogs.value[dialog] = false;
-}
-
-// verification
 const { user } = useUser();
 
 const verificationStatus = computed(() => {
@@ -108,21 +89,6 @@ const handleVerifyEmail = handleSubmit(async ({ code }) => {
   }
 });
 
-function tryAgain() {
-  openDialog('code');
-}
-
-// reset form when dialog is closed
-watch(
-  () => dialogs.value.code,
-  (value) => {
-    if (!value) {
-      clerkError.value = '';
-      resetField('code');
-    }
-  }
-);
-
 // timer
 const countdown = computed(() => {
   const seconds = String(timer.seconds.value).padStart(2, '0');
@@ -177,7 +143,7 @@ const countdown = computed(() => {
       secondary-action-text="Cancel"
       primary-action-text="Try Again"
       @click:secondary-action="closeDialog('error')"
-      @click:primary-action="tryAgain"
+      @click:primary-action="openDialog('code')"
     >
       <span class="underline">support@listcleanser.com</span>
     </DialogCard>

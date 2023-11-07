@@ -13,7 +13,7 @@ defineProps<{
   user?: UserResource | null | undefined;
 }>();
 
-const emit = defineEmits(['click:header-button']);
+const emit = defineEmits(['click:header-button', 'click:new-team']);
 </script>
 
 <template>
@@ -88,8 +88,8 @@ const emit = defineEmits(['click:header-button']);
         variant="outlined"
         color="light"
         block
+        @click="emit('click:new-team')"
       />
-      <!-- @click="dialog = true" -->
     </div>
   </div>
 </template>

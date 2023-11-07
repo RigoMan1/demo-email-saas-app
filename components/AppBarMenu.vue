@@ -39,20 +39,11 @@ function deleteUser() {
   navigateTo('/sign-in');
 }
 
-const rootMenu = ref(false);
-const switchTeamMenu = ref(false);
-
-function handleRootMenu() {
-  rootMenu.value = true;
-  switchTeamMenu.value = false;
-}
-
-function handleSwitchTeamMenu() {
-  rootMenu.value = false;
-  switchTeamMenu.value = true;
-}
-
-const dialog = ref(false);
+const { dialogs, closeDialog, openDialog } = useDialogManager({
+  rootMenu: false,
+  switchTeamMenu: false,
+  newTeam: false,
+});
 
 // Display Name
 const displayInitial = computed(() => {
@@ -66,7 +57,7 @@ const displayInitial = computed(() => {
 
 <template>
   <v-dialog
-    v-model="dialog"
+    v-model="dialogs.newTeam"
     class="w-[460px]"
   >
     <div class="mx-auto w-full rounded-lg bg-white shadow-xl">
@@ -77,7 +68,7 @@ const displayInitial = computed(() => {
           color="light"
           iscale="2.25rem"
           icon="i-heroicons-x-mark"
-          @click="dialog = false"
+          @click="closeDialog('newTeam')"
         />
       </div>
 
@@ -99,7 +90,7 @@ const displayInitial = computed(() => {
           variant="outlined"
           color="light"
           block
-          @click="dialog = false"
+          @click="closeDialog('newTeam')"
         />
 
         <v-button
@@ -113,7 +104,7 @@ const displayInitial = computed(() => {
   <v-button
     unstyled
     class="ml-5 max-h-[4rem] rounded-full pr-2 text-white"
-    @click="handleRootMenu"
+    @click="openDialog('rootMenu')"
   >
     <v-avatar size="lg">
       <span class="text-h5">{{ displayInitial }}</span>
@@ -127,7 +118,7 @@ const displayInitial = computed(() => {
   </v-button>
 
   <v-menu
-    v-model="rootMenu"
+    v-model="dialogs.rootMenu"
     :close-on-content-click="false"
     content-class="right-8 top-20 origin-top-right"
   >
@@ -142,7 +133,7 @@ const displayInitial = computed(() => {
           variant="text"
           color="light"
           class="ml-auto mr-1 rounded"
-          @click="handleSwitchTeamMenu"
+          @click="openDialog('switchTeamMenu')"
         >
           <v-icon name="i-heroicons-chevron-up-down" />
         </v-button>
@@ -157,7 +148,7 @@ const displayInitial = computed(() => {
           variant="text"
           color="light"
           class="ml-auto mr-1 rounded"
-          @click="handleSwitchTeamMenu"
+          @click="openDialog('switchTeamMenu')"
         >
           <v-icon name="i-heroicons-chevron-up-down" />
         </v-button>
@@ -224,16 +215,17 @@ const displayInitial = computed(() => {
   </v-menu>
 
   <v-menu
-    v-model="switchTeamMenu"
+    v-model="dialogs.switchTeamMenu"
     :close-on-content-click="false"
     content-class="right-8 top-20 origin-top-right"
   >
-    <OrgSwitcher
+    <TeamSwitcher
       :user="user"
       :org-memberships="orgMemberships"
       :org-invites="orgInvites"
       :active-org="activeOrg"
-      @click:header-button="handleRootMenu"
+      @click:header-button="openDialog('rootMenu')"
+      @click:new-team="openDialog('newTeam')"
     />
   </v-menu>
 </template>
