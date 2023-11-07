@@ -8,7 +8,7 @@ const clerkError = ref<string | null>(null);
 
 const { signIn, setActive } = useSignIn();
 
-const steps = reactive({
+const { openDialog, dialogs } = useDialogManager({
   firstFactor: false,
   needsNewPassword: false,
   complete: false,
@@ -30,7 +30,7 @@ const create = async (email: string) => {
     });
 
     if (result?.status === 'needs_first_factor') {
-      steps.firstFactor = true;
+      openDialog('firstFactor');
     }
   } catch (error: any) {
     clerkError.value = error.errors[0].longMessage;
@@ -53,8 +53,7 @@ const verify = async (code: string) => {
     });
 
     if (result?.status === 'needs_new_password') {
-      steps.firstFactor = false;
-      steps.needsNewPassword = true;
+      openDialog('needsNewPassword');
     }
   } catch (error: any) {
     clerkError.value = error.errors[0].longMessage;
@@ -78,8 +77,7 @@ const reset = async (password: string) => {
 
     if (result?.status === 'complete') {
       await setActive.value!({ session: result.createdSessionId });
-      steps.needsNewPassword = false;
-      steps.complete = true;
+      openDialog('complete');
     }
   } catch (error: any) {
     clerkError.value = error.errors[0].longMessage;
@@ -109,11 +107,13 @@ const reset = async (password: string) => {
 
     <div class="flex h-full w-full flex-col items-center justify-center pb-16">
       <div
-        class="mx-auto bg-white px-8 py-14 sm:max-w-[550px] sm:rounded-xl sm:pb-12 sm:pt-14 sm:shadow-lg"
+        class="mx-auto w-full bg-white px-8 py-14 sm:max-w-[30rem] sm:rounded-xl sm:pb-12 sm:pt-14 sm:shadow-lg"
       >
         <template
           v-if="
-            !steps.complete && !steps.needsNewPassword && !steps.firstFactor
+            !dialogs.complete &&
+            !dialogs.needsNewPassword &&
+            !dialogs.firstFactor
           "
         >
           <v-heading-1>Reset Password</v-heading-1>
@@ -145,7 +145,7 @@ const reset = async (password: string) => {
           </VeeForm>
         </template>
 
-        <template v-else-if="steps.firstFactor">
+        <template v-else-if="dialogs.firstFactor">
           <v-heading-1>Reset Password</v-heading-1>
 
           <v-text class="mt-2">
@@ -171,7 +171,7 @@ const reset = async (password: string) => {
           </VeeForm>
         </template>
 
-        <template v-else-if="steps.needsNewPassword">
+        <template v-else-if="dialogs.needsNewPassword">
           <v-heading-1>Reset Password</v-heading-1>
 
           <v-text class="mt-2">Enter your new password.</v-text>
@@ -181,7 +181,6 @@ const reset = async (password: string) => {
             :validation-schema="pwSchema"
             class="text-center"
           >
-            <!-- @submit="reset" -->
             <VeeTextField
               class="mt-8"
               name="password"
@@ -200,7 +199,7 @@ const reset = async (password: string) => {
             />
           </VeeForm>
         </template>
-        <template v-else-if="steps.complete">
+        <template v-else-if="dialogs.complete">
           <v-heading-1>Reset Password</v-heading-1>
 
           <v-text class="mt-2">
