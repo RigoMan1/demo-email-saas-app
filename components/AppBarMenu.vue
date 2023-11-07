@@ -126,6 +126,7 @@ const displayInitial = computed(() => {
       v-model="dialogs.rootMenu"
       :close-on-content-click="false"
       content-class="right-8 top-20 origin-top-right"
+      class="!fixed"
     >
       <div class="root-menu">
         <ProfileInfoTile
@@ -223,6 +224,7 @@ const displayInitial = computed(() => {
       v-model="dialogs.switchTeamMenu"
       :close-on-content-click="false"
       content-class="right-8 top-20 origin-top-right"
+      class="!fixed"
     >
       <TeamSwitcher
         :user="user"

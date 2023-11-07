@@ -7,7 +7,7 @@ definePageMeta({
 </script>
 
 <template>
-  <div class="container mt-12 h-[200vh]">
+  <div class="container mt-12">
     <OrganizationSwitcher />
   </div>
 </template>
