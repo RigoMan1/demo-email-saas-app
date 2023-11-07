@@ -66,7 +66,7 @@ export default {
 
       const height = vToolbarRef.value?.contentHeight ?? 0;
 
-      return height;
+      return height || props.height + 'px';
     });
 
     const scrollTriggered = ref(false);

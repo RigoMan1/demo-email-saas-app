@@ -100,7 +100,8 @@ const countdown = computed(() => {
 
 <template>
   <v-app-bar
-    v-if="verificationStatus !== 'verified'"
+    v-if="user && verificationStatus !== 'verified'"
+    class="w-full"
     height="76"
   >
     <DialogCard

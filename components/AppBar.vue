@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <VAppBar class="bg-[#252329]">
+  <VAppBar class="w-full bg-[#252329]">
     <div class="flex h-full items-center justify-between pl-8 pr-2">
       <AppLogo
         light
