@@ -8,6 +8,53 @@
         purple
       />
 
+      <div class="ml-20 hidden space-x-2 lg:flex">
+        <v-button
+          variant="text"
+          color="white"
+          class="!rounded-full"
+          text="Bulk"
+        >
+          <template #prepend>
+            <v-avatar
+              class="-ml-4 text-white"
+              color="primary"
+              icon="i-heroicons-envelope"
+            />
+          </template>
+        </v-button>
+
+        <v-button
+          variant="text"
+          color="white"
+          class="!rounded-full"
+          text="Single"
+        >
+          <template #prepend>
+            <v-avatar
+              class="-ml-4 text-white"
+              color="primary"
+              icon="i-heroicons-at-symbol"
+            />
+          </template>
+        </v-button>
+
+        <v-button
+          variant="text"
+          color="white"
+          class="!rounded-full"
+          text="Api"
+        >
+          <template #prepend>
+            <v-avatar
+              class="-ml-4 text-white"
+              color="primary"
+              icon="i-heroicons-code-bracket"
+            />
+          </template>
+        </v-button>
+      </div>
+
       <div class="flex-1" />
 
       <div class="hidden items-center sm:flex">

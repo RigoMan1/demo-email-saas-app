@@ -135,7 +135,7 @@ const displayInitial = computed(() => {
         tag="span"
         class="text-h5"
       >
-        {{ displayInitial }}
+        <span v-if="user && activeOrg">{{ displayInitial }}</span>
       </v-avatar>
 
       <v-icon
