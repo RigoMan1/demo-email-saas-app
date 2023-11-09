@@ -1,34 +1,14 @@
 <script setup lang="ts">
 import { string } from 'yup';
-import type {
-  UserOrganizationInvitationResource,
-  ClerkPaginatedResponse,
-  OrganizationMembershipResource,
-} from '@clerk/types';
-import { useClerk, useUser, useAuth } from 'vue-clerk';
 
-const { signOut, createOrganization } = useClerk();
-const { user } = useUser();
-
-const auth = useAuth();
-
-const activeOrg = computed(() => {
-  if (auth.orgId.value) {
-    return orgMemberships.value?.find(
-      (org) => org.organization.id === auth.orgId.value
-    );
-  }
-  return null;
-});
-
-const orgMemberships = ref<OrganizationMembershipResource[]>();
-const orgInvites =
-  ref<ClerkPaginatedResponse<UserOrganizationInvitationResource>>();
-
-watchEffect(async () => {
-  orgInvites.value = await user.value?.getOrganizationInvitations();
-  orgMemberships.value = await user.value?.getOrganizationMemberships();
-});
+const {
+  signOut,
+  user,
+  activeOrg,
+  createOrganization,
+  orgInvites,
+  orgMemberships,
+} = useOrganizationList();
 
 function handleSignOut() {
   signOut();
@@ -147,7 +127,6 @@ const displayInitial = computed(() => {
 
     <v-menu
       v-model="dialogs.rootMenu"
-      :close-on-content-click="false"
       content-class="right-8 top-20 origin-top-right"
       class="!fixed"
     >
@@ -188,22 +167,30 @@ const displayInitial = computed(() => {
         <v-list>
           <v-list-item
             v-for="item in [
-              { title: 'Profile', icon: 'i-heroicons-solid-user' },
+              {
+                title: 'Profile',
+                icon: 'i-heroicons-solid-user',
+                href: '/settings/profile',
+              },
               {
                 title: 'Account',
                 icon: 'i-heroicons-solid-building-office',
+                href: '/settings/account',
               },
               {
                 title: 'Billing',
                 icon: 'i-heroicons-solid-credit-card',
+                href: '/settings/billing',
               },
               {
                 title: 'Help',
                 icon: 'i-heroicons-solid-question-mark-circle',
+                href: '/',
               },
             ]"
             :key="item.title"
             class="px-4 py-3 font-medium text-[#344054]"
+            :to="item.href"
           >
             <template #prepend>
               <v-icon
