@@ -3,5 +3,8 @@
   "extends": [
     "@nuxt/eslint-config",
     "prettier"
-  ]
+  ],
+  "rules": {
+    "vue/no-multiple-template-root": "off"
+  }
 }
