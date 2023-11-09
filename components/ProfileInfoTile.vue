@@ -3,6 +3,7 @@ import type {
   OrganizationMembershipResource,
   UserResource,
   UserOrganizationInvitationResource,
+  OrganizationInvitationResource,
 } from '@clerk/types';
 
 import { useSessionList } from 'vue-clerk';
@@ -10,25 +11,14 @@ import { useSessionList } from 'vue-clerk';
 const props = defineProps<{
   user?: UserResource;
   org?: OrganizationMembershipResource;
+  member?: OrganizationMembershipResource;
+  pendingMember?: OrganizationInvitationResource;
   orgInvite?: UserOrganizationInvitationResource;
   active?: boolean;
   showSwitchOrgButton?: boolean;
 }>();
 
 // Display Name
-const displayInitial = computed(() => {
-  if (props.user) {
-    return props.user.primaryEmailAddress?.emailAddress[0].toUpperCase() || '';
-  }
-
-  if (props.org) {
-    return props.org.organization.name[0].toUpperCase() || '';
-  }
-
-  if (props.orgInvite) {
-    return props.orgInvite.publicOrganizationData.name[0].toUpperCase() || '';
-  }
-});
 
 const displayName = computed(() => {
   if (props.user) {
@@ -46,6 +36,23 @@ const displayName = computed(() => {
   if (props.orgInvite) {
     return props.orgInvite.publicOrganizationData.name;
   }
+
+  if (props.member) {
+    return (
+      props.member.publicUserData.firstName ||
+      props.member.publicUserData.identifier.split('@')[0]
+    );
+  }
+
+  if (props.pendingMember) {
+    return props.pendingMember.emailAddress.split('@')[0];
+  }
+
+  return '';
+});
+
+const displayInitial = computed(() => {
+  return displayName.value[0].toUpperCase() || '';
 });
 
 const role = computed(() => {
@@ -55,6 +62,14 @@ const role = computed(() => {
 
   if (props.user) {
     return 'Personal Account';
+  }
+
+  if (props.member) {
+    return props.member.role;
+  }
+
+  if (props.pendingMember) {
+    return props.pendingMember.role;
   }
 });
 
