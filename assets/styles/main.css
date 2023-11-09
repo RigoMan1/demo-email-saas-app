@@ -2,6 +2,7 @@
 @import './button.css';
 @import './typography.css';
 @import './form.css';
+@import './chip.css';
 
 .bd,
 [bd] {

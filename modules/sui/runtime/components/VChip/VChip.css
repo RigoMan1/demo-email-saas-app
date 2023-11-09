@@ -1,0 +1,8 @@
+.v-chip {
+  cursor: default;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  white-space: nowrap;
+  vertical-align: middle;
+}
