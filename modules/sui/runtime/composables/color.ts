@@ -13,7 +13,7 @@ export const allowedColors = [
   'secondary',
 
   'error',
-  'warning',
+  'warn',
   'info',
   'success',
 

@@ -127,7 +127,7 @@
   @apply hover:border-green-600 hover:bg-green-600;
 }
 
-.v-button--color-warning {
+.v-button--color-warn {
   @apply border-yellow-500 bg-yellow-500 text-yellow-500;
   @apply hover:border-yellow-600 hover:bg-yellow-600;
 }
