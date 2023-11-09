@@ -1,8 +1,4 @@
-<script setup lang="ts">
-definePageMeta({
-  middleware: 'auth',
-});
-</script>
+<script setup lang="ts"></script>
 
 <template>
   <div class="container mt-12"></div>

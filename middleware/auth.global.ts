@@ -1,6 +1,10 @@
 import { useClerk } from 'vue-clerk';
 
-export default defineNuxtRouteMiddleware(() => {
+export default defineNuxtRouteMiddleware(({ name }) => {
+  const excludedRoutes = ['sign-in', 'sign-up', 'reset-password'];
+  if (excludedRoutes.includes(name as string)) return
+
+
   const nuxtApp = useNuxtApp();
   const clerk = useClerk();
 
