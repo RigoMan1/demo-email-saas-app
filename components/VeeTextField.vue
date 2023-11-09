@@ -34,6 +34,10 @@ const { value, errorMessage } = useField(() => props.name);
       <slot name="labelHint" />
     </template>
 
+    <template #prepend>
+      <slot name="prependOuter" />
+    </template>
+
     <input
       v-model.lazy="value"
       class="v-text-field__input"
@@ -41,5 +45,9 @@ const { value, errorMessage } = useField(() => props.name);
       :placeholder="placeholder"
       v-bind="$attrs"
     />
+
+    <template #append>
+      <slot name="appendOuter" />
+    </template>
   </VInput>
 </template>

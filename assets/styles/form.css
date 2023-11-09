@@ -39,3 +39,8 @@
 .v-otp-input__field {
   @apply rounded-md border border-gray-300 text-xl;
 }
+
+.v-text-field .v-input__prepend .v-button,
+.v-text-field .v-input__append .v-button {
+  @apply h-full;
+}
