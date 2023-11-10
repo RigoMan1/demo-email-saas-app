@@ -279,7 +279,7 @@ const clearSelectedMember = () => {
         <profile-info-tile
           v-for="member in activeOrgPendingInvites"
           :key="member.id"
-          :pending-member="member"
+          :member-pending="member"
         >
           <team-member-menu
             v-slot="{ props }"

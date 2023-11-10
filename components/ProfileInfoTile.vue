@@ -11,11 +11,14 @@ import type {
 import { useSessionList } from 'vue-clerk';
 
 const props = defineProps<{
-  user?: UserResource;
-  org?: OrganizationMembershipResource;
-  member?: OrganizationMembershipResource;
-  pendingMember?: OrganizationInvitationResource;
+  personalAccount?: UserResource;
+
+  orgActive?: OrganizationMembershipResource;
   orgInvite?: UserOrganizationInvitationResource;
+
+  member?: OrganizationMembershipResource;
+  memberPending?: OrganizationInvitationResource;
+
   active?: boolean;
   showSwitchOrgButton?: boolean;
   hideChip?: boolean;
@@ -24,16 +27,16 @@ const props = defineProps<{
 // Display Name
 
 const displayName = computed(() => {
-  if (props.user) {
+  if (props.personalAccount) {
     return (
-      props.user?.firstName ||
-      props.user?.primaryEmailAddress?.emailAddress.split('@')[0] ||
+      props.personalAccount?.firstName ||
+      props.personalAccount?.primaryEmailAddress?.emailAddress.split('@')[0] ||
       ''
     );
   }
 
-  if (props.org) {
-    return props.org.organization.name;
+  if (props.orgActive) {
+    return props.orgActive.organization.name;
   }
 
   if (props.orgInvite) {
@@ -47,8 +50,8 @@ const displayName = computed(() => {
     );
   }
 
-  if (props.pendingMember) {
-    return props.pendingMember.emailAddress.split('@')[0];
+  if (props.memberPending) {
+    return props.memberPending.emailAddress.split('@')[0];
   }
 
   return '';
@@ -59,11 +62,11 @@ const displayInitial = computed(() => {
 });
 
 const role = computed(() => {
-  if (props.org) {
-    return props.org.role;
+  if (props.orgActive) {
+    return props.orgActive.role;
   }
 
-  if (props.user) {
+  if (props.personalAccount) {
     return 'Personal Account';
   }
 
@@ -71,17 +74,17 @@ const role = computed(() => {
     return props.member.role;
   }
 
-  if (props.pendingMember) {
-    return props.pendingMember.role;
+  if (props.memberPending) {
+    return props.memberPending.role;
   }
 });
 
 const { setActive } = useSessionList();
 
 function switchOrg() {
-  if (props.org) {
+  if (props.orgActive) {
     setActive.value!({
-      organization: props.org.organization.id,
+      organization: props.orgActive.organization.id,
     });
   } else {
     setActive.value!({
@@ -93,7 +96,7 @@ function switchOrg() {
 const chipColor = computed<Color>(() => {
   if (props.hideChip) return 'primary';
 
-  if (props.pendingMember) {
+  if (props.memberPending) {
     return 'light';
   }
 
@@ -111,7 +114,7 @@ const chipText = computed(() => {
     return 'Active';
   }
 
-  if (props.pendingMember) {
+  if (props.memberPending) {
     return 'Invite Sent';
   }
 

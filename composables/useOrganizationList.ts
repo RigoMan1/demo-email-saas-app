@@ -1,37 +1,49 @@
-import { computed, ref, watchEffect } from 'vue';
+import { ref, watchEffect } from 'vue';
 import type {
   UserOrganizationInvitationResource,
   OrganizationInvitationResource,
   ClerkPaginatedResponse,
   OrganizationMembershipResource,
 } from '@clerk/types';
-import { useClerk, useUser, useAuth } from 'vue-clerk';
+import { useClerk, useUser, useAuth, useClerkProvide } from 'vue-clerk';
 
 export function useOrganizationList() {
   const { signOut, createOrganization } = useClerk();
   const { user } = useUser();
+  const { state } = useClerkProvide();
   const auth = useAuth();
 
-  const activeOrg = computed(() => {
-    if (auth.orgId.value) {
-      return orgMemberships.value?.find(
-        (org) => org.organization.id === auth.orgId.value
-      );
-    }
-    return null;
-  });
-
+  const activeOrg = ref<OrganizationMembershipResource | null>();
   const orgMemberships = ref<OrganizationMembershipResource[]>();
   const activeOrgMemberships = ref<OrganizationMembershipResource[]>();
   const activeOrgPendingInvites = ref<OrganizationInvitationResource[]>();
   const orgInvites =
     ref<ClerkPaginatedResponse<UserOrganizationInvitationResource>>();
 
+
+
   watchEffect(async () => {
-    orgInvites.value = await user.value?.getOrganizationInvitations();
-    orgMemberships.value = await user.value?.getOrganizationMemberships();
-    activeOrgMemberships.value = await activeOrg.value?.organization.getMemberships()
-    activeOrgPendingInvites.value = await activeOrg?.value?.organization.getPendingInvitations();
+    const [orgInvitesResult, orgMembershipsResult, activeOrgMembershipsResult, activeOrgPendingInvitesResult] = await Promise.all([
+      user.value?.getOrganizationInvitations(),
+      user.value?.getOrganizationMemberships(),
+      state.organization?.getMemberships(),
+      state.organization?.getPendingInvitations()
+    ]);
+
+    orgInvites.value = orgInvitesResult;
+    orgMemberships.value = orgMembershipsResult;
+    activeOrgMemberships.value = activeOrgMembershipsResult;
+    activeOrgPendingInvites.value = activeOrgPendingInvitesResult;
+
+
+    if (auth.orgId.value) {
+      activeOrg.value = orgMemberships.value?.find(
+        (org) => org.organization.id === auth.orgId.value
+      );
+    } else {
+      activeOrg.value = null;
+    }
+
   });
 
   return {

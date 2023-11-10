@@ -133,7 +133,7 @@ const displayInitial = computed(() => {
       <div class="root-menu">
         <ProfileInfoTile
           v-if="!activeOrg && user"
-          :user="user"
+          :personal-account="user"
           active
           hide-chip
         >
@@ -149,7 +149,7 @@ const displayInitial = computed(() => {
         </ProfileInfoTile>
         <ProfileInfoTile
           v-else-if="activeOrg"
-          :org="activeOrg"
+          :org-active="activeOrg"
           active
           hide-chip
         >

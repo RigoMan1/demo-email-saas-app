@@ -40,12 +40,12 @@ const emit = defineEmits(['click:header-button', 'click:new-team']);
     <div>
       <ProfileInfoTile
         v-if="!activeOrg && user"
-        :user="user"
+        :personal-account="user"
         active
       />
       <ProfileInfoTile
         v-else-if="activeOrg"
-        :org="activeOrg"
+        :org-active="activeOrg"
         active
       />
     </div>
@@ -69,14 +69,14 @@ const emit = defineEmits(['click:header-button', 'click:new-team']);
       >
         <ProfileInfoTile
           v-if="org.id !== activeOrg?.id"
-          :org="org"
+          :org-active="org"
           show-switch-org-button
         />
       </template>
 
       <ProfileInfoTile
         v-if="activeOrg && user"
-        :user="user"
+        :personal-account="user"
         show-switch-org-button
       />
     </div>
