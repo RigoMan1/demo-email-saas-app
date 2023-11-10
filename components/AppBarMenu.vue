@@ -135,6 +135,7 @@ const displayInitial = computed(() => {
           v-if="!activeOrg && user"
           :user="user"
           active
+          hide-chip
         >
           <v-button
             size="xs"
@@ -150,6 +151,7 @@ const displayInitial = computed(() => {
           v-else-if="activeOrg"
           :org="activeOrg"
           active
+          hide-chip
         >
           <v-button
             size="xs"

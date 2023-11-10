@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Color } from '@/modules/sui/runtime/composables/color';
+
 import type {
   OrganizationMembershipResource,
   UserResource,
@@ -16,6 +18,7 @@ const props = defineProps<{
   orgInvite?: UserOrganizationInvitationResource;
   active?: boolean;
   showSwitchOrgButton?: boolean;
+  hideChip?: boolean;
 }>();
 
 // Display Name
@@ -86,6 +89,40 @@ function switchOrg() {
     });
   }
 }
+
+const chipColor = computed<Color>(() => {
+  if (props.hideChip) return 'primary';
+
+  if (props.pendingMember) {
+    return 'light';
+  }
+
+  if (role.value === 'basic_member') {
+    return 'info';
+  }
+
+  return 'primary';
+});
+
+const chipText = computed(() => {
+  if (props.hideChip) return;
+
+  if (props.active) {
+    return 'Active';
+  }
+
+  if (props.pendingMember) {
+    return 'Invite Sent';
+  }
+
+  if (props.member && role.value === 'admin') {
+    return 'Admin';
+  }
+
+  if (props.member && role.value === 'basic_member') {
+    return 'Member';
+  }
+});
 </script>
 
 <template>
@@ -123,31 +160,33 @@ function switchOrg() {
 
     <div class="flex-1" />
 
-    <slot>
-      <v-button
-        v-if="orgInvite"
-        variant="outlined"
-        size="xs"
-        @click="orgInvite.accept"
-      >
-        Accept
-      </v-button>
-
-      <v-button
-        v-if="showSwitchOrgButton"
-        variant="text"
-        size="xs"
-        color="light"
-        icon="i-heroicons-arrows-right-left"
-        @click="switchOrg"
+    <div class="space-x-4">
+      <v-chip
+        v-if="chipText && !hideChip"
+        :color="chipColor"
+        :text="chipText"
+        label
       />
 
-      <span
-        v-if="active"
-        class="inline-flex h-5 w-14 items-center justify-center gap-1 rounded bg-violet-200 px-1.5 py-0.5 text-center text-xs font-semibold uppercase text-violet-500"
-      >
-        active
-      </span>
-    </slot>
+      <slot>
+        <v-button
+          v-if="orgInvite"
+          variant="outlined"
+          size="xs"
+          @click="orgInvite.accept"
+        >
+          Accept
+        </v-button>
+
+        <v-button
+          v-if="showSwitchOrgButton"
+          variant="text"
+          size="xs"
+          color="light"
+          icon="i-heroicons-arrows-right-left"
+          @click="switchOrg"
+        />
+      </slot>
+    </div>
   </div>
 </template>
