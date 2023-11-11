@@ -52,9 +52,11 @@ const dialog = computed({
   <v-dialog
     v-model="dialog"
     persistent
-    class="w-[460px]"
+    class="max-w-[460px]"
   >
-    <div class="mx-auto w-full rounded-lg bg-white p-6 text-center shadow-xl">
+    <div
+      class="mx-auto w-full rounded-lg bg-white px-4 py-6 text-center shadow-xl sm:px-6"
+    >
       <VAvatar
         size="lg"
         variant="tonal"

@@ -146,94 +146,96 @@ const countdown = computed(() => {
   >
     <span class="underline">support@listcleanser.com</span>
   </DialogCard>
-  <v-app-bar
-    v-if="user && verificationStatus !== 'verified'"
-    class="w-full"
-    height="76"
-  >
-    <VBanner class="h-full bg-primary-600 text-white">
-      <template #actions>
+  <client-only>
+    <v-app-bar
+      v-if="user && verificationStatus !== 'verified'"
+      class="w-full"
+      height="76"
+    >
+      <VBanner class="h-full bg-primary-600 text-white">
+        <div class="flex items-center justify-center">
+          <template v-if="isResending">
+            <VProgressCircular
+              class="mr-2"
+              indeterminate
+            />
+            <v-text>Re-sending the verification email...</v-text>
+          </template>
+          <template v-else-if="emailSent">
+            <v-icon
+              class="mr-2"
+              name="i-heroicons-solid-check-circle"
+            />
+            <v-text>Sent! Check your inbox.</v-text>
+          </template>
+          <template v-else>
+            <VAvatar
+              size="lg"
+              color="white"
+              variant="tonal"
+              class="mr-2 sm:mr-4"
+              icon="i-heroicons-exclamation-triangle"
+            />
+
+            <div class="text-left">
+              <v-text variant="subtitle-1">
+                Verify your email to receive 500 free credits.
+              </v-text>
+              <v-text
+                v-if="timer.isRunning.value"
+                variant="body-2"
+                class="mt-1"
+              >
+                Don’t see the email? You can re-send it in
+                <span class="inline-block text-center font-bold">
+                  {{ countdown }}
+                </span>
+                seconds.
+              </v-text>
+              <v-text
+                v-else-if="
+                  !timer.isRunning.value && resendCount <= MAX_RESEND_COUNT
+                "
+                variant="body-2"
+                class="mt-1 hidden sm:block"
+              >
+                <span>Don’t see the email?</span>
+                <v-button
+                  variant="link"
+                  unstyled
+                  class="rounded px-1 underline transition-opacity hover:opacity-80"
+                  @click="handleResendEmail"
+                >
+                  Click here
+                </v-button>
+                <span>to re-send.</span>
+              </v-text>
+              <v-text
+                v-if="resendCount > MAX_RESEND_COUNT"
+                variant="body-2"
+                class="mt-1"
+              >
+                Don’t see the email?
+                <v-button
+                  variant="link"
+                  unstyled
+                  class="rounded underline transition-opacity hover:opacity-80"
+                >
+                  Contact support
+                </v-button>
+              </v-text>
+            </div>
+          </template>
+        </div>
         <v-button
+          size="sm"
           color="white"
           text="Verify"
           variant="tonal"
+          class="ml-3 sm:ml-6"
           @click="openDialog('code')"
         />
-      </template>
-      <div class="flex items-center justify-center">
-        <template v-if="isResending">
-          <VProgressCircular
-            class="mr-2"
-            indeterminate
-          />
-          <v-text>Re-sending the verification email...</v-text>
-        </template>
-        <template v-else-if="emailSent">
-          <v-icon
-            class="mr-2"
-            name="i-heroicons-solid-check-circle"
-          />
-          <v-text>Sent! Check your inbox.</v-text>
-        </template>
-        <template v-else>
-          <VAvatar
-            size="lg"
-            color="white"
-            variant="tonal"
-            class="mr-4"
-            icon="i-heroicons-exclamation-triangle"
-          />
-
-          <div class="text-left">
-            <v-text variant="subtitle-1">
-              Verify your email to receive 500 free credits.
-            </v-text>
-            <v-text
-              v-if="timer.isRunning.value"
-              variant="body-2"
-              class="mt-1"
-            >
-              Don’t see the email? You can re-send it in
-              <span class="inline-block text-center font-bold">
-                {{ countdown }}
-              </span>
-              seconds.
-            </v-text>
-            <v-text
-              v-else-if="
-                !timer.isRunning.value && resendCount <= MAX_RESEND_COUNT
-              "
-              variant="body-2"
-              class="mt-1"
-            >
-              <span>Don’t see the email?</span>
-              <v-button
-                variant="link"
-                unstyled
-                class="rounded px-1 underline transition-opacity hover:opacity-80"
-                @click="handleResendEmail"
-              >
-                Click here
-              </v-button>
-              <span>to re-send.</span>
-            </v-text>
-            <v-text
-              v-if="resendCount > MAX_RESEND_COUNT"
-              variant="body-2"
-              class="mt-1"
-            >
-              Don’t see the email?
-              <v-button
-                variant="link"
-                unstyled
-                class="rounded underline transition-opacity hover:opacity-80"
-              >
-                Contact support
-              </v-button>
-            </v-text>
-          </div>
-        </template>
-      </div>
-    </VBanner>
-  </v-app-bar>
+      </VBanner>
+    </v-app-bar>
+  </client-only>
 </template>
