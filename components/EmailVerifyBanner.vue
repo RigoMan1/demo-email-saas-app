@@ -20,9 +20,6 @@ const verificationStatus = computed(() => {
   return user.value?.emailAddresses[0].verification.status;
 });
 
-const emailSent = ref(false);
-const isResending = ref(false);
-
 const MAX_RESEND_COUNT = 3;
 const DELAYS = [60, 180, 600];
 
@@ -40,6 +37,7 @@ function setTimer() {
   }
 }
 
+const isResending = ref(false);
 async function sendVerificationCode() {
   if (verificationStatus.value === 'verified') return;
 
@@ -53,6 +51,7 @@ async function sendVerificationCode() {
   return result;
 }
 
+const emailSent = ref(false);
 const handleResendEmail = async () => {
   if (resendCount.value > MAX_RESEND_COUNT) return;
 
@@ -115,6 +114,53 @@ const countdown = computed(() => {
         class="my-6"
       />
     </form>
+
+    <v-text variant="body-2">
+      <template v-if="isResending">
+        <VProgressCircular
+          class="mr-1"
+          indeterminate
+          color="light"
+        />
+        Re-sending the verification email...
+      </template>
+
+      <template v-else-if="emailSent">
+        <v-icon
+          class="text-primary-600"
+          name="i-heroicons-solid-check-circle"
+        />
+        Sent! Check your inbox.
+      </template>
+
+      <template v-else-if="timer.isRunning.value">
+        Don’t see the email? You can re-send it in
+        <span class="inline-block text-center font-bold">
+          {{ countdown }}
+        </span>
+        seconds.
+      </template>
+
+      <template v-else-if="resendCount > MAX_RESEND_COUNT">
+        Don’t see the email?
+        <v-button
+          text="Contact support"
+          unstyled
+          class="rounded underline transition-opacity hover:opacity-80"
+        />
+      </template>
+
+      <template v-else>
+        Don’t see the email?
+        <v-button
+          text="Click here"
+          unstyled
+          class="rounded underline transition-opacity hover:opacity-80"
+          @click="handleResendEmail"
+        />
+        to re-send.
+      </template>
+    </v-text>
   </DialogCard>
 
   <DialogCard
@@ -199,16 +245,14 @@ const countdown = computed(() => {
                 variant="body-2"
                 class="mt-1 hidden sm:block"
               >
-                <span>Don’t see the email?</span>
+                Don’t see the email?
                 <v-button
-                  variant="link"
+                  text="Click here"
                   unstyled
-                  class="rounded px-1 underline transition-opacity hover:opacity-80"
+                  class="rounded underline transition-opacity hover:opacity-80"
                   @click="handleResendEmail"
-                >
-                  Click here
-                </v-button>
-                <span>to re-send.</span>
+                />
+                to re-send.
               </v-text>
               <v-text
                 v-if="resendCount > MAX_RESEND_COUNT"
@@ -217,21 +261,19 @@ const countdown = computed(() => {
               >
                 Don’t see the email?
                 <v-button
-                  variant="link"
+                  text="Contact support"
                   unstyled
                   class="rounded underline transition-opacity hover:opacity-80"
-                >
-                  Contact support
-                </v-button>
+                />
               </v-text>
             </div>
           </template>
         </div>
         <v-button
-          size="sm"
-          color="white"
           text="Verify"
           variant="tonal"
+          size="sm"
+          color="white"
           class="ml-3 sm:ml-6"
           @click="openDialog('code')"
         />

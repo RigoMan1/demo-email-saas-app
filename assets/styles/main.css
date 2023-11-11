@@ -26,6 +26,11 @@
   --vpc-track-color: #D5C4F5;
 }
 
+.v-progress-circular--color-light {
+  --vpc-fill-color: theme('colors.gray.500');
+  --vpc-track-color: theme('colors.gray.200');
+}
+
 .v-menu .v-overlay__content>div {
   @apply flex flex-col rounded-md bg-white shadow-md overflow-hidden;
 }

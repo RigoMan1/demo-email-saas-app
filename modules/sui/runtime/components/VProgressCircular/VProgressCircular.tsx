@@ -31,7 +31,7 @@ export const makeVProgressCircularProps = propsFactory(
     },
     thickness: {
       type: [Number, String],
-      default: 4,
+      default: 3,
     },
 
     ...makeColorProps({
