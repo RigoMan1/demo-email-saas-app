@@ -14,11 +14,11 @@
 }
 
 .v-banner {
-  @apply px-2 sm:px-4
+  @apply px-2 sm:px-4;
 }
 
 .v-banner__content {
-  @apply py-1;
+  @apply min-h-[3.5rem];
 }
 
 .v-progress-circular--color-primary {
