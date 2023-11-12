@@ -4,7 +4,13 @@ import { useSignIn } from 'vue-clerk';
 
 definePageMeta({ layout: 'auth' });
 
-const clerkError = ref<string | null>(null);
+const clerkError = computed(() => {
+  return createError.value || verifyError.value || resetError.value;
+});
+
+const loading = computed(() => {
+  return createLoading.value || verifyLoading.value || resetLoading.value;
+});
 
 const { signIn, setActive } = useSignIn();
 
@@ -14,77 +20,63 @@ const { openDialog, dialogs } = useDialogManager({
   complete: false,
 });
 
-const loading = ref(false);
-
 const emailSchema = object({
   email: string().required().email(),
 });
 
-const create = async (email: string) => {
-  loading.value = true;
+const {
+  execute: create,
+  error: createError,
+  pending: createLoading,
+} = useAsyncClerk(async (email: string) => {
+  const result = await signIn.value?.create({
+    strategy: 'reset_password_email_code',
+    identifier: email,
+  });
 
-  try {
-    const result = await signIn.value?.create({
-      strategy: 'reset_password_email_code',
-      identifier: email,
-    });
-
-    if (result?.status === 'needs_first_factor') {
-      openDialog('firstFactor');
-    }
-  } catch (error: any) {
-    clerkError.value = error.errors[0].longMessage;
+  if (result?.status === 'needs_first_factor') {
+    openDialog('firstFactor');
   }
-
-  loading.value = false;
-};
+});
 
 const codeSchema = object({
   code: string().min(6),
 });
 
-const verify = async (code: string) => {
-  loading.value = true;
+const {
+  execute: verify,
+  error: verifyError,
+  pending: verifyLoading,
+} = useAsyncClerk(async (code: string) => {
+  const result = await signIn.value?.attemptFirstFactor({
+    strategy: 'reset_password_email_code',
+    code,
+  });
 
-  try {
-    const result = await signIn.value?.attemptFirstFactor({
-      strategy: 'reset_password_email_code',
-      code,
-    });
-
-    if (result?.status === 'needs_new_password') {
-      openDialog('needsNewPassword');
-    }
-  } catch (error: any) {
-    clerkError.value = error.errors[0].longMessage;
+  if (result?.status === 'needs_new_password') {
+    openDialog('needsNewPassword');
   }
-
-  loading.value = false;
-};
+});
 
 const pwSchema = object({
   password: string().required().min(6),
 });
 
-const reset = async (password: string) => {
-  loading.value = true;
+const {
+  execute: reset,
+  error: resetError,
+  pending: resetLoading,
+} = useAsyncClerk(async (password: string) => {
+  const result = await signIn.value?.resetPassword({
+    password,
+    signOutOfOtherSessions: true,
+  });
 
-  try {
-    const result = await signIn.value?.resetPassword({
-      password,
-      signOutOfOtherSessions: true,
-    });
-
-    if (result?.status === 'complete') {
-      await setActive.value!({ session: result.createdSessionId });
-      openDialog('complete');
-    }
-  } catch (error: any) {
-    clerkError.value = error.errors[0].longMessage;
+  if (result?.status === 'complete') {
+    await setActive.value!({ session: result.createdSessionId });
+    openDialog('complete');
   }
-
-  loading.value = false;
-};
+});
 </script>
 
 <template>

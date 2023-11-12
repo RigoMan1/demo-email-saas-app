@@ -32,18 +32,15 @@ onCloseDialog('newTeam', () => {
 });
 
 const { handleSubmit, resetField } = useForm({
-  validationSchema: { orgName: string() },
+  validationSchema: { orgName: string().required() },
 });
 
-const isLoading = ref(false);
-const createNewTeam = handleSubmit(async ({ orgName }) => {
-  isLoading.value = true;
-
-  await createOrganization({ name: orgName });
-  closeDialog('newTeam');
-
-  isLoading.value = false;
-});
+const { execute: createNewTeam, pending: createNewTeamLoading } = useAsyncClerk(
+  handleSubmit(async ({ orgName }) => {
+    await createOrganization({ name: orgName });
+    closeDialog('newTeam');
+  })
+);
 
 // Display Name
 const displayInitial = computed(() => {
@@ -97,7 +94,7 @@ const displayInitial = computed(() => {
 
           <v-button
             text="Create Team"
-            :loading="isLoading"
+            :loading="createNewTeamLoading"
             block
             @click="createNewTeam"
           />

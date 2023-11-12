@@ -11,29 +11,25 @@ const { handleSubmit } = useForm({
   },
 });
 
-const clerkError = ref<string | null>(null);
-
 const { signIn, setActive } = useSignIn();
 
-const loading = ref(false);
+const signInWithEmailAndPasswordCb = async ({ email, password }: any) => {
+  const result = await signIn.value?.create({
+    identifier: email,
+    password: password,
+  });
 
-const signInWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
-  loading.value = true;
-  try {
-    const result = await signIn.value?.create({
-      identifier: email,
-      password: password,
-    });
-
-    if (result?.status === 'complete') {
-      await setActive.value!({ session: result.createdSessionId });
-      navigateTo('/');
-    }
-  } catch (error: any) {
-    loading.value = false;
-    clerkError.value = error.errors[0].longMessage;
+  if (result?.status === 'complete') {
+    await setActive.value!({ session: result.createdSessionId });
+    navigateTo('/');
   }
-});
+};
+
+const {
+  execute: signInWithEmailAndPassword,
+  error: clerkError,
+  pending: loading,
+} = useAsyncClerk(handleSubmit(signInWithEmailAndPasswordCb));
 
 const socialLoading = ref('');
 async function signInWith(strategy: any) {
@@ -46,8 +42,9 @@ async function signInWith(strategy: any) {
       redirectUrlComplete: '/',
     });
   } catch (error: any) {
-    socialLoading.value = '';
     clerkError.value = error.errors[0].longMessage;
+  } finally {
+    socialLoading.value = '';
   }
 }
 </script>
@@ -61,7 +58,7 @@ async function signInWith(strategy: any) {
         :text="clerkError"
         sticky
         closeable
-        @click:close="clerkError = null"
+        @click:close="clerkError = ''"
       />
     </VExpandTransition>
 

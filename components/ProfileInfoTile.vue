@@ -10,6 +10,22 @@ import type {
 
 import { useSessionList } from 'vue-clerk';
 
+const { setActive } = useSessionList();
+
+const { execute: switchOrg, pending: loadingSwitchOrg } = useAsyncClerk(
+  async () => {
+    if (props.orgActive) {
+      await setActive.value!({
+        organization: props.orgActive.organization.id,
+      });
+    } else {
+      await setActive.value!({
+        organization: null,
+      });
+    }
+  }
+);
+
 const props = defineProps<{
   personalAccount?: UserResource;
 
@@ -78,20 +94,6 @@ const role = computed(() => {
     return props.memberPending.role;
   }
 });
-
-const { setActive } = useSessionList();
-
-function switchOrg() {
-  if (props.orgActive) {
-    setActive.value!({
-      organization: props.orgActive.organization.id,
-    });
-  } else {
-    setActive.value!({
-      organization: null,
-    });
-  }
-}
 
 const chipColor = computed<Color>(() => {
   if (props.hideChip) return 'primary';
@@ -187,6 +189,7 @@ const chipText = computed(() => {
           size="xs"
           color="light"
           icon="i-heroicons-arrows-right-left"
+          :loading="loadingSwitchOrg"
           @click="switchOrg"
         />
       </slot>

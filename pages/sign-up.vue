@@ -19,16 +19,14 @@ const { handleSubmit } = useForm({
   },
 });
 
-const clerkError = ref<string | null>(null);
-
 const { signUp, setActive } = useSignUp();
 
-const loading = ref(false);
-
-const signUpWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
-  loading.value = true;
-
-  try {
+const {
+  execute: signUpWithEmailAndPassword,
+  error: clerkError,
+  pending: loading,
+} = useAsyncClerk(
+  handleSubmit(async ({ email, password }) => {
     const result = await signUp.value?.create({
       emailAddress: email,
       password: password,
@@ -39,11 +37,8 @@ const signUpWithEmailAndPassword = handleSubmit(async ({ email, password }) => {
 
       navigateTo('/');
     }
-  } catch (error: any) {
-    loading.value = false;
-    clerkError.value = error.errors[0].longMessage;
-  }
-});
+  })
+);
 
 const socialLoading = ref('');
 async function signUpWith(strategy: any) {
@@ -56,9 +51,9 @@ async function signUpWith(strategy: any) {
       redirectUrlComplete: '/',
     });
   } catch (error: any) {
-    socialLoading.value = '';
-
     clerkError.value = error.errors[0].longMessage;
+  } finally {
+    socialLoading.value = '';
   }
 }
 </script>

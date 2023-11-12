@@ -65,50 +65,67 @@ const teamNameSchema = object({
   name: string().required(),
 });
 
-function renameTeam(name: string, resetField: any) {
-  try {
-    activeOrg?.value?.organization.update({ name });
+const { execute: renameTeam, pending: renameTeamLoading } = useAsyncClerk(
+  async (name: string, resetField: any) => {
+    await activeOrg?.value?.organization.update({ name });
 
     resetField('name');
-  } catch (error: any) {
-    clerkError.value.text = error.errors[0].longMessage;
-    clerkError.value.title = 'Failed to Rename Team';
-    openDialog('clerkError');
+  },
+  {
+    onError: (error: any) => {
+      clerkError.value.text = error;
+      clerkError.value.title = 'Failed to Rename Team';
+      openDialog('clerkError');
+    },
   }
-}
+);
 
 // Invite member
 const emailSchema = object({
   email: string().required().email(),
 });
 
-async function sendInvite(email: string, resetField: any) {
-  try {
+const { execute: sendInvite, pending: sendInviteLoading } = useAsyncClerk(
+  async (email: string, resetField: any) => {
     await activeOrg?.value?.organization.inviteMember({
       emailAddress: email,
       role: 'basic_member',
     });
 
     resetField('email');
-  } catch (error: any) {
-    clerkError.value.text = error.errors[0].longMessage;
-    clerkError.value.title = 'Failed to Send Invite';
-    openDialog('clerkError');
+  },
+  {
+    onError: (error: any) => {
+      clerkError.value.text = error;
+      clerkError.value.title = 'Failed to Send Invite';
+      openDialog('clerkError');
+    },
   }
-}
+);
 
 // Set admin
-async function setAdmin() {
-  if (selectedMember.value) {
-    if (isOrganizationMembershipResource(selectedMember.value)) {
-      await selectedMember.value.update({ role: 'admin' });
+const { execute: setAdmin, pending: setAdminLoading } = useAsyncClerk(
+  async () => {
+    if (selectedMember.value) {
+      if (isOrganizationMembershipResource(selectedMember.value)) {
+        const res = await selectedMember.value.update({ role: 'admin' });
+
+        console.log(res);
+      }
     }
+  },
+  {
+    onError: (error: any) => {
+      clerkError.value.text = error;
+      clerkError.value.title = 'Failed to Set Admin';
+      openDialog('clerkError');
+    },
   }
-}
+);
 
 // Remove member
-async function removeMember() {
-  try {
+const { execute: removeMember, pending: removeMemberLoading } = useAsyncClerk(
+  async () => {
     if (selectedMember.value) {
       if (isOrganizationMembershipResource(selectedMember.value)) {
         await selectedMember.value.destroy();
@@ -120,12 +137,15 @@ async function removeMember() {
 
       openDialog('removeMemberSuccess');
     }
-  } catch (error: any) {
-    clerkError.value.text = error.errors[0].longMessage;
-    clerkError.value.title = 'Failed to Remove Member';
-    openDialog('clerkError');
+  },
+  {
+    onError: (error: any) => {
+      clerkError.value.text = error;
+      clerkError.value.title = 'Failed to Remove Member';
+      openDialog('clerkError');
+    },
   }
-}
+);
 
 const clearSelectedMember = () => {
   setTimeout(() => {
@@ -150,6 +170,7 @@ const clearSelectedMember = () => {
 
   <dialog-card
     v-model="dialogs.setAdminConfirm"
+    :loading="setAdminLoading"
     icon="i-heroicons-building-library"
     :title="`Are you sure you want to set ${selectedMemberName} as an admin?`"
     secondary-action-text="Cancel"
@@ -180,6 +201,7 @@ const clearSelectedMember = () => {
 
   <dialog-card
     v-model="dialogs.removeMemberConfirm"
+    :loading="removeMemberLoading"
     icon="i-heroicons-exclamation-circle"
     icon-color="error"
     :title="`Are you sure you want to remove ${selectedMemberName}?`"
@@ -211,6 +233,7 @@ const clearSelectedMember = () => {
     :validation-schema="teamNameSchema"
   >
     <settings-card
+      :loading="renameTeamLoading"
       title="Account"
       @click:primary-action="
         handleSubmit(() => renameTeam(values.name, resetField))
@@ -238,6 +261,7 @@ const clearSelectedMember = () => {
       >
         <template #appendOuter>
           <v-button
+            :loading="sendInviteLoading"
             @click.prevent="
               handleSubmit(() => sendInvite(values.email, resetField))
             "
