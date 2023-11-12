@@ -4,6 +4,7 @@ import type { Color } from '@/modules/sui/runtime/composables/color';
 const props = withDefaults(
   defineProps<{
     modelValue: boolean;
+    loading?: boolean;
 
     icon?: string;
     iconColor?: Color;
@@ -88,6 +89,7 @@ const dialog = computed({
             :text="primaryActionText"
             :color="primaryActionColor"
             block
+            :loading="loading"
             @click="emit('click:primary-action')"
           />
         </slot>

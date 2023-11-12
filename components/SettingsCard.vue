@@ -2,6 +2,7 @@
 defineProps<{
   title: string;
   hideFooter?: boolean;
+  loading?: boolean;
 }>();
 
 const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
@@ -36,7 +37,10 @@ const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
           Cancel
         </v-button>
 
-        <v-button @click.prevent="emit('click:primary-action')">
+        <v-button
+          :loading="loading"
+          @click.prevent="emit('click:primary-action')"
+        >
           Save Changes
         </v-button>
       </slot>
