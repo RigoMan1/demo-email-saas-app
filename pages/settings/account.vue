@@ -320,7 +320,6 @@ const clearSelectedMember = () => {
           :member="member"
         >
           <team-member-menu
-            v-slot="{ props }"
             @set-admin="
               openDialog('setAdminConfirm');
               selectedMember = member;
@@ -329,15 +328,7 @@ const clearSelectedMember = () => {
               openDialog('removeMemberConfirm');
               selectedMember = member;
             "
-          >
-            <v-button
-              v-bind="props"
-              size="sm"
-              variant="tonal"
-              color="light"
-              icon="i-heroicons-ellipsis-vertical"
-            />
-          </team-member-menu>
+          />
         </profile-info-tile>
 
         <profile-info-tile
@@ -346,7 +337,6 @@ const clearSelectedMember = () => {
           :member-pending="member"
         >
           <team-member-menu
-            v-slot="{ props }"
             is-pending
             @set-admin="
               openDialog('setAdminConfirm');
@@ -356,15 +346,7 @@ const clearSelectedMember = () => {
               openDialog('removeMemberConfirm');
               selectedMember = member;
             "
-          >
-            <v-button
-              v-bind="props"
-              size="sm"
-              variant="tonal"
-              color="light"
-              icon="i-heroicons-ellipsis-vertical"
-            />
-          </team-member-menu>
+          />
         </profile-info-tile>
       </div>
     </template>

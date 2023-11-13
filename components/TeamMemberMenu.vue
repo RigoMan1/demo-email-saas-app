@@ -9,7 +9,13 @@ const emit = defineEmits(['set-admin', 'remove']);
 <template>
   <v-menu>
     <template #activator="{ props }">
-      <slot :props="props" />
+      <v-button
+        v-bind="props"
+        size="sm"
+        variant="tonal"
+        color="light"
+        icon="i-heroicons-ellipsis-vertical"
+      />
     </template>
     <div>
       <template v-if="isPending">
