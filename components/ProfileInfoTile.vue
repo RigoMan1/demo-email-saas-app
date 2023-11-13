@@ -8,24 +8,6 @@ import type {
   OrganizationInvitationResource,
 } from '@clerk/types';
 
-import { useSessionList } from 'vue-clerk';
-
-const { setActive } = useSessionList();
-
-const { execute: switchOrg, pending: loadingSwitchOrg } = useAsyncClerk(
-  async () => {
-    if (props.orgActive) {
-      await setActive.value!({
-        organization: props.orgActive.organization.id,
-      });
-    } else {
-      await setActive.value!({
-        organization: null,
-      });
-    }
-  }
-);
-
 const props = defineProps<{
   personalAccount?: UserResource;
 
@@ -39,6 +21,14 @@ const props = defineProps<{
   showSwitchOrgButton?: boolean;
   hideChip?: boolean;
 }>();
+
+const { setActiveOrg } = useOrganizationList();
+
+const { execute: switchOrg, pending: loadingSwitchOrg } = useAsyncClerk(
+  async () => {
+    await setActiveOrg(props.orgActive?.organization.id);
+  }
+);
 
 // Display Name
 

@@ -20,13 +20,13 @@ function deleteUser() {
   navigateTo('/sign-in');
 }
 
-// Create New Team
 const { dialogs, closeDialog, openDialog, onCloseDialog } = useDialogManager({
   rootMenu: false,
   switchTeamMenu: false,
   newTeam: false,
 });
 
+// Create New Team
 onCloseDialog('newTeam', () => {
   resetField('orgName');
 });
@@ -35,10 +35,14 @@ const { handleSubmit, resetField } = useForm({
   validationSchema: { orgName: string().required() },
 });
 
+const { setActiveOrg } = useOrganizationList();
+
 const { execute: createNewTeam, pending: createNewTeamLoading } = useAsyncClerk(
   handleSubmit(async ({ orgName }) => {
-    await createOrganization({ name: orgName });
+    const res = await createOrganization({ name: orgName });
+    await setActiveOrg(res.id);
     closeDialog('newTeam');
+    navigateTo('/settings/account');
   })
 );
 

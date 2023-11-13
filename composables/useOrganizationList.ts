@@ -5,9 +5,10 @@ import type {
   ClerkPaginatedResponse,
   OrganizationMembershipResource,
 } from '@clerk/types';
-import { useClerk, useUser, useAuth, useClerkProvide } from 'vue-clerk';
+import { useClerk, useUser, useAuth, useClerkProvide, useSessionList } from 'vue-clerk';
 
 export function useOrganizationList() {
+  const { setActive } = useSessionList();
   const { signOut, createOrganization } = useClerk();
   const { user } = useUser();
   const { state } = useClerkProvide();
@@ -46,6 +47,12 @@ export function useOrganizationList() {
 
   });
 
+  const setActiveOrg = async (orgId: string | undefined) => {
+    return await setActive.value!({
+      organization: orgId || null,
+    });
+  }
+
   return {
     signOut,
     createOrganization,
@@ -55,6 +62,7 @@ export function useOrganizationList() {
     orgMemberships,
     orgInvites,
     activeOrgMemberships,
-    activeOrgPendingInvites
+    activeOrgPendingInvites,
+    setActiveOrg
   };
 }
