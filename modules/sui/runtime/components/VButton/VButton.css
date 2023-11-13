@@ -22,10 +22,30 @@
   vertical-align: middle;
 }
 
+.v-button__content,
+.v-button__prepend,
+.v-button__append {
+  align-items: center;
+  display: flex;
+  transition: transform, opacity 0.2s var(--v-ease-in-out);
+}
+
 .v-button__content {
   grid-area: content;
   justify-content: center;
   white-space: nowrap;
+}
+
+.v-button__prepend {
+  grid-area: prepend;
+  margin-inline-start: calc(var(--v-button-spacing) / -1);
+  margin-inline-end: calc(var(--v-button-spacing) / 1);
+}
+
+.v-button__append {
+  grid-area: append;
+  margin-inline-start: calc(var(--v-button-spacing) / 1);
+  margin-inline-end: calc(var(--v-button-spacing) / -1);
 }
 
 .v-button--absolute {
@@ -119,24 +139,6 @@
 
 .v-button.v-button--icon.v-button--size-xl {
   --v-button-icon-size: 4rem;
-}
-
-.v-button__content,
-.v-button__prepend,
-.v-button__append {
-  align-items: center;
-  display: flex;
-  transition: transform, opacity 0.2s var(--v-ease-in-out);
-}
-
-.v-button__prepend {
-  margin-inline-start: calc(var(--v-button-spacing) / -1);
-  margin-inline-end: calc(var(--v-button-spacing) / 1);
-}
-
-.v-button__append {
-  margin-inline-start: calc(var(--v-button-spacing) / 1);
-  margin-inline-end: calc(var(--v-button-spacing) / -1);
 }
 
 .v-button--stacked {
