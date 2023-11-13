@@ -9,7 +9,7 @@ import { useLayoutItem } from '../../composables/layout';
 import { useScroll } from '../../composables/scroll';
 import { useToggleScope } from '../../composables/toggleScope';
 import { makeVAppBarProps } from './props';
-import VToolbar from '../VToolbar/VToolbar.vue';
+import { VToolbar } from '../VToolbar/VToolbar';
 
 // Types
 

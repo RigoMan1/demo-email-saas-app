@@ -9,8 +9,10 @@ export const makeVToolbarProps = propsFactory(
       type: [Number, String],
       default: 64,
     },
+    title: String,
     image: String,
-    ...makeTagProps(),
+
+    ...makeTagProps({ tag: 'header' }),
   },
   'VToolbar'
 );
