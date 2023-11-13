@@ -11,11 +11,14 @@ const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
 <template>
   <div class="rounded-xl border border-gray-200 bg-white shadow">
     <!-- header -->
-    <div class="border-b border-gray-200 px-6 py-4">
-      <slot name="header">
-        <v-heading-3>{{ title }}</v-heading-3>
-      </slot>
-    </div>
+    <v-toolbar
+      class="border-b border-gray-200 px-6"
+      :title="title"
+    >
+      <template #append>
+        <slot name="header-actions" />
+      </template>
+    </v-toolbar>
 
     <!-- main -->
 

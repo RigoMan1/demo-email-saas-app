@@ -15,6 +15,7 @@ const { dialogs, closeDialog, openDialog } = useDialogManager({
   setAdminSuccess: false,
   removeMemberConfirm: false,
   removeMemberSuccess: false,
+  deleteTeamConfirm: false,
   clerkError: false,
 });
 
@@ -147,6 +148,22 @@ const { execute: removeMember, pending: removeMemberLoading } = useAsyncClerk(
   }
 );
 
+// Delete team
+const { execute: deleteTeam, pending: deleteTeamLoading } = useAsyncClerk(
+  async () => {
+    await activeOrg?.value?.organization.destroy();
+
+    closeDialog('deleteTeamConfirm');
+  },
+  {
+    onError: (error: any) => {
+      clerkError.value.text = error;
+      clerkError.value.title = 'Failed to Delete Team';
+      openDialog('clerkError');
+    },
+  }
+);
+
 const clearSelectedMember = () => {
   setTimeout(() => {
     selectedMember.value = null;
@@ -228,6 +245,20 @@ const clearSelectedMember = () => {
     "
   />
 
+  <dialog-card
+    v-model="dialogs.deleteTeamConfirm"
+    :loading="deleteTeamLoading"
+    icon="i-heroicons-exclamation-circle"
+    icon-color="error"
+    title="Are you sure you want to delete this team?"
+    text="This action cannot be undone."
+    secondary-action-text="Cancel"
+    primary-action-text="Confirm"
+    primary-action-color="error"
+    @click:primary-action="deleteTeam"
+    @click:secondary-action="closeDialog('deleteTeamConfirm')"
+  />
+
   <vee-form
     v-slot="{ values, handleSubmit, resetField }"
     :validation-schema="teamNameSchema"
@@ -251,6 +282,15 @@ const clearSelectedMember = () => {
     v-if="activeOrg"
     :title="activeOrg.organization.name"
   >
+    <template #header-actions>
+      <v-button
+        size="sm"
+        icon="i-heroicons-trash"
+        color="error"
+        variant="text"
+        @click="openDialog('deleteTeamConfirm')"
+      />
+    </template>
     <vee-form
       v-slot="{ values, handleSubmit, resetField }"
       :validation-schema="emailSchema"
