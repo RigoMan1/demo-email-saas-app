@@ -108,9 +108,9 @@ const { execute: setAdmin, pending: setAdminLoading } = useAsyncClerk(
   async () => {
     if (selectedMember.value) {
       if (isOrganizationMembershipResource(selectedMember.value)) {
-        const res = await selectedMember.value.update({ role: 'admin' });
+        await selectedMember.value.update({ role: 'admin' });
 
-        console.log(res);
+        openDialog('setAdminSuccess');
       }
     }
   },
