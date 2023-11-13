@@ -63,11 +63,8 @@
 }
 
 .v-button {
-  @apply cursor-pointer whitespace-nowrap capitalize;
-  /* @apply outline-none focus-visible:ring-2 focus-visible:ring-slate-300; */
+  @apply capitalize font-medium;
   transition-duration: 0.2s !important;
-  /* v-button__content */
-  @apply inline-flex items-center justify-center gap-3 font-medium;
 }
 
 /* variants */
@@ -162,6 +159,10 @@
 .v-button--color-dark {
   @apply border-gray-800 bg-gray-800 text-gray-800;
   @apply hover:border-gray-900 hover:bg-gray-900;
+}
+
+.v-button--loading {
+  @apply bg-opacity-75
 }
 
 /* sizes */

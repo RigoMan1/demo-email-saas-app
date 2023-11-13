@@ -36,7 +36,8 @@ const buttonClasses = computed(() => {
       'v-button--block': props.block,
       'v-button--disabled': props.disabled,
       'v-button--stacked': props.stacked,
-      'v-button--loading': props.loading,
+      'v-button--loading': !!props.loading,
+      'v-button--loading-with-text': isLoadingWithText.value,
     },
     variantClasses.value,
     colorClasses.value,
@@ -48,6 +49,9 @@ const slots = useSlots();
 const hasPrepend = computed(() => !!(props.prependIcon || slots.prepend));
 const hasAppend = computed(() => !!(props.appendIcon || slots.append));
 const hasIcon = computed(() => !!(props.icon && props.icon !== true));
+const isLoadingWithText = computed(() => {
+  return !!props.loading && !!props.loadingText;
+});
 </script>
 
 <template>
@@ -64,8 +68,9 @@ const hasIcon = computed(() => !!(props.icon && props.icon !== true));
     :style="[locationStyles, sizeStyles]"
     :disabled="props.disabled || undefined"
   >
+    <!-- prepend -->
     <span
-      v-if="hasPrepend || props.loading"
+      v-if="!props.icon && (hasPrepend || isLoadingWithText)"
       key="prepend"
       class="v-button__prepend"
     >
@@ -76,7 +81,7 @@ const hasIcon = computed(() => !!(props.icon && props.icon !== true));
       />
 
       <VProgressCircular
-        v-if="props.loading"
+        v-if="isLoadingWithText"
         indeterminate
         size="sm"
         thickness="3"
@@ -84,25 +89,34 @@ const hasIcon = computed(() => !!(props.icon && props.icon !== true));
       <slot name="prepend" />
     </span>
 
-    <slot
-      v-if="(!!slots.loading || props.loadingText) && props.loading"
-      name="loading"
+    <!-- button content -->
+
+    <span
+      class="v-button__content"
+      data-no-activator=""
     >
-      {{ props.loadingText }}
-    </slot>
-    <slot v-else>
+      <slot
+        v-if="isLoadingWithText && props.loading && !props.icon"
+        name="loading"
+      >
+        {{ props.loadingText }}
+      </slot>
+
       <VIcon
-        v-if="hasIcon"
-        :name="(props.icon as string)"
+        v-if="hasIcon && !props.loading"
+        :name="props.icon as string"
         :size="props.size"
         class="v-button__icon"
       />
 
-      {{ props.text }}
-    </slot>
+      <slot v-if="!isLoadingWithText && !props.icon">
+        {{ props.text }}
+      </slot>
+    </span>
 
+    <!-- append slot -->
     <span
-      v-if="hasAppend"
+      v-if="!props.icon && hasAppend"
       key="append"
       class="v-button__append"
     >
@@ -113,6 +127,18 @@ const hasIcon = computed(() => !!(props.icon && props.icon !== true));
       />
 
       <slot name="append" />
+    </span>
+
+    <!-- loader -->
+    <span
+      v-if="!!props.loading && !isLoadingWithText"
+      class="v-button__loader"
+    >
+      <VProgressCircular
+        indeterminate
+        size="sm"
+        thickness="3"
+      />
     </span>
   </component>
 </template>

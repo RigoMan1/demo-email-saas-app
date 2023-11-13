@@ -17,7 +17,7 @@
         >
           <template #prepend>
             <v-avatar
-              class="-ml-4 text-white"
+              class="-ml-1 text-white"
               color="primary"
               icon="i-heroicons-envelope"
             />
@@ -32,7 +32,7 @@
         >
           <template #prepend>
             <v-avatar
-              class="-ml-4 text-white"
+              class="-ml-1 text-white"
               color="primary"
               icon="i-heroicons-at-symbol"
             />
@@ -47,7 +47,7 @@
         >
           <template #prepend>
             <v-avatar
-              class="-ml-4 text-white"
+              class="-ml-1 text-white"
               color="primary"
               icon="i-heroicons-code-bracket"
             />
@@ -72,15 +72,17 @@
         <hr class="mx-6 h-6 border border-[#393640]" />
 
         <v-button variant="tonal">
-          <span
-            class="bg-brand-500 -ml-7 flex h-6 w-6 items-center justify-center rounded-full border-[3px] border-[#252329]"
-          >
-            <v-icon
-              class="text-[#252329]"
-              size="xs"
-              name="i-heroicons-plus"
-            />
-          </span>
+          <template #prepend>
+            <span
+              class="bg-brand-500 -ml-[18px] flex h-6 w-6 items-center justify-center rounded-full border-[3px] border-[#252329]"
+            >
+              <v-icon
+                class="text-[#252329]"
+                size="xs"
+                name="i-heroicons-plus"
+              />
+            </span>
+          </template>
           <span>Buy Credits</span>
         </v-button>
       </div>

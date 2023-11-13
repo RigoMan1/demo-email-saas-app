@@ -1,28 +1,44 @@
 :root {
   --v-button-disabled-opacity: 0.26;
   --v-button-icon-size: 1rem;
+  --v-button-spacing: .75rem;
 }
 
 .v-button {
+  align-items: center;
+  display: inline-grid;
+  grid-template-areas: "prepend content append";
+  grid-template-columns: max-content auto max-content;
+  justify-content: center;
+  line-height: normal;
+  max-width: 100%;
+  outline: none;
+  position: relative;
+  text-decoration: none;
   transition-property: box-shadow, transform, opacity, background;
   transition-duration: 0.28s;
   transition-timing-function: var(--v-ease-in-out);
   user-select: none;
   vertical-align: middle;
-
 }
 
-.v-button--icon {
-  border-radius: 9999px !important;
-  padding: 0;
+.v-button__content {
+  grid-area: content;
+  justify-content: center;
+  white-space: nowrap;
+}
 
-  width: var(--v-button-icon-size) !important;
-  height: var(--v-button-icon-size) !important;
+.v-button--absolute {
+  position: absolute;
+}
+
+.v-button--fixed {
+  position: fixed;
 }
 
 .v-button--block {
-  display: flex;
-  width: 100%;
+  flex: 1;
+  width: 100%
 }
 
 .v-button--disabled {
@@ -34,28 +50,55 @@
   opacity: var(--v-button-disabled-opacity);
 }
 
+
 .v-button--loading {
   pointer-events: none;
 }
 
-.v-button--loading .v-button__content {
+.v-button--loading .v-button__content,
+.v-button--loading .v-button__prepend,
+.v-button--loading .v-button__append {
+  transition-duration: 0s;
   opacity: 0;
 }
 
-.v-button--stacked .v-button__content {
-  flex-direction: column;
+.v-button--loading-with-text .v-button__content,
+.v-button--loading-with-text .v-button__prepend,
+.v-button--loading-with-text .v-button__append {
+  opacity: 1;
 }
 
-.v-button__content {
-  display: flex;
+.v-button__loader {
   align-items: center;
+  display: flex;
+  height: 100%;
   justify-content: center;
-  transition: transform, opacity 0.2s ease-in-out;
-  white-space: nowrap;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
 }
 
-.v-button--stacked .v-button__content {
-  white-space: normal;
+
+.v-button--variant-outlined,
+.v-button--variant-text {
+  background: transparent;
+}
+
+.v-button--icon {
+  border-radius: 9999px !important;
+  padding: 0;
+
+  width: var(--v-button-icon-size) !important;
+  height: var(--v-button-icon-size) !important;
+}
+
+.v-button--icon {
+  border-radius: 9999px !important;
+  padding: 0;
+
+  width: var(--v-button-icon-size) !important;
+  height: var(--v-button-icon-size) !important;
 }
 
 .v-button.v-button--icon.v-button--size-xs {
@@ -76,4 +119,44 @@
 
 .v-button.v-button--icon.v-button--size-xl {
   --v-button-icon-size: 4rem;
+}
+
+.v-button__content,
+.v-button__prepend,
+.v-button__append {
+  align-items: center;
+  display: flex;
+  transition: transform, opacity 0.2s var(--v-ease-in-out);
+}
+
+.v-button__prepend {
+  margin-inline-start: calc(var(--v-button-spacing) / -1);
+  margin-inline-end: calc(var(--v-button-spacing) / 1);
+}
+
+.v-button__append {
+  margin-inline-start: calc(var(--v-button-spacing) / 1);
+  margin-inline-end: calc(var(--v-button-spacing) / -1);
+}
+
+.v-button--stacked {
+  grid-template-areas: "prepend" "content" "append";
+  grid-template-columns: auto;
+  grid-template-rows: max-content max-content max-content;
+  justify-items: center;
+  align-content: center;
+  height: auto;
+}
+
+.v-button--stacked .v-button__prepend,
+.v-button--stacked .v-button__append {
+  margin-inline: 0;
+}
+
+.v-button--stacked .v-button__prepend {
+  margin-bottom: var(--v-button-spacing)
+}
+
+.v-button--stacked .v-button__append {
+  margin-top: var(--v-button-spacing)
 }
