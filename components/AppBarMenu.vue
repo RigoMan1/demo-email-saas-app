@@ -157,7 +157,7 @@ const displayInitial = computed(() => {
         </v-list-item>
 
         <v-list-item
-          class="my-1 rounded px-4 py-2 font-medium text-[#344054]"
+          class="px-4 py-3 font-medium text-[#344054]"
           @click="handleSignOut"
         >
           <template #prepend>
