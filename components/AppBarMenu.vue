@@ -77,13 +77,15 @@ const displayInitial = computed(() => {
 
         <v-divider />
 
-        <div class="px-6 py-8">
-          <VeeTextField
-            label="Company Name"
-            placeholder="Enter your company name"
-            name="orgName"
-          />
-        </div>
+        <form @submit.prevent="createNewTeam">
+          <div class="px-6 py-8">
+            <VeeTextField
+              label="Company Name"
+              placeholder="Enter your company name"
+              name="orgName"
+            />
+          </div>
+        </form>
 
         <v-divider />
 
