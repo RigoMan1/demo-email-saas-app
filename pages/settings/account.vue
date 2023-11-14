@@ -279,7 +279,7 @@ const clearSelectedMember = () => {
 
   <settings-card
     v-if="activeOrg"
-    :title="activeOrg.organization.name"
+    :title="activeOrg.organization.name || ''"
   >
     <template #header-actions>
       <v-button
