@@ -1,6 +1,4 @@
-<script setup lang="ts">
-definePageMeta({ layout: 'settings' });
-</script>
+<script setup lang="ts"></script>
 
 <template>
   <div></div>

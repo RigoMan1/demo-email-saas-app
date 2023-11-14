@@ -4,7 +4,6 @@ import type {
   OrganizationInvitationResource,
 } from '@clerk/types';
 
-definePageMeta({ layout: 'settings' });
 import { string, object } from 'yup';
 
 const { activeOrg, activeOrgMemberships, activeOrgPendingInvites } =
