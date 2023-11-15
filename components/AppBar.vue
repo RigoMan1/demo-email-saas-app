@@ -13,12 +13,14 @@
           variant="text"
           color="white"
           class="!rounded-full"
+          active-class="active-appbar-link"
           text="Bulk"
+          to="/"
         >
           <template #prepend>
             <v-avatar
-              class="-ml-1 text-white"
-              color="primary"
+              class="-ml-2 text-white"
+              color="dark"
               icon="i-heroicons-envelope"
             />
           </template>
@@ -29,11 +31,13 @@
           color="white"
           class="!rounded-full"
           text="Single"
+          active-class="active-appbar-link"
+          to="/single"
         >
           <template #prepend>
             <v-avatar
-              class="-ml-1 text-white"
-              color="primary"
+              class="-ml-2 text-white"
+              color="dark"
               icon="i-heroicons-at-symbol"
             />
           </template>
@@ -44,11 +48,13 @@
           color="white"
           class="!rounded-full"
           text="Api"
+          active-class="active-appbar-link"
+          to="/api"
         >
           <template #prepend>
             <v-avatar
-              class="-ml-1 text-white"
-              color="primary"
+              class="-ml-2 text-white"
+              color="dark"
               icon="i-heroicons-code-bracket"
             />
           </template>
@@ -92,4 +98,9 @@
   </VAppBar>
 </template>
 
-<style></style>
+<style>
+.active-appbar-link .v-avatar {
+  background-color: theme('colors.primary.600');
+  color: #fff;
+}
+</style>
