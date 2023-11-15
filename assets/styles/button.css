@@ -130,7 +130,7 @@
 }
 
 .v-button--color-error {
-  @apply border-[#FF4F4F] bg-[#FF4F4F] text-[#FF4F4F];
+  @apply border-red-200 bg-red-500 text-red-500;
   @apply hover:border-red-600 hover:bg-red-600;
 }
 

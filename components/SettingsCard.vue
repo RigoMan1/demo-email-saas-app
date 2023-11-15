@@ -16,7 +16,9 @@ const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
       :title="title"
     >
       <template #append>
-        <slot name="header-actions" />
+        <div class="space-x-2">
+          <slot name="header-actions" />
+        </div>
       </template>
     </v-toolbar>
 

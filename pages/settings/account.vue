@@ -14,6 +14,7 @@ const { dialogs, closeDialog, openDialog } = useDialogManager({
   setAdminSuccess: false,
   removeMemberConfirm: false,
   removeMemberSuccess: false,
+  leaveTeamConfirm: false,
   deleteTeamConfirm: false,
   clerkError: false,
 });
@@ -147,6 +148,24 @@ const { execute: removeMember, pending: removeMemberLoading } = useAsyncClerk(
   }
 );
 
+// Leave team
+const { execute: leaveTeam, pending: leaveTeamLoading } = useAsyncClerk(
+  async () => {
+    if (activeOrg?.value?.organization.id) {
+      await user?.value?.leaveOrganization(activeOrg?.value?.organization.id);
+
+      closeDialog('leaveTeamConfirm');
+    }
+  },
+  {
+    onError: (error: any) => {
+      clerkError.value.text = error;
+      clerkError.value.title = 'Failed to Leave Team';
+      openDialog('clerkError');
+    },
+  }
+);
+
 // Delete team
 const { execute: deleteTeam, pending: deleteTeamLoading } = useAsyncClerk(
   async () => {
@@ -244,6 +263,20 @@ const clearSelectedMember = () => {
     "
   />
 
+  <dialog-card
+    v-model="dialogs.leaveTeamConfirm"
+    :loading="leaveTeamLoading"
+    icon="i-heroicons-exclamation-circle"
+    icon-color="error"
+    title="Are you sure you want to leave this team?"
+    text="You will no longer have access to this account."
+    secondary-action-text="Cancel"
+    primary-action-text="Confirm"
+    primary-action-color="error"
+    @click:primary-action="leaveTeam"
+    @click:secondary-action="closeDialog('leaveTeamConfirm')"
+  />
+
   <vee-form
     v-slot="{ values, handleSubmit }"
     :validation-schema="teamNameSchema"
@@ -301,6 +334,14 @@ const clearSelectedMember = () => {
     :title="activeOrg.organization.name || ''"
   >
     <template #header-actions>
+      <v-button
+        text="Leave"
+        prepend-icon="i-heroicons-arrow-left-on-rectangle"
+        color="light"
+        variant="outlined"
+        size="sm"
+        @click="openDialog('leaveTeamConfirm')"
+      />
       <v-button
         v-if="activeOrg.role === 'admin'"
         text="Delete"
