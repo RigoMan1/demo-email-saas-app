@@ -1,19 +1,18 @@
 <script setup lang="ts">
+import { useDisplay } from '~/modules/sui/runtime/composables';
+
 definePageMeta({ middleware: 'settings' });
 
-const { smAndUp } = useNuxtApp().$sui.breakpoints;
+const { mdAndDown } = useDisplay();
 
-const drawerOpen = ref(false);
-
-watch(smAndUp, (newValue: boolean) => {
-  drawerOpen.value = newValue;
-});
+const drawer = ref(true);
 </script>
 
 <template>
   <div class="min-h-full bg-[#F4F6F9]">
     <VNavigationDrawer
-      v-model="drawerOpen"
+      v-model="drawer"
+      :temporary="mdAndDown"
       width="220"
       class="bg-[#2D2B32]"
       :scrim="false"
