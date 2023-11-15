@@ -5,6 +5,7 @@ const props = withDefaults(
   defineProps<{
     modelValue: boolean;
     loading?: boolean;
+    disabled?: boolean;
 
     icon?: string;
     iconColor?: Color;
@@ -90,6 +91,7 @@ const dialog = computed({
             :color="primaryActionColor"
             block
             :loading="loading"
+            :disabled="disabled"
             @click="emit('click:primary-action')"
           />
         </slot>

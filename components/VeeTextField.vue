@@ -17,13 +17,20 @@ const props = defineProps({
   },
 });
 
-const { value, errorMessage } = useField(() => props.name);
+const { value, errorMessage, validate } = useField(() => props.name);
+
+const hasBlurred = ref(false);
+
+const handleBlur = () => {
+  hasBlurred.value = true;
+  validate();
+};
 </script>
 
 <template>
   <VInput
     class="v-text-field"
-    :error-messages="errorMessage"
+    :error-messages="hasBlurred ? errorMessage : ''"
     :label="label"
     :class="props.class"
   >
@@ -34,16 +41,21 @@ const { value, errorMessage } = useField(() => props.name);
       <slot name="labelHint" />
     </template>
 
+    <template #label>
+      <slot name="label" />
+    </template>
+
     <template #prepend>
       <slot name="prependOuter" />
     </template>
 
     <input
-      v-model.lazy="value"
+      v-model="value"
       class="v-text-field__input"
       :name="name"
       :placeholder="placeholder"
       v-bind="$attrs"
+      @blur="handleBlur"
     />
 
     <template #append>

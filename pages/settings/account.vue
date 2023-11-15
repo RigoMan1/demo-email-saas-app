@@ -244,19 +244,38 @@ const clearSelectedMember = () => {
     "
   />
 
-  <dialog-card
-    v-model="dialogs.deleteTeamConfirm"
-    :loading="deleteTeamLoading"
-    icon="i-heroicons-exclamation-circle"
-    icon-color="error"
-    title="Are you sure you want to delete this team?"
-    text="This action cannot be undone."
-    secondary-action-text="Cancel"
-    primary-action-text="Confirm"
-    primary-action-color="error"
-    @click:primary-action="deleteTeam"
-    @click:secondary-action="closeDialog('deleteTeamConfirm')"
-  />
+  <vee-form
+    v-slot="{ values, handleSubmit }"
+    :validation-schema="teamNameSchema"
+  >
+    <dialog-card
+      v-model="dialogs.deleteTeamConfirm"
+      :loading="deleteTeamLoading"
+      :disabled="activeOrg?.organization.name !== values.name"
+      icon="i-heroicons-exclamation-circle"
+      icon-color="error"
+      title="Are you sure you want to delete this team?"
+      text="This action cannot be undone."
+      secondary-action-text="Cancel"
+      primary-action-text="Confirm"
+      primary-action-color="error"
+      @click:primary-action="handleSubmit(deleteTeam)"
+      @click:secondary-action="closeDialog('deleteTeamConfirm')"
+    >
+      <vee-text-field
+        name="name"
+        class="text-left"
+      >
+        <template #label>
+          Type
+          <span class="font-bold">
+            {{ activeOrg?.organization.name }}
+          </span>
+          to confirm
+        </template>
+      </vee-text-field>
+    </dialog-card>
+  </vee-form>
 
   <vee-form
     v-slot="{ values, handleSubmit, resetField }"
@@ -284,10 +303,11 @@ const clearSelectedMember = () => {
     <template #header-actions>
       <v-button
         v-if="activeOrg.role === 'admin'"
-        size="sm"
-        icon="i-heroicons-trash"
+        text="Delete"
+        prepend-icon="i-heroicons-trash"
         color="error"
-        variant="text"
+        variant="outlined"
+        size="sm"
         @click="openDialog('deleteTeamConfirm')"
       />
     </template>
