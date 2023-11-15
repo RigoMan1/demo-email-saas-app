@@ -65,6 +65,8 @@
 .v-button {
   @apply capitalize font-medium;
   transition-duration: 0.2s !important;
+  --v-button-spacing: 0.5rem;
+  --v-button-icon-size: 1.25rem;
 }
 
 /* variants */

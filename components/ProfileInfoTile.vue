@@ -173,7 +173,6 @@ const chipText = computed(() => {
         <v-button
           v-if="orgInvite"
           variant="outlined"
-          size="xs"
           :loading="acceptInviteLoading"
           @click="acceptInvite"
         >
@@ -183,7 +182,6 @@ const chipText = computed(() => {
         <v-button
           v-if="showSwitchOrgButton"
           variant="text"
-          size="xs"
           color="light"
           icon="i-heroicons-arrows-right-left"
           :loading="switchOrgLoading"

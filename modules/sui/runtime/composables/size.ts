@@ -3,7 +3,7 @@ import type { PropType } from 'vue'
 import { convertToUnit, destructComputed, getCurrentInstanceName, propsFactory } from '../util'
 
 // Types
-const predefinedSizes = ['xs', 'sm', 'base', 'lg', 'xl'] as const
+const predefinedSizes = ['xs', 'sm', 'base', 'lg', 'xl', null] as const
 
 type PredefinedSizes = typeof predefinedSizes[number]
 export interface SizeProps {

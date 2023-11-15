@@ -76,6 +76,7 @@ const isLoadingWithText = computed(() => {
     >
       <VIcon
         v-if="props.prependIcon && !props.loading"
+        :size="null"
         :name="props.prependIcon"
         class="v-button__prepend-icon"
       />
@@ -122,6 +123,7 @@ const isLoadingWithText = computed(() => {
     >
       <VIcon
         v-if="props.appendIcon"
+        :size="null"
         :name="props.appendIcon"
         class="v-button__append-icon"
       />
