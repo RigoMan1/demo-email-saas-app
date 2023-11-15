@@ -74,6 +74,8 @@
 
 .v-button--variant-outlined {
   --tw-bg-opacity: 0 !important;
+  --vpc-fill-color: currentColor;
+  --vpc-track-color: theme('colors.gray.300');
   border: 1px solid;
 }
 

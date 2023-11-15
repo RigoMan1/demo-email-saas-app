@@ -24,9 +24,15 @@ const props = defineProps<{
 
 const { setActiveOrg } = useOrganizationList();
 
-const { execute: switchOrg, pending: loadingSwitchOrg } = useAsyncClerk(
+const { execute: switchOrg, pending: switchOrgLoading } = useAsyncClerk(
   async () => {
     await setActiveOrg(props.orgActive?.organization.id);
+  }
+);
+
+const { execute: acceptInvite, pending: acceptInviteLoading } = useAsyncClerk(
+  async () => {
+    await props.orgInvite?.accept();
   }
 );
 
@@ -168,7 +174,8 @@ const chipText = computed(() => {
           v-if="orgInvite"
           variant="outlined"
           size="xs"
-          @click="orgInvite.accept"
+          :loading="acceptInviteLoading"
+          @click="acceptInvite"
         >
           Accept
         </v-button>
@@ -179,7 +186,7 @@ const chipText = computed(() => {
           size="xs"
           color="light"
           icon="i-heroicons-arrows-right-left"
-          :loading="loadingSwitchOrg"
+          :loading="switchOrgLoading"
           @click="switchOrg"
         />
       </slot>
