@@ -1,6 +1,7 @@
 <script setup lang="ts">
 defineProps<{
   isPending?: boolean;
+  disabled?: boolean;
 }>();
 
 const emit = defineEmits(['set-admin', 'remove']);
@@ -15,6 +16,7 @@ const emit = defineEmits(['set-admin', 'remove']);
         variant="tonal"
         color="light"
         icon="i-heroicons-ellipsis-vertical"
+        :disabled="disabled"
       />
     </template>
     <div>

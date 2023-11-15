@@ -6,7 +6,7 @@ import type {
 
 import { string, object } from 'yup';
 
-const { activeOrg, activeOrgMemberships, activeOrgPendingInvites } =
+const { activeOrg, activeOrgMemberships, activeOrgPendingInvites, user } =
   useOrganizationList();
 
 const { dialogs, closeDialog, openDialog } = useDialogManager({
@@ -283,6 +283,7 @@ const clearSelectedMember = () => {
   >
     <template #header-actions>
       <v-button
+        v-if="activeOrg.role === 'admin'"
         size="sm"
         icon="i-heroicons-trash"
         color="error"
@@ -319,6 +320,10 @@ const clearSelectedMember = () => {
           :member="member"
         >
           <team-member-menu
+            :disabled="
+              user?.id === member.publicUserData.userId ||
+              activeOrg?.role !== 'admin'
+            "
             @set-admin="
               openDialog('setAdminConfirm');
               selectedMember = member;
