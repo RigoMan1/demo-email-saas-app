@@ -1,0 +1,24 @@
+.v-switch {
+  --thumb-active-color: #fff;
+  --track-active-color: theme('colors.primary.600');
+  --track-active-border-color: theme('colors.primary.600');
+
+  --thumb-inactive-color: #fff;
+  --track-inactive-color: theme('colors.gray.400');
+  --track-inactive-border-color: theme('colors.gray.300');
+}
+
+.v-switch--variant-outlined {
+  --thumb-active-color: theme('colors.primary.600');
+  --track-active-color: #e3d7ff;
+  --track-active-border-color: #cfbdf7;
+
+  --thumb-inactive-color: theme('colors.primary.600');
+  --track-inactive-color: #e3d7ff;
+  --track-inactive-border-color: #cfbdf7;
+}
+
+ 
+.v-switch input:focus-visible~.v-switch__thumb {
+  @apply ring-4 ring-opacity-50 ring-primary-600;
+}

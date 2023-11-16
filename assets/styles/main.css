@@ -3,6 +3,7 @@
 @import './typography.css';
 @import './form.css';
 @import './chip.css';
+@import './switch.css';
 
 .bd,
 [bd] {
