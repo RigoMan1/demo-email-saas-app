@@ -9,7 +9,7 @@ const drawer = ref(true);
 </script>
 
 <template>
-  <div class="min-h-full bg-[#F4F6F9]">
+  <div class="min-h-full bg-[#F4F6F9] pb-16">
     <VNavigationDrawer
       v-model="drawer"
       :temporary="mdAndDown"
