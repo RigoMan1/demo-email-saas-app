@@ -26,10 +26,7 @@ const emit = defineEmits(['click:header-button', 'click:new-team']);
         class="rounded-md"
         @click="emit('click:header-button')"
       >
-        <v-icon
-          size="sm"
-          name="i-heroicons-chevron-left"
-        />
+        <v-icon name="i-heroicons-chevron-left" />
       </v-button>
 
       <v-heading-3 class="ml-4 inline">Switch Team</v-heading-3>

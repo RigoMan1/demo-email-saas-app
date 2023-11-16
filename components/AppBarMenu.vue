@@ -71,7 +71,7 @@ const displayInitial = computed(() => {
     </v-avatar>
 
     <v-icon
-      size="xs"
+      size="sm"
       class="ml-1 text-white"
       name="i-heroicons-chevron-down"
     />

@@ -209,6 +209,7 @@ export const VListItem = genericComponent<VListItemSlots>()({
                   {props.prependIcon && (
                     <VIcon
                       key="prepend-icon"
+                      size={null}
                       name={props.prependIcon}
                     />
                   )}
@@ -255,6 +256,7 @@ export const VListItem = genericComponent<VListItemSlots>()({
                   {props.appendIcon && (
                     <VIcon
                       key="append-icon"
+                      size={null}
                       name={props.appendIcon}
                     />
                   )}

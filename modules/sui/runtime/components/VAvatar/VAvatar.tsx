@@ -49,6 +49,7 @@ export const VAvatar = genericComponent()({
         ) : props.icon ? (
           <VIcon
             key="icon"
+            size={null}
             name={props.icon}
           />
         ) : (

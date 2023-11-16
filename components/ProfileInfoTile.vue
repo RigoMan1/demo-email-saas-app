@@ -183,10 +183,17 @@ const chipText = computed(() => {
           v-if="showSwitchOrgButton"
           variant="text"
           color="light"
-          icon="i-heroicons-arrows-right-left"
+          icon
           :loading="switchOrgLoading"
           @click="switchOrg"
-        />
+        >
+          <template #icon>
+            <v-icon
+              name="i-heroicons-arrows-right-left"
+              class="text-[#8B929C]"
+            />
+          </template>
+        </v-button>
       </slot>
     </div>
   </div>

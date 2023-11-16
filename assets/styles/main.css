@@ -35,6 +35,10 @@
   @apply flex flex-col rounded-md bg-white shadow-md overflow-hidden;
 }
 
+.v-banner .v-avatar {
+  --v-icon-size: var(--v-icon-size-lg);
+}
+
 .v-banner--color-error {
   --v-banner-bg-color: theme('colors.red.500');
   --v-banner-text-color: theme('colors.red.100');
@@ -43,6 +47,10 @@
 .v-banner--color-primary {
   --v-banner-bg-color: theme('colors.primary.600');
   --v-banner-text-color: theme('colors.white');
+}
+
+.v-avatar {
+  --v-icon-size: var(--v-icon-size-base);
 }
 
 .v-avatar--color-primary {

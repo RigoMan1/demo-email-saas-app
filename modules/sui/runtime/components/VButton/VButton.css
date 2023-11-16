@@ -1,8 +1,6 @@
 :root {
   --v-button-disabled-opacity: 0.26;
   --v-button-spacing: .75rem;
-
-  --v-button-icon-size: 1rem;
   --v-button-size: 2.5rem;
 }
 
@@ -117,33 +115,22 @@
 
 .v-button.v-button--icon.v-button--size-xs {
   --v-button-size: 2rem;
-  --v-button-icon-size: .75rem;
 }
 
 .v-button.v-button--icon.v-button--size-sm {
   --v-button-size: 2.25rem;
-  --v-button-icon-size: 1rem;
 }
 
 .v-button.v-button--icon.v-button--size-base {
   --v-button-size: 2.5rem;
-  --v-button-icon-size: 1.25rem;
 }
 
 .v-button.v-button--icon.v-button--size-lg {
   --v-button-size: 2.75rem;
-  --v-button-icon-size: 1.5rem;
 }
 
 .v-button.v-button--icon.v-button--size-xl {
   --v-button-size: 3rem;
-  --v-button-icon-size: 1.75rem;
-}
-
-
-.v-button .v-icon {
-  width: var(--v-button-icon-size) !important;
-  height: var(--v-button-icon-size) !important;
 }
 
 .v-button--stacked {

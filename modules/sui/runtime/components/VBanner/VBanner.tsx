@@ -88,6 +88,7 @@ export const VBanner = genericComponent<VBannerSlots>()({
               {props.icon && (
                 <VIcon
                   key="icon"
+                  size={null}
                   name={props.icon}
                 />
               )}

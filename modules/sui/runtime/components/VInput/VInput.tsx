@@ -116,6 +116,7 @@ export const VInput = genericComponent<VInputSlots>()({
               {props.prependIcon && (
                 <VIcon
                   key="prepend-icon"
+                  size={null}
                   name={props.prependIcon}
                 />
               )}
@@ -136,6 +137,7 @@ export const VInput = genericComponent<VInputSlots>()({
               {props.appendIcon && (
                 <VIcon
                   key="append-icon"
+                  size={null}
                   name={props.appendIcon}
                 />
               )}

@@ -103,12 +103,14 @@ const isLoadingWithText = computed(() => {
         {{ props.loadingText }}
       </slot>
 
-      <VIcon
-        v-if="hasIcon && !props.loading"
-        :name="props.icon as string"
-        :size="props.size"
-        class="v-button__icon"
-      />
+      <slot name="icon">
+        <VIcon
+          v-if="hasIcon && !props.loading"
+          :name="props.icon as string"
+          :size="null"
+          class="v-button__icon"
+        />
+      </slot>
 
       <slot v-if="!isLoadingWithText && !props.icon">
         {{ props.text }}

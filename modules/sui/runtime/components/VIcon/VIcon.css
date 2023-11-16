@@ -1,6 +1,11 @@
 :root {
   --v-icon-size-multiplier: 1;
   --v-icon-size: 1rem;
+  --v-icon-size-xs: calc(var(--v-icon-size-multiplier) * 0.75rem);
+  --v-icon-size-sm: calc(var(--v-icon-size-multiplier) * 1rem);
+  --v-icon-size-base: calc(var(--v-icon-size-multiplier) * 1.25rem);
+  --v-icon-size-lg: calc(var(--v-icon-size-multiplier) * 1.5rem);
+  --v-icon-size-xl: calc(var(--v-icon-size-multiplier) * 1.75rem);
 }
 
 .v-icon {
@@ -25,35 +30,35 @@
 }
 
 .v-icon--size-xs {
-  --v-icon-size: calc(var(--v-icon-size-multiplier) * 1rem);
+  --v-icon-size: var(--v-icon-size-xs);
   font-size: var(--v-icon-size);
   height: var(--v-icon-size);
   width: var(--v-icon-size);
 }
 
 .v-icon--size-sm {
-  --v-icon-size: calc(var(--v-icon-size-multiplier) * 1.25rem);
+  --v-icon-size: var(--v-icon-size-sm);
   font-size: var(--v-icon-size);
   height: var(--v-icon-size);
   width: var(--v-icon-size);
 }
 
 .v-icon--size-base {
-  --v-icon-size: calc(var(--v-icon-size-multiplier) * 1.5rem);
+  --v-icon-size: var(--v-icon-size-base);
   font-size: var(--v-icon-size);
   height: var(--v-icon-size);
   width: var(--v-icon-size);
 }
 
 .v-icon--size-lg {
-  --v-icon-size: calc(var(--v-icon-size-multiplier) * 1.75rem);
+  --v-icon-size: var(--v-icon-size-lg);
   font-size: var(--v-icon-size);
   height: var(--v-icon-size);
   width: var(--v-icon-size);
 }
 
 .v-icon--size-xl {
-  --v-icon-size: calc(var(--v-icon-size-multiplier) * 2rem);
+  --v-icon-size: var(--v-icon-size-xl);
   font-size: var(--v-icon-size);
   height: var(--v-icon-size);
   width: var(--v-icon-size);
