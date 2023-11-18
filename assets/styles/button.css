@@ -170,7 +170,6 @@
 
 /* sizes */
 .v-button--size-xs {
-  --v-icon-size: var(--v-icon-size-sm);
   @apply h-8 rounded px-2;
   font-size: 0.75rem;
   font-weight: 600;
@@ -179,7 +178,6 @@
 
 
 .v-button--size-sm {
-  --v-icon-size: var(--v-icon-size-base);
   @apply h-10 rounded-md px-4;
   font-size: 0.875rem;
   font-weight: 600;
@@ -187,7 +185,6 @@
 }
 
 .v-button--size-base {
-  --v-icon-size: var(--v-icon-size-base);
   @apply h-11 rounded-lg px-[1.12rem];
   font-size: 1rem;
   font-style: normal;
@@ -196,7 +193,6 @@
 }
 
 .v-button--size-lg {
-  --v-icon-size: var(--v-icon-size-lg);
   @apply h-12 rounded-lg px-5;
   font-size: 1rem;
   font-style: normal;
@@ -205,7 +201,6 @@
 }
 
 .v-button--size-xl {
-  --v-icon-size: var(--v-icon-size-xl);
   @apply h-14 rounded-full px-10;
   font-size: 1.25rem;
   font-weight: 600;

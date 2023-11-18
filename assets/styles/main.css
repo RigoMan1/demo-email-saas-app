@@ -4,6 +4,7 @@
 @import './form.css';
 @import './chip.css';
 @import './switch.css';
+@import './avatar.css';
 
 .bd,
 [bd] {
@@ -36,10 +37,6 @@
   @apply flex flex-col rounded-md bg-white shadow-md overflow-hidden;
 }
 
-.v-banner .v-avatar {
-  --v-icon-size: var(--v-icon-size-lg);
-}
-
 .v-banner--color-error {
   --v-banner-bg-color: theme('colors.red.500');
   --v-banner-text-color: theme('colors.red.100');
@@ -50,42 +47,28 @@
   --v-banner-text-color: theme('colors.white');
 }
 
-.v-avatar {
-  --v-icon-size: var(--v-icon-size-base);
-}
-
-.v-avatar--color-primary {
-  @apply bg-primary-600 text-primary-600;
-}
-
-.v-avatar--color-error {
-  @apply bg-red-500 text-red-500;
-}
-
-.v-avatar--color-white {
-  @apply bg-white text-white;
-}
-
-.v-avatar--color-light {
-  @apply bg-gray-400 text-gray-500;
-}
-
-.v-avatar--color-dark {
-  @apply bg-[#39363F] text-[#5E596B];
-}
-
-.v-avatar--color-dark.v-avatar--variant-filled {
-  @apply bg-[#39363F] text-[#5E596B];
-}
-
-.v-avatar--variant-filled {
-  @apply text-white;
-}
-
-.v-avatar--variant-tonal {
-  @apply bg-opacity-20;
-}
 
 .settings-list-item--active {
   @apply bg-[#3A334F] text-[#9E7CFC];
+}
+
+
+[class*="--size-xs"] {
+  --v-icon-size: var(--v-icon-size-xs);
+}
+
+[class*="--size-sm"] {
+  --v-icon-size: var(--v-icon-size-sm);
+}
+
+[class*="--size-base"] {
+  --v-icon-size: var(--v-icon-size-base);
+}
+
+[class*="--size-lg"] {
+  --v-icon-size: var(--v-icon-size-lg);
+}
+
+[class*="--size-xl"] {
+  --v-icon-size: var(--v-icon-size-xl);
 }

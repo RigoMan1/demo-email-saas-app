@@ -1,0 +1,31 @@
+.v-avatar--color-primary {
+  @apply bg-primary-600 text-primary-600;
+}
+
+.v-avatar--color-error {
+  @apply bg-red-500 text-red-500;
+}
+
+.v-avatar--color-white {
+  @apply bg-white text-white;
+}
+
+.v-avatar--color-light {
+  @apply bg-gray-400 text-gray-600;
+}
+
+.v-avatar--color-dark {
+  @apply bg-[#39363F] text-[#5E596B];
+}
+
+.v-avatar--color-dark.v-avatar--variant-filled {
+  @apply bg-[#39363F] text-[#5E596B];
+}
+
+.v-avatar--variant-filled {
+  @apply text-white;
+}
+
+.v-avatar--variant-tonal {
+  @apply bg-opacity-20;
+}
