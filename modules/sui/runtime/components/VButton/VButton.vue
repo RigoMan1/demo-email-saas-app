@@ -23,6 +23,12 @@ const { sizeClasses, sizeStyles } = useSize(props);
 const { variantClasses } = useVariant(props);
 const { colorClasses } = useColor(props);
 
+const isActive = computed(() => {
+  if (props.active !== undefined) {
+    return props.active;
+  }
+});
+
 const component = computed(() =>
   props.to || props.href ? resolveComponent('NuxtLink') : props.tag
 );
@@ -32,6 +38,7 @@ const buttonClasses = computed(() => {
   return [
     'v-button',
     {
+      'v-button--active': isActive.value,
       'v-button--icon': props.icon,
       'v-button--block': props.block,
       'v-button--disabled': props.disabled,

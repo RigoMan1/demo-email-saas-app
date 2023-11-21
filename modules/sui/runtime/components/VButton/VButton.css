@@ -99,12 +99,6 @@
   width: 100%;
 }
 
-
-.v-button--variant-outlined,
-.v-button--variant-text {
-  background: transparent;
-}
-
 .v-button--icon {
   border-radius: 9999px !important;
   padding: 0;

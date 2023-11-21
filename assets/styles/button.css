@@ -96,6 +96,10 @@
   --tw-bg-opacity: 0.2 !important;
 }
 
+.v-button--variant-text.v-button--active {
+  --tw-bg-opacity: 0.3 !important;
+}
+
 .v-button--variant-link {
   @apply hover:opacity-75;
   background-color: transparent !important;
@@ -170,7 +174,7 @@
 
 /* sizes */
 .v-button--size-xs {
-  @apply h-8 rounded px-2;
+  @apply h-7 rounded-lg px-2;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1rem;
