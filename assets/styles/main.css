@@ -72,3 +72,7 @@
 [class*="--size-xl"] {
   --v-icon-size: var(--v-icon-size-xl);
 }
+
+.container {
+  @apply px-[20px] lg:px-[32px] xl:px-8;
+}
