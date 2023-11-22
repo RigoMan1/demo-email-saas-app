@@ -1,8 +1,155 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import useListStore from '~/stores/useListStore';
+import type { EmailListData } from '~/stores/useListStore';
+import { useDisplay } from '~/modules/sui/runtime/composables';
+import { string, object } from 'yup';
+
+const breakpoints = useDisplay();
+const drawer = ref(true);
+
+const { dialogs, openDialog, closeDialog } = useDialogManager({
+  uploadList: false,
+  deleteListConfirm: false,
+  deleteListSuccess: false,
+  editListName: false,
+});
+
+const { state } = useListStore();
+
+const selectedList = ref<EmailListData[]>();
+
+const listNameSchema = object({
+  name: string().required(),
+});
+</script>
 
 <template>
-  <div class="container mt-16">
-    <div class="mx-auto w-[43.5rem] rounded-lg bg-white p-14 shadow-md">
+  <VNavigationDrawer
+    v-model="drawer"
+    :temporary="breakpoints.lgAndDown.value"
+    width="420"
+    class="bg-[#2D2B32]"
+    :scrim="false"
+  >
+    <div class="flex h-full flex-col text-[#9C99A4]">
+      <!-- header -->
+      <div class="flex items-center justify-between p-6">
+        <div>
+          <v-heading-3 class="text-white">Bulk Checker</v-heading-3>
+          <v-text>
+            {{ state.uploadedLists.length }}
+            lists
+          </v-text>
+        </div>
+
+        <v-button
+          prepend-icon="i-heroicons-plus"
+          text="New List"
+          @click="openDialog('uploadList')"
+        />
+      </div>
+
+      <v-divider class="-mx-8 !border-[#39363F]" />
+      <!-- main -->
+      <v-list
+        v-model:selected="selectedList"
+        mandatory
+      >
+        <v-list-item
+          v-for="list in state.uploadedLists"
+          :key="list.name"
+          class="px-4 py-3 font-medium"
+          active-class="bg-[#252329]"
+          :value="list"
+        >
+          <div class="flex">
+            <div class="flex-1">
+              <v-text
+                class="text-white"
+                variant="subtitle-1"
+              >
+                {{ list.name }}
+              </v-text>
+              <v-text>0 MB</v-text>
+            </div>
+
+            <v-button
+              text="Verify"
+              prepend-icon="i-heroicons-check"
+              color="success"
+            />
+          </div>
+        </v-list-item>
+      </v-list>
+    </div>
+  </VNavigationDrawer>
+
+  <v-dialog v-model="dialogs.uploadList">
+    <bulk-list-uploader @close="closeDialog('uploadList')" />
+  </v-dialog>
+
+  <vee-form
+    v-slot="{ values, handleSubmit }"
+    :validation-schema="listNameSchema"
+  >
+    <dialog-card
+      v-model="dialogs.deleteListConfirm"
+      :loading="false"
+      :disabled="false"
+      icon="i-heroicons-exclamation-circle"
+      icon-color="error"
+      title="Delete list"
+      text="Are you sure you want to delete this list?"
+      secondary-action-text="Cancel"
+      primary-action-text="Confirm"
+      primary-action-color="error"
+      @click:primary-action="openDialog('deleteListSuccess')"
+      @click:secondary-action="closeDialog('deleteListConfirm')"
+    >
+      <vee-text-field
+        name="name"
+        class="text-left"
+      >
+        <template #label>
+          Type
+          <span class="font-bold">{Team Name}</span>
+          to confirm
+        </template>
+      </vee-text-field>
+    </dialog-card>
+  </vee-form>
+
+  <dialog-card
+    v-model="dialogs.deleteListSuccess"
+    icon="i-heroicons-check-circle"
+    title="Your list was deleted."
+    primary-action-text="Done"
+    @click:primary-action="closeDialog('deleteListSuccess')"
+  />
+
+  <vee-form v-slot="{ values, handleSubmit }">
+    <!-- :validation-schema="" -->
+    <dialog-card
+      v-model="dialogs.editListName"
+      icon="i-heroicons-check-circle"
+      title="Update List Name"
+      secondary-action-text="Cancel"
+      primary-action-text="Save"
+      @click:secondary-action="closeDialog('editListName')"
+      @click:primary-action="openDialog('editListName')"
+    >
+      <vee-text-field
+        name="name"
+        label="List name"
+      />
+    </dialog-card>
+  </vee-form>
+
+  <div class="container pt-8">
+    <div
+      v-if="!selectedList"
+      class="mx-auto max-w-[43.5rem] rounded-lg bg-white p-14 shadow-md"
+    >
       <v-heading-1>Upload your email list to verify</v-heading-1>
       <v-text class="mt-6">
         You can upload a
@@ -13,9 +160,54 @@
         class="mt-7"
         prepend-icon="i-heroicons-arrow-up-tray"
         text="Upload list"
+        @click="openDialog('uploadList')"
       />
+    </div>
+    <div v-else>
+      <v-grid>
+        <v-cell
+          :span-x="{
+            base: 12,
+            sm: 6,
+          }"
+        >
+          <div class="flex flex-1 items-center">
+            <v-heading-2>List name</v-heading-2>
+            <v-button
+              class="ml-2"
+              color="light"
+              variant="text"
+              icon="i-heroicons-pencil-square"
+              @click="openDialog('editListName')"
+            />
+          </div>
+
+          <v-text>Uploaded 9/20/23 at 5:45 pm</v-text>
+        </v-cell>
+        <v-cell
+          :span-x="{
+            base: 12,
+            sm: 6,
+          }"
+          class="flex items-center space-x-2 sm:justify-end"
+        >
+          <v-button
+            text="Export"
+            color="light"
+            variant="outlined"
+            prepend-icon="i-heroicons-cloud-arrow-down"
+          />
+          <v-button
+            text="Delete"
+            color="light"
+            variant="outlined"
+            prepend-icon="i-heroicons-trash"
+            @click="openDialog('deleteListConfirm')"
+          />
+        </v-cell>
+      </v-grid>
+
+      <bulk-email-chart :emails="selectedList[0].data" />
     </div>
   </div>
 </template>
-
-<style></style>
