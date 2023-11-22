@@ -190,7 +190,7 @@ const clearSelectedMember = () => {
 </script>
 
 <template>
-  <dialog-card
+  <dialog-alert
     v-model="dialogs.clerkError"
     icon="i-heroicons-exclamation-circle"
     icon-color="error"
@@ -203,7 +203,7 @@ const clearSelectedMember = () => {
     "
   />
 
-  <dialog-card
+  <dialog-alert
     v-model="dialogs.setAdminConfirm"
     :loading="setAdminLoading"
     icon="i-heroicons-building-library"
@@ -221,9 +221,9 @@ const clearSelectedMember = () => {
       <span class="font-bold">{{ activeOrg?.organization.name }}</span>
       account.
     </v-text>
-  </dialog-card>
+  </dialog-alert>
 
-  <dialog-card
+  <dialog-alert
     v-model="dialogs.setAdminSuccess"
     icon="i-heroicons-check-circle"
     :title="`${selectedMemberName} was given admin access to the ${activeOrg?.organization.name} account.`"
@@ -234,7 +234,7 @@ const clearSelectedMember = () => {
     "
   />
 
-  <dialog-card
+  <dialog-alert
     v-model="dialogs.removeMemberConfirm"
     :loading="removeMemberLoading"
     icon="i-heroicons-exclamation-circle"
@@ -251,7 +251,7 @@ const clearSelectedMember = () => {
     "
   />
 
-  <dialog-card
+  <dialog-alert
     v-model="dialogs.removeMemberSuccess"
     icon="i-heroicons-check-circle"
     :title="`${selectedMemberName} was removed from this account.`"
@@ -263,7 +263,7 @@ const clearSelectedMember = () => {
     "
   />
 
-  <dialog-card
+  <dialog-alert
     v-model="dialogs.leaveTeamConfirm"
     :loading="leaveTeamLoading"
     icon="i-heroicons-exclamation-circle"
@@ -281,7 +281,7 @@ const clearSelectedMember = () => {
     v-slot="{ values, handleSubmit }"
     :validation-schema="teamNameSchema"
   >
-    <dialog-card
+    <dialog-alert
       v-model="dialogs.deleteTeamConfirm"
       :loading="deleteTeamLoading"
       :disabled="activeOrg?.organization.name !== values.name"
@@ -307,7 +307,7 @@ const clearSelectedMember = () => {
           to confirm
         </template>
       </vee-text-field>
-    </dialog-card>
+    </dialog-alert>
   </vee-form>
 
   <vee-form

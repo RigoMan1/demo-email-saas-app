@@ -98,7 +98,7 @@ const countdown = computed(() => {
 </script>
 
 <template>
-  <DialogCard
+  <dialog-alert
     v-model="dialogs.code"
     icon="i-heroicons-lock-closed"
     title="Enter the code we sent to your email."
@@ -161,16 +161,16 @@ const countdown = computed(() => {
         to re-send.
       </template>
     </v-text>
-  </DialogCard>
+  </dialog-alert>
 
-  <DialogCard
+  <dialog-alert
     v-model="dialogs.loading"
     loading
     title="Verifying your email..."
     text="Your free credits are on the way!"
   />
 
-  <DialogCard
+  <dialog-alert
     v-model="dialogs.success"
     icon="i-heroicons-check-circle"
     title="Success! Your email was verified."
@@ -179,7 +179,7 @@ const countdown = computed(() => {
     @click:primary-action="closeDialog('success')"
   />
 
-  <DialogCard
+  <dialog-alert
     v-model="dialogs.error"
     icon-color="error"
     icon="i-heroicons-exclamation-circle"
@@ -191,7 +191,7 @@ const countdown = computed(() => {
     @click:primary-action="openDialog('code')"
   >
     <span class="underline">support@listcleanser.com</span>
-  </DialogCard>
+  </dialog-alert>
   <client-only>
     <v-app-bar
       v-if="user && verificationStatus !== 'verified'"

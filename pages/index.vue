@@ -92,7 +92,7 @@ const listNameSchema = object({
     v-slot="{ values, handleSubmit }"
     :validation-schema="listNameSchema"
   >
-    <dialog-card
+    <dialog-alert
       v-model="dialogs.deleteListConfirm"
       :loading="false"
       :disabled="false"
@@ -116,10 +116,10 @@ const listNameSchema = object({
           to confirm
         </template>
       </vee-text-field>
-    </dialog-card>
+    </dialog-alert>
   </vee-form>
 
-  <dialog-card
+  <dialog-alert
     v-model="dialogs.deleteListSuccess"
     icon="i-heroicons-check-circle"
     title="Your list was deleted."
@@ -129,7 +129,7 @@ const listNameSchema = object({
 
   <vee-form v-slot="{ values, handleSubmit }">
     <!-- :validation-schema="" -->
-    <dialog-card
+    <dialog-alert
       v-model="dialogs.editListName"
       icon="i-heroicons-check-circle"
       title="Update List Name"
@@ -142,7 +142,7 @@ const listNameSchema = object({
         name="name"
         label="List name"
       />
-    </dialog-card>
+    </dialog-alert>
   </vee-form>
 
   <div class="container pt-8">
