@@ -129,20 +129,33 @@ const listNameSchema = object({
 
   <vee-form v-slot="{ values, handleSubmit }">
     <!-- :validation-schema="" -->
-    <dialog-alert
+    <dialog-card
       v-model="dialogs.editListName"
       icon="i-heroicons-check-circle"
       title="Update List Name"
-      secondary-action-text="Cancel"
-      primary-action-text="Save"
-      @click:secondary-action="closeDialog('editListName')"
-      @click:primary-action="openDialog('editListName')"
+      class="max-w-[29rem]"
     >
-      <vee-text-field
-        name="name"
-        label="List name"
-      />
-    </dialog-alert>
+      <template #content>
+        <vee-text-field
+          name="name"
+          label="List name"
+        />
+      </template>
+      <template #footer>
+        <v-button
+          text="Cancel"
+          variant="outlined"
+          color="light"
+          block
+          @click="closeDialog('editListName')"
+        />
+        <v-button
+          text="Save"
+          block
+          @click="openDialog('editListName')"
+        />
+      </template>
+    </dialog-card>
   </vee-form>
 
   <div class="container pt-8">

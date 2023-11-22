@@ -200,53 +200,37 @@ const displayInitial = computed(() => {
     />
   </v-menu>
 
-  <v-dialog
+  <dialog-card
     v-model="dialogs.newTeam"
-    class="w-[460px]"
-    persistent
+    icon="i-heroicons-check-circle"
+    title="Create a new team"
+    class="max-w-[29rem]"
   >
-    <div class="mx-auto w-full rounded-lg bg-white shadow-xl">
-      <div class="flex items-center justify-between px-6 py-3">
-        <v-heading-2>Create a new team</v-heading-2>
-        <v-button
-          variant="text"
-          color="light"
-          iscale="2.25rem"
-          icon="i-heroicons-x-mark"
-          @click="closeDialog('newTeam')"
-        />
-      </div>
-
-      <v-divider />
-
+    <template #content>
       <form @submit.prevent="createNewTeam">
-        <div class="px-6 py-8">
-          <VeeTextField
-            label="Company Name"
-            placeholder="Enter your company name"
-            name="orgName"
-          />
-        </div>
+        <VeeTextField
+          label="Company Name"
+          placeholder="Enter your company name"
+          name="orgName"
+        />
       </form>
+    </template>
 
-      <v-divider />
+    <template #footer>
+      <v-button
+        text="Cancel"
+        variant="outlined"
+        color="light"
+        block
+        @click="closeDialog('newTeam')"
+      />
 
-      <div class="flex space-x-3 p-6">
-        <v-button
-          text="Cancel"
-          variant="outlined"
-          color="light"
-          block
-          @click="closeDialog('newTeam')"
-        />
-
-        <v-button
-          text="Create Team"
-          :loading="createNewTeamLoading"
-          block
-          @click="createNewTeam"
-        />
-      </div>
-    </div>
-  </v-dialog>
+      <v-button
+        text="Create Team"
+        :loading="createNewTeamLoading"
+        block
+        @click="createNewTeam"
+      />
+    </template>
+  </dialog-card>
 </template>

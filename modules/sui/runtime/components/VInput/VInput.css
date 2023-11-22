@@ -1,7 +1,7 @@
 :root {
   --v-input-label-spacing: 0.375rem;
   --v-input-details-spacing: .125rem;
-  --v-input-horizontal-spacing: .75rem;
+  /* --v-input-horizontal-spacing: .75rem; */
 }
 
 .v-input {
