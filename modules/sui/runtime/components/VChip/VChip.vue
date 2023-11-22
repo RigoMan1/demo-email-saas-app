@@ -6,7 +6,7 @@ defineOptions({ name: 'VChip' });
 
 const props = defineProps({
   text: {
-    type: String,
+    type: [String, Number],
     default: '',
   },
   label: {

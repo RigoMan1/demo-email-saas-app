@@ -7,6 +7,10 @@ const props = defineProps<{
   emails: EmailSchema[];
 }>();
 
+const { dialogs, openDialog, onCloseDialog } = useDialogManager({
+  emailData: false,
+});
+
 const tableHeaders = ['email', '', 'reason', 'score', 'status'];
 
 const activeFilter = ref('all');
@@ -24,6 +28,16 @@ const iconMap: Record<string, string> = {
   disposable: 'i-heroicons-solid-trash',
   accept_all: 'i-heroicons-solid-arrow-down-tray',
 };
+
+const activeRow = ref<EmailSchema>();
+function handleRowClick(email: EmailSchema) {
+  activeRow.value = email;
+  openDialog('emailData');
+}
+
+onCloseDialog('emailData', () => {
+  activeRow.value = undefined;
+});
 </script>
 
 <template>
@@ -46,6 +60,12 @@ const iconMap: Record<string, string> = {
     />
   </div>
 
+  <bulk-email-chart-row-dialog
+    v-if="activeRow"
+    v-model="dialogs.emailData"
+    :email="activeRow"
+  />
+
   <table class="mt-10 block min-w-full overflow-scroll">
     <thead class="bg-gray-100">
       <tr>
@@ -64,7 +84,8 @@ const iconMap: Record<string, string> = {
         v-for="(item, index) in filteredEmails"
         :key="index"
         v-ripple
-        class="cursor-pointer"
+        class="cursor-pointer hover:bg-gray-100"
+        @click="handleRowClick(item)"
       >
         <td class="whitespace-nowrap px-6 py-4">
           <v-text>{{ item.email }}</v-text>
