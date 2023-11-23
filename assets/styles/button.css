@@ -82,6 +82,7 @@
 
 .v-button--variant-outlined:hover {
   --tw-bg-opacity: 0.08 !important;
+  --vpc-fill-color: currentColor;
 }
 
 .v-button--variant-tonal {
@@ -90,6 +91,7 @@
 
 .v-button--variant-text {
   --tw-bg-opacity: 0 !important;
+  --vpc-fill-color: currentColor;
 }
 
 .v-button--variant-text:hover {
@@ -124,6 +126,7 @@
 .v-button--color-primary {
   @apply bg-brand-500 border-brand-500 text-brand-500;
   @apply hover:bg-brand-600 hover:border-brand-600;
+
 }
 
 .v-button--color-success {

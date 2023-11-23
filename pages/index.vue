@@ -12,6 +12,8 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
   deleteListConfirm: false,
   deleteListSuccess: false,
   editListName: false,
+  export: false,
+  recentExports: false,
 });
 
 const { state } = useListStore();
@@ -204,12 +206,19 @@ const listNameSchema = object({
           }"
           class="flex items-center space-x-2 sm:justify-end"
         >
+          <bulk-email-recent-exports-dialog
+            v-model="dialogs.recentExports"
+            @new-export="openDialog('export')"
+          />
+          <bulk-email-export-dialog v-model="dialogs.export" />
           <v-button
             text="Export"
             color="light"
             variant="outlined"
             prepend-icon="i-heroicons-cloud-arrow-down"
+            @click="openDialog('recentExports')"
           />
+
           <v-button
             text="Delete"
             color="light"
