@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { emailStatusValues } from '@/stores/useListStore';
+import { emailStatusValues } from '@/stores/useBulkEmailStore';
 
 defineProps<{
   modelValue: string;

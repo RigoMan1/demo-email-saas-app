@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { Ripple as vRipple } from '~/modules/sui/runtime/directives/ripple';
 import { humanReadableFileSize } from '~/modules/sui/runtime/util';
-import useListStore from '~/stores/useListStore';
+import useBulkEmailStore from '~/stores/useBulkEmailStore';
 
 const emit = defineEmits(['close']);
 
-const { uploadFiles, state, addFiles } = useListStore();
+const { uploadFiles, state, addFiles } = useBulkEmailStore();
 
 const fileInput = ref();
 

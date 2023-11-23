@@ -293,7 +293,7 @@ function addFiles(files: File[]) {
   state.filesToUpload.push(...files);
 }
 
-export default function useListStore() {
+export default function useBulkEmailStore() {
   return {
     state: readonly(state),
     addFiles,

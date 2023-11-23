@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { EmailSchema } from '@/stores/useListStore';
-import { emailStatusColors } from '@/stores/useListStore';
+import type { EmailSchema } from '@/stores/useBulkEmailStore';
+import { emailStatusColors } from '@/stores/useBulkEmailStore';
 import { Ripple as vRipple } from '@/modules/sui/runtime/directives/ripple';
 
 const props = defineProps<{

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import useListStore from '~/stores/useListStore';
-import type { EmailListData } from '~/stores/useListStore';
+import useBulkEmailStore from '~/stores/useBulkEmailStore';
+import type { EmailListData } from '~/stores/useBulkEmailStore';
 import { useDisplay } from '~/modules/sui/runtime/composables';
 import { string, object } from 'yup';
 
@@ -16,7 +16,7 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
   recentExports: false,
 });
 
-const { state } = useListStore();
+const { state } = useBulkEmailStore();
 
 const selectedList = ref<EmailListData[]>();
 

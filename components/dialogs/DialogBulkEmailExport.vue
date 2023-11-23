@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { emailStatusColors, emailStatusValues } from '@/stores/useListStore';
+import { emailStatusColors, emailStatusValues } from '@/stores/useBulkEmailStore';
 
 const emit = defineEmits(['close', 'update:modelValue']);
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { emailStatusColors } from '@/stores/useListStore';
-import { emailStatusValues } from '@/stores/useListStore';
+import { emailStatusColors } from '@/stores/useBulkEmailStore';
+import { emailStatusValues } from '@/stores/useBulkEmailStore';
 </script>
 
 <template>
