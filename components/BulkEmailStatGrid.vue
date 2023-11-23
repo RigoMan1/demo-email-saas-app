@@ -11,7 +11,7 @@ import { emailStatusValues } from '@/stores/useListStore';
         md: 2,
       }"
     >
-      <bulk-chart-stat
+      <bulk-email-stat-cell
         value="0"
         label="Emails"
         color="light"
@@ -24,7 +24,7 @@ import { emailStatusValues } from '@/stores/useListStore';
         md: 2,
       }"
     >
-      <bulk-chart-stat
+      <bulk-email-stat-cell
         value="0"
         label="Duplicate"
         color="primary"
@@ -39,7 +39,7 @@ import { emailStatusValues } from '@/stores/useListStore';
         md: 2,
       }"
     >
-      <bulk-chart-stat
+      <bulk-email-stat-cell
         value="0%"
         :label="status"
         :color="emailStatusColors[status]"

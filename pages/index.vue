@@ -86,9 +86,10 @@ const listNameSchema = object({
     </div>
   </VNavigationDrawer>
 
-  <v-dialog v-model="dialogs.uploadList">
-    <bulk-list-uploader @close="closeDialog('uploadList')" />
-  </v-dialog>
+  <dialog-bulk-email-uploader
+    v-model="dialogs.uploadList"
+    @close="closeDialog('uploadList')"
+  />
 
   <vee-form
     v-slot="{ values, handleSubmit }"
@@ -130,7 +131,6 @@ const listNameSchema = object({
   />
 
   <vee-form v-slot="{ values, handleSubmit }">
-    <!-- :validation-schema="" -->
     <dialog-card
       v-model="dialogs.editListName"
       icon="i-heroicons-check-circle"
@@ -154,11 +154,12 @@ const listNameSchema = object({
         <v-button
           text="Save"
           block
-          @click="openDialog('editListName')"
         />
       </template>
     </dialog-card>
   </vee-form>
+
+  <!-- <dialog-bulk-email-table-edit /> -->
 
   <div class="container pt-8">
     <div
@@ -206,11 +207,17 @@ const listNameSchema = object({
           }"
           class="flex items-center space-x-2 sm:justify-end"
         >
-          <bulk-email-recent-exports-dialog
+          <dialog-bulk-email-recent-exports
             v-model="dialogs.recentExports"
             @new-export="openDialog('export')"
+            @close="closeDialog('recentExports')"
           />
-          <bulk-email-export-dialog v-model="dialogs.export" />
+
+          <dialog-bulk-email-export
+            v-model="dialogs.export"
+            @close="closeDialog('export')"
+          />
+
           <v-button
             text="Export"
             color="light"
@@ -229,7 +236,7 @@ const listNameSchema = object({
         </v-cell>
       </v-grid>
 
-      <bulk-email-chart :emails="selectedList[0].data" />
+      <bulk-email-table :emails="selectedList[0].data" />
     </div>
   </div>
 </template>

@@ -1,20 +1,7 @@
 <script setup lang="ts">
 import { emailStatusColors, emailStatusValues } from '@/stores/useListStore';
 
-const props = defineProps<{
-  modelValue: boolean;
-}>();
-
-const emit = defineEmits(['update:modelValue']);
-
-const dialog = computed({
-  get() {
-    return props.modelValue;
-  },
-  set(value) {
-    emit('update:modelValue', value);
-  },
-});
+const emit = defineEmits(['close', 'update:modelValue']);
 
 const options = [
   {
@@ -42,10 +29,7 @@ const options = [
 </script>
 
 <template>
-  <v-dialog
-    v-model="dialog"
-    class="max-w-[50.5rem]"
-  >
+  <v-dialog class="max-w-[50.5rem]">
     <div class="mx-auto w-full space-y-8 rounded-lg bg-white p-8 shadow-xl">
       <!-- header -->
       <div class="flex items-center">
@@ -55,7 +39,7 @@ const options = [
           icon="i-heroicons-x-mark"
           color="light"
           variant="text"
-          @click="dialog = false"
+          @click="emit('close')"
         />
       </div>
       <!-- main -->
@@ -146,7 +130,7 @@ const options = [
               variant="outlined"
               color="light"
               block
-              @click="dialog = false"
+              @click="emit('close')"
             />
             <v-button
               text="Export"

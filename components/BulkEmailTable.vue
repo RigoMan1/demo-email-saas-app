@@ -7,7 +7,7 @@ const props = defineProps<{
   emails: EmailSchema[];
 }>();
 
-const { dialogs, openDialog, onCloseDialog } = useDialogManager({
+const { dialogs, openDialog, closeDialog, onCloseDialog } = useDialogManager({
   emailData: false,
 });
 
@@ -35,15 +35,17 @@ function handleRowClick(email: EmailSchema) {
   openDialog('emailData');
 }
 
-onCloseDialog('emailData', () => {
-  activeRow.value = undefined;
-});
+function clearActiveRow() {
+  setTimeout(() => {
+    activeRow.value = undefined;
+  }, 300);
+}
 </script>
 
 <template>
-  <bulk-chart-stats />
+  <bulk-email-stat-grid />
 
-  <bulk-chart-stat-bar
+  <bulk-email-stat-bar
     class="mt-8"
     :percent-values="[25, 25, 20, 20, 10]"
   />
@@ -54,16 +56,19 @@ onCloseDialog('emailData', () => {
     <v-heading-3>Emails</v-heading-3>
     <div class="flex-1" />
 
-    <bulk-chart-filter
+    <bulk-email-table-filter
       v-model="activeFilter"
       :emails="props.emails"
     />
   </div>
 
-  <bulk-email-chart-row-dialog
-    v-if="activeRow"
+  <dialog-bulk-email-table-row
     v-model="dialogs.emailData"
-    :email="activeRow"
+    :email="activeRow || ({} as EmailSchema)"
+    @close="
+      closeDialog('emailData');
+      clearActiveRow();
+    "
   />
 
   <table class="mt-10 block min-w-full overflow-scroll">

@@ -2,28 +2,13 @@
 import type { EmailSchema } from '@/stores/useListStore';
 import { emailStatusColors } from '@/stores/useListStore';
 
-const props = defineProps<{
-  modelValue: boolean;
-  email: EmailSchema;
-}>();
+defineProps<{ email: EmailSchema }>();
 
-const emit = defineEmits(['update:modelValue']);
-
-const dialog = computed({
-  get() {
-    return props.modelValue;
-  },
-  set(value) {
-    emit('update:modelValue', value);
-  },
-});
+const emit = defineEmits(['close']);
 </script>
 
 <template>
-  <v-dialog
-    v-model="dialog"
-    class="max-w-[500px]"
-  >
+  <v-dialog class="max-w-[500px]">
     <div class="mx-auto w-full divide-y rounded-lg bg-white shadow-xl">
       <!-- email -->
       <div class="flex items-center px-8 py-4">
@@ -34,7 +19,7 @@ const dialog = computed({
           icon="i-heroicons-x-mark"
           color="light"
           variant="text"
-          @click="dialog = false"
+          @click="emit('close')"
         />
       </div>
 

@@ -1,18 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{
-  modelValue: boolean;
-}>();
-
-const emit = defineEmits(['update:modelValue', 'newExport']);
-
-const dialog = computed({
-  get() {
-    return props.modelValue;
-  },
-  set(value) {
-    emit('update:modelValue', value);
-  },
-});
+const emit = defineEmits(['close', 'newExport']);
 
 const tableHeaders = ['export type', 'created at', 'size', 'status'];
 
@@ -51,10 +38,7 @@ const recentExports = [
 </script>
 
 <template>
-  <v-dialog
-    v-model="dialog"
-    class="max-w-[50.5rem]"
-  >
+  <v-dialog class="max-w-[50.5rem]">
     <div
       class="mx-auto w-full space-y-8 rounded-lg bg-white p-4 shadow-xl sm:space-y-4"
     >
@@ -67,7 +51,7 @@ const recentExports = [
             text="Cancel"
             color="light"
             variant="outlined"
-            @click="dialog = false"
+            @click="emit('close')"
           />
           <v-button
             class="ml-4"
@@ -152,7 +136,7 @@ const recentExports = [
           color="light"
           variant="outlined"
           block
-          @click="dialog = false"
+          @click="emit('close')"
         />
         <v-button
           class="ml-4"
