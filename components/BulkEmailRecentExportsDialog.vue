@@ -55,22 +55,26 @@ const recentExports = [
     v-model="dialog"
     class="max-w-[50.5rem]"
   >
-    <div class="mx-auto w-full space-y-4 rounded-lg bg-white p-4 shadow-xl">
+    <div
+      class="mx-auto w-full space-y-8 rounded-lg bg-white p-4 shadow-xl sm:space-y-4"
+    >
       <!-- header -->
-      <div class="flex items-center">
+      <div class="flex flex-wrap items-center justify-between">
         <v-heading-2>Recent exports</v-heading-2>
-        <div class="flex-1" />
-        <v-button
-          text="Cancel"
-          color="light"
-          variant="outlined"
-          @click="dialog = false"
-        />
-        <v-button
-          class="ml-4"
-          text="New Export"
-          @click="emit('newExport')"
-        />
+
+        <div class="hidden sm:block">
+          <v-button
+            text="Cancel"
+            color="light"
+            variant="outlined"
+            @click="dialog = false"
+          />
+          <v-button
+            class="ml-4"
+            text="New Export"
+            @click="emit('newExport')"
+          />
+        </div>
       </div>
       <!-- main -->
       <div class="max-h-[15rem] overflow-y-auto sm:max-h-full">
@@ -139,6 +143,23 @@ const recentExports = [
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- footer -->
+      <div class="flex sm:hidden">
+        <v-button
+          text="Cancel"
+          color="light"
+          variant="outlined"
+          block
+          @click="dialog = false"
+        />
+        <v-button
+          class="ml-4"
+          text="New Export"
+          block
+          @click="emit('newExport')"
+        />
       </div>
     </div>
   </v-dialog>

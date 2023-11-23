@@ -48,7 +48,7 @@ onCloseDialog('emailData', () => {
     :percent-values="[25, 25, 20, 20, 10]"
   />
 
-  <v-divider class="my-16" />
+  <v-divider class="my-8 sm:my-16" />
 
   <div class="flex items-center">
     <v-heading-3>Emails</v-heading-3>

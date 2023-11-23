@@ -103,7 +103,7 @@
   border-radius: 9999px !important;
   padding: 0;
 
-  width: var(--v-button-size);
+  min-width: var(--v-button-size);
   height: var(--v-button-size);
 }
 

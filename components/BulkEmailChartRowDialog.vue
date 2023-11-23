@@ -22,13 +22,13 @@ const dialog = computed({
 <template>
   <v-dialog
     v-model="dialog"
-    class="w-[500px]"
+    class="max-w-[500px]"
   >
     <div class="mx-auto w-full divide-y rounded-lg bg-white shadow-xl">
       <!-- email -->
       <div class="flex items-center px-8 py-4">
         <v-avatar icon="i-heroicons-solid-at-symbol" />
-        <v-heading-2 class="ml-3">{{ email?.email }}</v-heading-2>
+        <v-heading-2 class="ml-3 truncate">{{ email?.email }}</v-heading-2>
         <div class="flex-1" />
         <v-button
           icon="i-heroicons-x-mark"

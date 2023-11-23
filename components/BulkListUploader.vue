@@ -32,7 +32,9 @@ function handleUpload() {
 </script>
 
 <template>
-  <div class="mx-auto w-[30rem] space-y-8 rounded-lg bg-white p-8 shadow-md">
+  <div
+    class="mx-auto w-full max-w-[30rem] space-y-8 rounded-lg bg-white p-8 shadow-md"
+  >
     <div>
       <v-heading-2>Upload your email list(s) to verify</v-heading-2>
     </div>

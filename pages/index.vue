@@ -29,7 +29,7 @@ const listNameSchema = object({
   <VNavigationDrawer
     v-model="drawer"
     :temporary="breakpoints.lgAndDown.value"
-    width="420"
+    width="340"
     class="bg-[#2D2B32]"
     :scrim="false"
   >
