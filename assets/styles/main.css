@@ -23,9 +23,19 @@
   @apply min-h-[3.5rem];
 }
 
+.v-progress-linear--color-primary {
+  --vpl-fill-color: theme('colors.green.300');
+  --vpl-track-color: #46434E
+}
+
 .v-progress-circular--color-primary {
   --vpc-fill-color: theme('colors.primary.600');
   --vpc-track-color: #D5C4F5;
+}
+
+.v-progress-circular--color-dark {
+  --vpc-fill-color: theme('colors.primary.600');
+  --vpc-track-color: #463864;
 }
 
 .v-progress-circular--color-light {

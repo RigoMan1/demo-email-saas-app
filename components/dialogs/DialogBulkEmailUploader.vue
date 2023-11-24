@@ -26,7 +26,7 @@ const { isOverDropZone } = useDropZone(fileInputDropZone, onDrop);
 
 function handleUpload() {
   uploadFiles();
-  console.log(state.uploadedLists);
+
   emit('close');
 }
 </script>

@@ -249,7 +249,9 @@ export interface EmailSchema {
 }
 
 export interface EmailListData {
+  id: number;
   name: string;
+  status: 'verified' | 'unverified' | 'processing' | 'uploading';
   data: EmailSchema[];
 }
 
@@ -261,16 +263,51 @@ interface State {
 const state = reactive<State>({
   uploadedLists: [
     {
-      name: 'Sample List 1',
+      id: 1,
+      name: 'Verified List',
+      status: 'verified',
       data: sampleData
+    },
+    {
+      id: 2,
+      name: 'Unverified List',
+      status: 'unverified',
+      data: []
+    },
+    {
+      id: 3,
+      name: 'Verifying List',
+      status: 'processing',
+      data: []
+    },
+    {
+      id: 4,
+      name: 'Uploading List',
+      status: 'uploading',
+      data: []
     }
   ],
   filesToUpload: [],
 });
 
-// TODO: Implement this function
-function csvToJson(data: any) {
-  return [...data];
+function csvToJson(csv: string): EmailSchema[] {
+  const lines: string[] = csv.split('\n');
+  const result: EmailSchema[] = [];
+  const headers: string[] = lines[0].split(',');
+
+  for (let i = 1; i < lines.length; i++) {
+    const obj: EmailSchema = {} as EmailSchema;
+    const currentline: string[] = lines[i].split(',');
+
+    for (let j = 0; j < headers.length; j++) {
+      // @ts-ignore
+      obj[headers[j]] = currentline[j];
+    }
+
+    result.push(obj);
+  }
+
+  return result;
 }
 
 function uploadFiles() {
@@ -280,10 +317,19 @@ function uploadFiles() {
     const csv = event.target?.result as string;
     const parsedData = csvToJson(csv);
 
+    const id = state.uploadedLists.length + 1
     state.uploadedLists.push({
+      id,
       name: state.filesToUpload[0].name,
+      status: 'uploading',
       data: parsedData,
     });
+
+    setTimeout(() => {
+      const list = state.uploadedLists.find((list) => list.id === id)
+      if (list) { list.status = 'unverified' }
+    }, 2000);
+
   };
 
   reader.readAsText(state.filesToUpload[0]);
@@ -293,10 +339,25 @@ function addFiles(files: File[]) {
   state.filesToUpload.push(...files);
 }
 
+function verifyEmails(id: number) {
+  const list = state.uploadedLists.find((list) => list.id === id);
+
+  if (!list) {
+    return;
+  }
+
+  list.status = 'processing';
+
+  setTimeout(() => {
+    list.status = 'verified';
+  }, 2000);
+}
+
 export default function useBulkEmailStore() {
   return {
     state: readonly(state),
     addFiles,
     uploadFiles,
+    verifyEmails,
   };
 }
