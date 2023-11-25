@@ -5,7 +5,11 @@ import { useDisplay } from '~/modules/sui/runtime/composables';
 import { string, object } from 'yup';
 
 const breakpoints = useDisplay();
-const drawer = ref(true);
+const drawer = breakpoints.lgAndUp;
+
+const drawerWidth = computed(() => {
+  return breakpoints.smAndDown.value ? '100%' : 420;
+});
 
 const { dialogs, openDialog, closeDialog } = useDialogManager({
   uploadList: false,
@@ -19,6 +23,10 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
 const { state, verifyEmails } = useBulkEmailStore();
 
 const selectedList = ref<EmailListData[]>();
+
+watch(selectedList, (newVal) => {
+  if (newVal) drawer.value = false;
+});
 
 const listNameSchema = object({
   name: string().required(),
@@ -35,13 +43,23 @@ const showSkeleton = computed(() => {
 </script>
 
 <template>
+  <v-button
+    style="z-index: 2500"
+    class="!fixed left-0 top-1/2 -translate-y-1/2 !rounded-l-none !pl-2 !pr-3"
+    @click="drawer = !drawer"
+  >
+    <v-icon
+      name="i-heroicons-bars-2"
+      color="light"
+    />
+  </v-button>
   <div class="relative h-full">
     <VNavigationDrawer
       v-model="drawer"
+      :width="drawerWidth"
+      style="z-index: 3000"
       :temporary="breakpoints.lgAndDown.value"
-      width="420"
       class="bg-[#2D2B32]"
-      :scrim="false"
     >
       <div class="flex h-full flex-col text-[#9C99A4]">
         <!-- header -->
@@ -289,10 +307,12 @@ const showSkeleton = computed(() => {
     <v-dialog
       v-if="selectedList && selectedList[0].status === 'unverified'"
       :model-value="true"
-      contained
       persistent
+      scroll-strategy="block"
     >
-      <div class="mx-auto max-w-[43.5rem] rounded-lg bg-white p-14 shadow-md">
+      <div
+        class="mx-auto mt-24 max-w-[43.5rem] rounded-lg bg-white p-14 shadow-md"
+      >
         <v-heading-1>Verify your list to see the results. </v-heading-1>
         <v-text class="mt-6">
           Click the button below and watch our state-of-the-art email
