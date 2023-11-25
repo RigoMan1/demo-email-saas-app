@@ -48,7 +48,7 @@ type NestedProvide = {
   }
 }
 
-export const VNestedSymbol: InjectionKey<NestedProvide> = Symbol.for('vuetify:nested')
+export const VNestedSymbol: InjectionKey<NestedProvide> = Symbol.for('sui:nested')
 
 export const emptyNested: NestedProvide = {
   id: shallowRef(),

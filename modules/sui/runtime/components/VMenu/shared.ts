@@ -7,4 +7,4 @@ interface MenuProvide {
   closeParents (): void
 }
 
-export const VMenuSymbol: InjectionKey<MenuProvide> = Symbol.for('vuetify:v-menu')
+export const VMenuSymbol: InjectionKey<MenuProvide> = Symbol.for('sui:v-menu')

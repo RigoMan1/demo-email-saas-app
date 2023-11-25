@@ -5,7 +5,7 @@ import { computed, inject, provide, shallowRef } from 'vue'
 import type { InjectionKey, Ref } from 'vue'
 
 // Depth
-export const DepthKey: InjectionKey<Ref<number>> = Symbol.for('vuetify:depth')
+export const DepthKey: InjectionKey<Ref<number>> = Symbol.for('sui:depth')
 
 export function useDepth (hasPrepend?: Ref<boolean>) {
   const parent = inject(DepthKey, shallowRef(-1))
@@ -21,7 +21,7 @@ export function useDepth (hasPrepend?: Ref<boolean>) {
 export const ListKey: InjectionKey<{
   hasPrepend: Ref<boolean>
   updateHasPrepend: (value: boolean) => void
-}> = Symbol.for('vuetify:list')
+}> = Symbol.for('sui:list')
 
 export function createList () {
   const parent = inject(ListKey, { hasPrepend: shallowRef(false), updateHasPrepend: () => null })

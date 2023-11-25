@@ -14,7 +14,7 @@ export interface VSelectionGroupContext {
   onForceUpdate: (fn: () => void) => void
 }
 
-export const VSelectionControlGroupSymbol: InjectionKey<VSelectionGroupContext> = Symbol.for('vuetify:selection-control-group')
+export const VSelectionControlGroupSymbol: InjectionKey<VSelectionGroupContext> = Symbol.for('sui:selection-control-group')
 
 export const makeSelectionControlGroupProps = propsFactory({
   disabled: {

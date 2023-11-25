@@ -166,6 +166,7 @@ const chipText = computed(() => {
         v-if="chipText && !hideChip"
         :color="chipColor"
         :text="chipText"
+        size="sm"
         label
       />
 
