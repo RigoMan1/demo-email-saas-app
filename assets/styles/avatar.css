@@ -1,3 +1,7 @@
+.v-avatar {
+  @apply font-bold;
+}
+
 .v-avatar--color-primary {
   @apply bg-primary-600 text-primary-600;
 }
@@ -19,7 +23,7 @@
 }
 
 .v-avatar--color-dark.v-avatar--variant-filled {
-  @apply bg-[#39363F] text-[#5E596B];
+  @apply bg-[#39363F] text-[#9C99A4];
 }
 
 .v-avatar--variant-filled {
@@ -28,4 +32,27 @@
 
 .v-avatar--variant-tonal {
   @apply bg-opacity-20;
+}
+
+.v-avatar.v-avatar--size-xs {
+  --v-avatar-size: 2rem;
+  --v-icon-size: 1.25rem;
+}
+
+.v-avatar.v-avatar--size-sm {
+  font-size: 15px;
+  --v-avatar-size: 36px;
+  /* --icon-size: 1.25rem;  */
+} 
+
+.v-avatar.v-avatar--size-base {
+  @apply text-base;
+  --v-avatar-size: 38px;
+  /* --icon-size: 1.5rem; */
+}
+
+.v-avatar.v-avatar--size-lg {
+  @apply text-2xl;
+  --v-avatar-size: 48px;
+  --icon-size: 1.5rem;
 }

@@ -97,7 +97,7 @@ async function signInWith(strategy: any) {
             <VeeTextField
               name="password"
               label="Password"
-              placeholder="Create a password"
+              placeholder="Enter your password"
               type="password"
               autocomplete="current-password"
             >

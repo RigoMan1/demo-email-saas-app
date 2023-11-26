@@ -10,16 +10,18 @@
 
       <div class="ml-20 hidden space-x-2 lg:flex">
         <v-button
+          size="sm"
           variant="text"
           color="white"
-          class="!rounded-full"
+          class="!rounded-full hover:bg-[#8a6be01a]"
           active-class="active-appbar-link"
-          text="Bulk"
           to="/"
         >
+          <span class="appbar-link__text"> Bulk </span>
           <template #prepend>
             <v-avatar
-              class="-ml-2 text-white"
+              size="xs"
+              class="-ml-1 text-white"
               color="dark"
               icon="i-heroicons-envelope"
             />
@@ -27,16 +29,18 @@
         </v-button>
 
         <v-button
+          size="sm"
           variant="text"
           color="white"
-          class="!rounded-full"
-          text="Single"
+          class="!rounded-full hover:bg-[#8a6be01a]"
           active-class="active-appbar-link"
           to="/single"
         >
+          <span class="appbar-link__text"> Single </span>
           <template #prepend>
             <v-avatar
-              class="-ml-2 text-white"
+              size="xs"
+              class="-ml-1 text-white"
               color="dark"
               icon="i-heroicons-at-symbol"
             />
@@ -44,16 +48,18 @@
         </v-button>
 
         <v-button
+          size="sm"
           variant="text"
           color="white"
-          class="!rounded-full"
-          text="Api"
+          class="!rounded-full hover:bg-[#8a6be01a]"
           active-class="active-appbar-link"
           to="/api"
         >
+          <span class="appbar-link__text"> Api </span>
           <template #prepend>
             <v-avatar
-              class="-ml-2 text-white"
+              size="xs"
+              class="-ml-1 text-white"
               color="dark"
               icon="i-heroicons-code-bracket"
             />
@@ -65,7 +71,7 @@
 
       <div class="hidden items-center sm:flex">
         <div class="text-right">
-          <v-heading-2 class="text-white">0</v-heading-2>
+          <v-heading-2 class="text-[#D7D5DE]">0</v-heading-2>
           <v-text
             tag="div"
             variant="body-2"
@@ -85,7 +91,7 @@
               <v-icon
                 class="text-[#252329]"
                 size="xs"
-                name="i-heroicons-plus"
+                name="i-heroicons-solid-plus"
               />
             </span>
           </template>
@@ -102,5 +108,13 @@
 .active-appbar-link .v-avatar {
   background-color: theme('colors.primary.600');
   color: #fff;
+}
+
+.appbar-link__text {
+  color: #9c99a4;
+}
+
+.active-appbar-link .appbar-link__text {
+  color: #e7e4ee;
 }
 </style>

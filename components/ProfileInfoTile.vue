@@ -135,7 +135,7 @@ const chipText = computed(() => {
       unstyled
     >
       <v-avatar
-        size="lg"
+        size="sm" 
         variant="tonal"
         :color="active ? 'primary' : 'light'"
       >

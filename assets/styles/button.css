@@ -8,9 +8,11 @@
   --color-brand-600: theme('colors.primary.600');
   --color-brand-500: #8a6be0;
 
-  --gradient-primary: linear-gradient(86deg,
-      var(--color-listcleanser-500) 15.29%,
-      var(--color-listcleanser-300) 58.19%);
+  --gradient-primary: linear-gradient(
+    86deg,
+    var(--color-listcleanser-500) 15.29%,
+    var(--color-listcleanser-300) 58.19%
+  );
 }
 
 @tailwind utilities;
@@ -63,7 +65,7 @@
 }
 
 .v-button {
-  @apply capitalize font-medium;
+  @apply font-medium capitalize;
   transition-duration: 0.2s !important;
   --v-button-spacing: 0.5rem;
 }
@@ -87,6 +89,9 @@
 
 .v-button--variant-tonal {
   --tw-bg-opacity: 0.1 !important;
+}
+.v-button--variant-tonal:hover {
+  --tw-bg-opacity: 0.15 !important;
 }
 
 .v-button--variant-text {
@@ -124,9 +129,8 @@
 }
 
 .v-button--color-primary {
-  @apply bg-brand-500 border-brand-500 text-brand-500;
+  @apply bg-brand-500 border-brand-500 text-[#9E7CFC];
   @apply hover:bg-brand-600 hover:border-brand-600;
-
 }
 
 .v-button--color-success {
@@ -150,7 +154,7 @@
 }
 
 .v-button--color-white {
-  @apply border-white bg-white text-white;
+  @apply border-[#E7E4EE] bg-[#E7E4EE] text-[#E7E4EE];
   @apply hover:border-gray-200 hover:bg-gray-200;
 }
 
@@ -172,22 +176,21 @@
 }
 
 .v-button--loading {
-  @apply bg-opacity-75
+  @apply bg-opacity-75;
 }
 
 /* sizes */
 .v-button--size-xs {
   @apply h-7 rounded-lg px-2;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1rem;
 }
 
-
 .v-button--size-sm {
   @apply h-10 rounded-md px-4;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
   line-height: 1.25rem;
 }
 

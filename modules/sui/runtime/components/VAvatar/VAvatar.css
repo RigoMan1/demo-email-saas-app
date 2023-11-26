@@ -19,26 +19,6 @@
   width: calc(var(--v-avatar-size) + 0px);
 }
 
-.v-avatar.v-avatar--size-xs {
-  --v-avatar-size: 24px;
-}
-
-.v-avatar.v-avatar--size-sm {
-  --v-avatar-size: 32px;
-}
-
-.v-avatar.v-avatar--size-base {
-  --v-avatar-size: 40px;
-}
-
-.v-avatar.v-avatar--size-lg {
-  --v-avatar-size: 48px;
-}
-
-.v-avatar.v-avatar--size-xl {
-  --v-avatar-size: 56px;
-}
-
 .v-avatar .v-img {
   height: 100%;
   width: 100%;

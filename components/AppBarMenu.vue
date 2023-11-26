@@ -62,11 +62,7 @@ const displayInitial = computed(() => {
     class="ml-5 max-h-[4rem] rounded-full pr-2 text-white"
     @click="openDialog('rootMenu')"
   >
-    <v-avatar
-      size="lg"
-      tag="span"
-      class="text-h5"
-    >
+    <v-avatar tag="span">
       <span v-if="user && activeOrg">{{ displayInitial }}</span>
     </v-avatar>
 
