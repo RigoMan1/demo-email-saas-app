@@ -317,6 +317,7 @@ const clearSelectedMember = () => {
     <settings-card
       :loading="renameTeamLoading"
       title="Account"
+      :hide-footer="!values.name?.length"
       @click:primary-action="
         handleSubmit(() => renameTeam(values.name, resetField))
       "
