@@ -5,7 +5,13 @@ import useBulkEmailStore from '~/stores/useBulkEmailStore';
 
 const emit = defineEmits(['close']);
 
-const { uploadFiles, state, addFiles } = useBulkEmailStore();
+const {
+  uploadFiles,
+  state,
+  addFiles,
+  removeFilesFromUploadList,
+  clearFilesToUpload,
+} = useBulkEmailStore();
 
 const fileInput = ref();
 
@@ -26,6 +32,14 @@ const { isOverDropZone } = useDropZone(fileInputDropZone, onDrop);
 
 function handleUpload() {
   uploadFiles();
+
+  clearFilesToUpload();
+
+  emit('close');
+}
+
+function handleCancel() {
+  clearFilesToUpload();
 
   emit('close');
 }
@@ -79,7 +93,7 @@ function handleUpload() {
 
         <div class="max-h-[20rem] overflow-y-auto">
           <div
-            v-for="list in state.filesToUpload"
+            v-for="(list, listIndex) in state.filesToUpload"
             :key="list.name"
             class="mt-3 flex space-x-4 rounded-xl border p-4"
           >
@@ -103,6 +117,7 @@ function handleUpload() {
               color="light"
               variant="text"
               size="lg"
+              @click="removeFilesFromUploadList(listIndex)"
             />
           </div>
         </div>
@@ -113,11 +128,12 @@ function handleUpload() {
           variant="outlined"
           color="light"
           block
-          @click="emit('close')"
+          @click="handleCancel"
         />
         <v-button
           text="Upload"
           block
+          :disabled="state.filesToUpload.length === 0"
           @click="handleUpload"
         />
       </div>

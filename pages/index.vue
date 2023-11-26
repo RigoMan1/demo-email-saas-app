@@ -5,7 +5,7 @@ import { useDisplay } from '~/modules/sui/runtime/composables';
 import { string, object } from 'yup';
 
 const breakpoints = useDisplay();
-const drawer = breakpoints.lgAndUp;
+const drawer = breakpoints.xlAndUp;
 
 const drawerWidth = computed(() => {
   return breakpoints.smAndDown.value ? '100%' : 420;
@@ -75,7 +75,10 @@ const showSkeleton = computed(() => {
           <v-button
             prepend-icon="i-heroicons-plus"
             text="New List"
-            @click="openDialog('uploadList')"
+            @click="
+              openDialog('uploadList');
+              drawer = false;
+            "
           />
         </div>
 
@@ -248,26 +251,42 @@ const showSkeleton = computed(() => {
           <v-cell
             :span-x="{
               base: 12,
-              sm: 6,
+              sm: 8,
             }"
+            class="flex items-center space-x-4"
           >
-            <div class="flex flex-1 items-center">
-              <v-heading-2>List name</v-heading-2>
-              <v-button
-                class="ml-2"
-                color="light"
-                variant="text"
-                icon="i-heroicons-pencil-square"
-                @click="openDialog('editListName')"
-              />
-            </div>
+            <v-progress-circular
+              color="primary"
+              model-value="50"
+              scale="56"
+              thickness="4"
+            >
+              <v-text
+                class="font-bold text-primary-600"
+                variant="subtitle-1"
+              >
+                50%
+              </v-text>
+            </v-progress-circular>
+            <div>
+              <div class="flex flex-1 items-center">
+                <v-heading-2>List name</v-heading-2>
+                <v-button
+                  class="ml-2"
+                  color="light"
+                  variant="text"
+                  icon="i-heroicons-pencil-square"
+                  @click="openDialog('editListName')"
+                />
+              </div>
 
-            <v-text>Uploaded 9/20/23 at 5:45 pm</v-text>
+              <v-text>Uploaded 9/20/23 at 5:45 pm</v-text>
+            </div>
           </v-cell>
           <v-cell
             :span-x="{
               base: 12,
-              sm: 6,
+              sm: 4,
             }"
             class="flex items-center space-x-2 sm:justify-end"
           >

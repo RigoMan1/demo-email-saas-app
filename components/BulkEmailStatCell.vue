@@ -31,7 +31,7 @@ const { colorClasses } = useColor(props);
       {{ value }}
     </v-heading-2>
 
-    <v-text class="mt-2">{{ label }}</v-text>
+    <v-text class="mt-2 truncate">{{ label }}</v-text>
   </div>
 </template>
 

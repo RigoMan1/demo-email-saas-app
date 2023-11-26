@@ -318,12 +318,15 @@ function uploadFiles() {
     const parsedData = csvToJson(csv);
 
     const id = state.uploadedLists.length + 1
-    state.uploadedLists.push({
+
+    const newList = {
       id,
       name: state.filesToUpload[0].name,
       status: 'uploading',
       data: parsedData,
-    });
+    } as EmailListData;
+
+    state.uploadedLists.unshift(newList);
 
     setTimeout(() => {
       const list = state.uploadedLists.find((list) => list.id === id)
@@ -353,11 +356,21 @@ function verifyEmails(id: number) {
   }, 2000);
 }
 
+function clearFilesToUpload() {
+  state.filesToUpload = [];
+}
+
+function removeFilesFromUploadList(index: number) {
+  state.filesToUpload.splice(index, 1);
+}
+
 export default function useBulkEmailStore() {
   return {
     state: readonly(state),
     addFiles,
     uploadFiles,
     verifyEmails,
+    clearFilesToUpload,
+    removeFilesFromUploadList,
   };
 }
