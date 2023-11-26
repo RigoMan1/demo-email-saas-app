@@ -127,21 +127,14 @@ const chipText = computed(() => {
 </script>
 
 <template>
-  <div class="flex w-full items-center px-4 py-3">
-    <v-button
-      scale="3rem"
-      class="!rounded-full"
+  <div class="flex w-full items-center pl-2.5 py-3">
+    <v-avatar
+      size="sm"
       variant="tonal"
-      unstyled
+      :color="active ? 'primary' : 'light'"
     >
-      <v-avatar
-        size="sm" 
-        variant="tonal"
-        :color="active ? 'primary' : 'light'"
-      >
-        {{ displayInitial }}
-      </v-avatar>
-    </v-button>
+      {{ displayInitial }}
+    </v-avatar>
 
     <div class="ml-3">
       <v-text

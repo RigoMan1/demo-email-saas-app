@@ -24,6 +24,7 @@ const { dialogs, closeDialog, openDialog, onCloseDialog } = useDialogManager({
   rootMenu: false,
   switchTeamMenu: false,
   newTeam: false,
+  confirmDeleteUser: false,
 });
 
 // Create New Team
@@ -57,6 +58,19 @@ const displayInitial = computed(() => {
 </script>
 
 <template>
+  <dialog-alert
+    v-model="dialogs.confirmDeleteUser"
+    icon="i-heroicons-exclamation-circle"
+    icon-color="error"
+    title="Delete User"
+    text="Are you sure you want to delete your account?"
+    primary-action-text="Delete User"
+    primary-action-color="error"
+    secondary-action-text="Cancel"
+    @click:secondary-action="closeDialog('confirmDeleteUser')"
+    @click:primary-action="deleteUser"
+  />
+
   <v-button
     unstyled
     class="ml-5 max-h-[4rem] rounded-full pr-2 text-white"
@@ -139,7 +153,7 @@ const displayInitial = computed(() => {
             },
           ]"
           :key="item.title"
-          class="px-4 py-3 font-medium text-[#344054]"
+          class="px-4 py-2.5 font-medium text-[#344054] first:mt-2.5"
           :to="item.href"
         >
           <template #prepend>
@@ -153,7 +167,7 @@ const displayInitial = computed(() => {
         </v-list-item>
 
         <v-list-item
-          class="px-4 py-3 font-medium text-[#344054]"
+          class="px-4 py-2.5 font-medium text-[#344054]"
           @click="handleSignOut"
         >
           <template #prepend>
@@ -167,8 +181,8 @@ const displayInitial = computed(() => {
         </v-list-item>
 
         <v-list-item
-          class="my-1 mt-20 rounded px-4 py-2 font-medium text-red-500"
-          @click="deleteUser"
+          class="px-4 py-2.5 mb-2.5 font-medium text-red-500"
+          @click="openDialog('confirmDeleteUser')"
         >
           <template #prepend>
             <v-icon name="i-heroicons-trash"></v-icon>
