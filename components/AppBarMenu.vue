@@ -77,7 +77,7 @@ const displayInitial = computed(() => {
     @click="openDialog('rootMenu')"
   >
     <v-avatar tag="span">
-      <span v-if="user && activeOrg">{{ displayInitial }}</span>
+      <span>{{ displayInitial }}</span>
     </v-avatar>
 
     <v-icon
@@ -118,16 +118,6 @@ const displayInitial = computed(() => {
         clickable
         @click="openDialog('switchTeamMenu')"
       >
-        <!-- <v-button
-          bd
-          size="xs"
-          variant="text"
-          color="light"
-          class="ml-auto rounded"
-        >
-          <v-icon name="i-heroicons-chevron-up-down" />
-        </v-button> -->
-
         <v-icon
           size="base"
           class="!m-0 !p-0"
