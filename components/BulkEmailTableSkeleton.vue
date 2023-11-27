@@ -2,18 +2,7 @@
 
 <template>
   <div class="animate-pulse space-y-10">
-    <v-grid>
-      <v-cell
-        v-for="i in 6"
-        :key="i"
-        span-x="2"
-        class="h-16 rounded-lg bg-gray-200"
-      />
-    </v-grid>
-
-    <div class="h-5 w-full rounded-full bg-gray-200" />
-
-    <v-divider />
+    <v-divider class="mt-12" />
 
     <div class="flex">
       <div class="h-5 w-[20%] rounded-full bg-gray-200" />

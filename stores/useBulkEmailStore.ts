@@ -264,28 +264,28 @@ const state = reactive<State>({
   uploadedLists: [
     {
       id: 1,
-      name: 'Verified List',
-      status: 'verified',
-      data: sampleData
-    },
-    {
-      id: 2,
-      name: 'Unverified List',
-      status: 'unverified',
+      name: 'Uploading List',
+      status: 'uploading',
       data: []
     },
     {
-      id: 3,
+      id: 2,
       name: 'Verifying List',
       status: 'processing',
       data: []
     },
     {
-      id: 4,
-      name: 'Uploading List',
-      status: 'uploading',
+      id: 3,
+      name: 'Unverified List',
+      status: 'unverified',
       data: []
-    }
+    },
+    {
+      id: 4,
+      name: 'Verified List',
+      status: 'verified',
+      data: sampleData
+    },
   ],
   filesToUpload: [],
 });

@@ -22,13 +22,23 @@ watch(selectedList, (newVal) => {
   if (newVal) drawer.value = false;
 });
 
-const showSkeleton = computed(() => {
+const isProcessing = computed(() => {
   if (!selectedList.value) return false;
-  return (
-    selectedList.value[0].status === 'uploading' ||
-    selectedList.value[0].status === 'processing' ||
-    selectedList.value[0].status === 'unverified'
-  );
+  return selectedList.value[0].status === 'processing';
+});
+
+const isUploading = computed(() => {
+  if (!selectedList.value) return false;
+  return selectedList.value[0].status === 'uploading';
+});
+
+const IsUnverified = computed(() => {
+  if (!selectedList.value) return false;
+  return selectedList.value[0].status === 'unverified';
+});
+
+const showSkeleton = computed(() => {
+  return isProcessing.value || isUploading.value || IsUnverified.value;
 });
 </script>
 
@@ -149,6 +159,60 @@ const showSkeleton = computed(() => {
 
     <div class="container pt-8">
       <template v-if="showSkeleton">
+        <div
+          v-if="isProcessing || isUploading"
+          class="mb-8 flex items-center justify-between"
+        >
+          <v-progress-circular
+            color="primary"
+            model-value="50"
+            scale="56"
+            thickness="4"
+          >
+            <v-text
+              class="font-bold text-primary-600"
+              variant="subtitle-1"
+            >
+              50%
+            </v-text>
+          </v-progress-circular>
+          <div class="ml-5">
+            <div class="flex flex-1 items-center">
+              <v-heading-2>List name</v-heading-2>
+            </div>
+
+            <v-text> 1,240 emails </v-text>
+          </div>
+          <div class="flex-1" />
+
+          <v-progress-circular
+            color="primary"
+            indeterminate
+            size="sm"
+            class="mr-2"
+          />
+
+          <v-text v-if="isUploading"> Uploading... </v-text>
+
+          <v-text v-if="isProcessing"> Processing... </v-text>
+        </div>
+
+        <template v-if="isProcessing">
+          <bulk-email-stat-grid />
+
+          <bulk-email-stat-bar
+            class="mt-8"
+            :percent-values="[25, 25, 20, 20, 10]"
+          />
+        </template>
+
+        <bulk-email-table-head-skeleton
+          v-if="!isProcessing"
+          :class="{
+            'mt-20': IsUnverified,
+          }"
+        />
+
         <bulk-email-table-skeleton />
       </template>
       <template v-if="!selectedList">
