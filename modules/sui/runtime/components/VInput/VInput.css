@@ -1,7 +1,7 @@
 :root {
   --v-input-label-spacing: 0.375rem;
-  --v-input-details-spacing: .125rem;
-  /* --v-input-horizontal-spacing: .75rem; */
+  --v-input-details-spacing: 0.125rem;
+  --v-input-horizontal-spacing: 0.75rem;
 }
 
 .v-input {
@@ -66,30 +66,30 @@
   margin-top: var(--v-input-details-spacing);
   overflow: hidden;
   justify-content: space-between;
-  transition: height 0.2s var(--v-ease-in-out)
+  transition: height 0.2s var(--v-ease-in-out);
 }
 
 .v-input__details--error {
   height: 20px;
 }
 
-.v-input__details>.v-icon,
-.v-input__prepend>.v-icon,
-.v-input__append>.v-icon {
+.v-input__details > .v-icon,
+.v-input__prepend > .v-icon,
+.v-input__append > .v-icon {
   opacity: var(--v-opacity-medium-emphasis);
 }
 
-.v-input--disabled .v-input__details>.v-icon,
+.v-input--disabled .v-input__details > .v-icon,
 .v-input--disabled .v-input__details .v-messages,
-.v-input--error .v-input__details>.v-icon,
+.v-input--error .v-input__details > .v-icon,
 .v-input--error .v-input__details .v-messages,
-.v-input--disabled .v-input__prepend>.v-icon,
+.v-input--disabled .v-input__prepend > .v-icon,
 .v-input--disabled .v-input__prepend .v-messages,
-.v-input--error .v-input__prepend>.v-icon,
+.v-input--error .v-input__prepend > .v-icon,
 .v-input--error .v-input__prepend .v-messages,
-.v-input--disabled .v-input__append>.v-icon,
+.v-input--disabled .v-input__append > .v-icon,
 .v-input--disabled .v-input__append .v-messages,
-.v-input--error .v-input__append>.v-icon,
+.v-input--error .v-input__append > .v-icon,
 .v-input--error .v-input__append .v-messages {
   opacity: 1;
 }
@@ -100,11 +100,11 @@
   opacity: var(--v-opacity-disabled);
 }
 
-.v-input--error:not(.v-input--disabled) .v-input__details>.v-icon,
+.v-input--error:not(.v-input--disabled) .v-input__details > .v-icon,
 .v-input--error:not(.v-input--disabled) .v-input__details .v-messages,
-.v-input--error:not(.v-input--disabled) .v-input__prepend>.v-icon,
+.v-input--error:not(.v-input--disabled) .v-input__prepend > .v-icon,
 .v-input--error:not(.v-input--disabled) .v-input__prepend .v-messages,
-.v-input--error:not(.v-input--disabled) .v-input__append>.v-icon,
+.v-input--error:not(.v-input--disabled) .v-input__append > .v-icon,
 .v-input--error:not(.v-input--disabled) .v-input__append .v-messages {
   color: theme('colors.red.500');
 }

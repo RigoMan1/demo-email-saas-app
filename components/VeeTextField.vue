@@ -48,7 +48,10 @@ const handleBlur = () => {
       <slot name="label" />
     </template>
 
-    <template #prepend>
+    <template
+      v-if="$slots.prependOuter"
+      #prepend
+    >
       <slot name="prependOuter" />
     </template>
 
@@ -61,7 +64,10 @@ const handleBlur = () => {
       @blur="handleBlur"
     />
 
-    <template #append>
+    <template
+      v-if="$slots.appendOuter"
+      #append
+    >
       <slot name="appendOuter" />
     </template>
   </VInput>
