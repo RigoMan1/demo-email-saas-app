@@ -33,15 +33,19 @@ const { isOverDropZone } = useDropZone(fileInputDropZone, onDrop);
 function handleUpload() {
   uploadFiles();
 
-  clearFilesToUpload();
-
   emit('close');
+
+  setTimeout(() => {
+    clearFilesToUpload();
+  }, 500);
 }
 
 function handleCancel() {
-  clearFilesToUpload();
-
   emit('close');
+
+  setTimeout(() => {
+    clearFilesToUpload();
+  }, 500);
 }
 </script>
 
