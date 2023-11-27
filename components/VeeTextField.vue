@@ -55,14 +55,16 @@ const handleBlur = () => {
       <slot name="prependOuter" />
     </template>
 
-    <input
-      v-model="value"
-      class="v-text-field__input"
-      :name="name"
-      :placeholder="placeholder"
-      v-bind="$attrs"
-      @blur="handleBlur"
-    />
+    <template #default>
+      <input
+        v-model="value"
+        class="v-text-field__input"
+        :name="name"
+        :placeholder="placeholder"
+        v-bind="$attrs"
+        @blur="handleBlur"
+      />
+    </template>
 
     <template
       v-if="$slots.appendOuter"

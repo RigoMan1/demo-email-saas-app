@@ -335,23 +335,25 @@ const clearSelectedMember = () => {
     :title="activeOrg.organization.name || ''"
   >
     <template #header-actions>
-      <v-button
-        text="Leave"
-        prepend-icon="i-heroicons-arrow-left-on-rectangle"
-        color="light"
-        variant="outlined"
-        size="sm"
-        @click="openDialog('leaveTeamConfirm')"
-      />
-      <v-button
-        v-if="activeOrg.role === 'admin'"
-        text="Delete"
-        prepend-icon="i-heroicons-trash"
-        color="error"
-        variant="outlined"
-        size="sm"
-        @click="openDialog('deleteTeamConfirm')"
-      />
+      <div class="flex space-x-2">
+        <v-button
+          text="Leave"
+          prepend-icon="i-heroicons-arrow-left-on-rectangle"
+          color="light"
+          variant="outlined"
+          size="sm"
+          @click="openDialog('leaveTeamConfirm')"
+        />
+        <v-button
+          v-if="activeOrg.role === 'admin'"
+          text="Delete"
+          prepend-icon="i-heroicons-trash"
+          color="error"
+          variant="outlined"
+          size="sm"
+          @click="openDialog('deleteTeamConfirm')"
+        />
+      </div>
     </template>
     <vee-form
       v-slot="{ values, handleSubmit, resetField }"
@@ -368,7 +370,8 @@ const clearSelectedMember = () => {
               handleSubmit(() => sendInvite(values.email, resetField))
             "
           >
-            send invite
+            <!-- <span>send invite</span> -->
+            <v-icon name="i-heroicons-paper-airplane" />
           </v-button>
         </template>
       </vee-text-field>

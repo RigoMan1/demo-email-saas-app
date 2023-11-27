@@ -3,21 +3,31 @@ import { useDisplay } from '~/modules/sui/runtime/composables';
 
 definePageMeta({ middleware: 'settings' });
 
-const { mdAndDown } = useDisplay();
-
-const drawer = ref(true);
+const { lgAndUp, mdAndDown } = useDisplay();
+const drawer = lgAndUp;
 </script>
 
 <template>
   <div class="min-h-full bg-[#F4F6F9] pb-16">
+    <v-button
+      style="z-index: 2500"
+      class="!fixed left-0 top-1/2 -translate-y-1/2 !rounded-l-none !pl-2 !pr-3"
+      @click="drawer = !drawer"
+    >
+      <v-icon
+        name="i-heroicons-bars-2"
+        color="light"
+      />
+    </v-button>
+
     <VNavigationDrawer
       v-model="drawer"
+      style="z-index: 3000"
       :temporary="mdAndDown"
       width="220"
       class="bg-[#2D2B32]"
-      :scrim="false"
     >
-      <div class="flex h-full flex-col gap-2 px-6 py-2 text-[#9C99A4]">
+      <div class="flex h-full flex-col gap-2 px-6 py-2 text-[#74717c]">
         <!-- header -->
         <div class="flex h-[4rem] items-center px-3">
           <v-avatar

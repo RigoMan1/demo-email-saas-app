@@ -4,11 +4,11 @@ import type { EmailListData } from '~/stores/useBulkEmailStore';
 import { useDisplay } from '~/modules/sui/runtime/composables';
 import { string, object } from 'yup';
 
-const breakpoints = useDisplay();
-const drawer = breakpoints.xlAndUp;
+const { xlAndUp, smAndDown, lgAndDown } = useDisplay();
+const drawer = xlAndUp;
 
 const drawerWidth = computed(() => {
-  return breakpoints.smAndDown.value ? '100%' : 420;
+  return smAndDown.value ? '100%' : 420;
 });
 
 const { dialogs, openDialog, closeDialog } = useDialogManager({
@@ -58,7 +58,7 @@ const showSkeleton = computed(() => {
       v-model="drawer"
       :width="drawerWidth"
       style="z-index: 3000"
-      :temporary="breakpoints.lgAndDown.value"
+      :temporary="lgAndDown"
       class="bg-[#2D2B32]"
     >
       <div class="flex h-full flex-col text-[#9C99A4]">

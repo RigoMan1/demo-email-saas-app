@@ -62,7 +62,7 @@ const preferences = {
 
 <template>
   <settings-card title="Profile">
-    <div class="flex">
+    <div class="flex flex-wrap sm:gap-4">
       <vee-text-field
         label="First Name"
         name="firstName"
@@ -85,7 +85,8 @@ const preferences = {
       type="password"
       placeholder="Enter current password"
     />
-    <div class="flex">
+
+    <div class="flex flex-wrap sm:gap-4">
       <vee-text-field
         label="New Password"
         name="newPassword"
