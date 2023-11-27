@@ -18,7 +18,7 @@ const emit = defineEmits(['click:header-button', 'click:new-team']);
 
 <template>
   <div class="w-[260px]">
-    <div class="p-4">
+    <div class="flex items-center p-2">
       <v-button
         variant="outlined"
         color="light"
@@ -29,7 +29,11 @@ const emit = defineEmits(['click:header-button', 'click:new-team']);
         <v-icon name="i-heroicons-chevron-left" />
       </v-button>
 
-      <v-heading-3 class="ml-4 inline">Switch Team</v-heading-3>
+      <v-text
+        variant="subtitle-1"
+        class="ml-4 inline text-[#101828]"
+        >Switch Team</v-text
+      >
     </div>
 
     <v-divider />
@@ -50,6 +54,7 @@ const emit = defineEmits(['click:header-button', 'click:new-team']);
     <v-divider />
 
     <div>
+      <!-- invites -->
       <template
         v-for="org in orgInvites?.data"
         :key="org.id"
@@ -60,6 +65,7 @@ const emit = defineEmits(['click:header-button', 'click:new-team']);
         />
       </template>
 
+      <!-- orgs -->
       <template
         v-for="org in orgMemberships"
         :key="org.id"
@@ -68,13 +74,16 @@ const emit = defineEmits(['click:header-button', 'click:new-team']);
           v-if="org.id !== activeOrg?.id"
           :org-active="org"
           show-switch-org-button
+          clickable
         />
       </template>
 
+      <!-- personal account -->
       <ProfileInfoTile
         v-if="activeOrg && user"
         :personal-account="user"
         show-switch-org-button
+        clickable
       />
     </div>
 

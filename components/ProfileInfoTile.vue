@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Color } from '@/modules/sui/runtime/composables/color';
+import { Ripple as vRipple } from '@/modules/sui/runtime/directives/ripple';
 
 import type {
   OrganizationMembershipResource,
@@ -20,6 +21,7 @@ const props = defineProps<{
   active?: boolean;
   showSwitchOrgButton?: boolean;
   hideChip?: boolean;
+  clickable?: boolean;
 }>();
 
 const { setActiveOrg } = useOrganizationList();
@@ -124,10 +126,23 @@ const chipText = computed(() => {
     return 'Member';
   }
 });
+
+function handleClick() {
+  if (!props.clickable) return;
+
+  if (props.showSwitchOrgButton) {
+    switchOrg();
+  }
+}
 </script>
 
 <template>
-  <div class="flex w-full items-center pl-2.5 py-3">
+  <div
+    v-ripple="clickable"
+    class="m-2 flex items-center rounded-lg px-2 py-3"
+    :class="{ 'cursor-pointer hover:bg-gray-200': clickable }"
+    @click="handleClick"
+  >
     <v-avatar
       size="sm"
       variant="tonal"

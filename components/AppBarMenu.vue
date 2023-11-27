@@ -98,13 +98,14 @@ const displayInitial = computed(() => {
         :personal-account="user"
         active
         hide-chip
+        clickable
+        @click="openDialog('switchTeamMenu')"
       >
         <v-button
           size="xs"
           variant="text"
           color="light"
-          class="ml-auto mr-1 rounded"
-          @click="openDialog('switchTeamMenu')"
+          class="ml-auto rounded"
         >
           <v-icon name="i-heroicons-chevron-up-down" />
         </v-button>
@@ -114,13 +115,14 @@ const displayInitial = computed(() => {
         :org-active="activeOrg"
         active
         hide-chip
+        clickable
+        @click="openDialog('switchTeamMenu')"
       >
         <v-button
           size="xs"
           variant="text"
           color="light"
-          class="ml-auto mr-1 rounded"
-          @click="openDialog('switchTeamMenu')"
+          class="ml-auto rounded"
         >
           <v-icon name="i-heroicons-chevron-up-down" />
         </v-button>
@@ -181,7 +183,7 @@ const displayInitial = computed(() => {
         </v-list-item>
 
         <v-list-item
-          class="px-4 py-2.5 mb-2.5 font-medium text-red-500"
+          class="mb-2.5 px-4 py-2.5 font-medium text-red-500"
           @click="openDialog('confirmDeleteUser')"
         >
           <template #prepend>
