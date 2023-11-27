@@ -89,7 +89,7 @@ const displayInitial = computed(() => {
 
   <v-menu
     v-model="dialogs.rootMenu"
-    content-class="right-8 top-20 origin-top-right w-[250px] "
+    content-class="right-8 top-20 origin-top-right w-[250px]"
     attach
   >
     <div class="root-menu">
@@ -118,14 +118,21 @@ const displayInitial = computed(() => {
         clickable
         @click="openDialog('switchTeamMenu')"
       >
-        <v-button
+        <!-- <v-button
+          bd
           size="xs"
           variant="text"
           color="light"
           class="ml-auto rounded"
         >
           <v-icon name="i-heroicons-chevron-up-down" />
-        </v-button>
+        </v-button> -->
+
+        <v-icon
+          size="base"
+          class="!m-0 !p-0"
+          name="i-heroicons-chevron-up-down"
+        />
       </ProfileInfoTile>
 
       <v-divider />

@@ -17,6 +17,7 @@
   border-radius: 50%;
   height: calc(var(--v-avatar-size) + 0px);
   width: calc(var(--v-avatar-size) + 0px);
+  user-select: none;
 }
 
 .v-avatar .v-img {

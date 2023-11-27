@@ -139,8 +139,8 @@ function handleClick() {
 <template>
   <div
     v-ripple="clickable"
-    class="m-2 flex items-center rounded-lg px-2 py-3"
-    :class="{ 'cursor-pointer hover:bg-gray-200': clickable }"
+    class="m-1 flex items-center rounded-lg py-3 pl-1.5 pr-2"
+    :class="{ 'cursor-pointer hover:bg-gray-100': clickable }"
     @click="handleClick"
   >
     <v-avatar
@@ -169,7 +169,7 @@ function handleClick() {
 
     <div class="flex-1" />
 
-    <div class="space-x-4">
+    <div class="inline-flex items-center space-x-4">
       <v-chip
         v-if="chipText && !hideChip"
         :color="chipColor"
@@ -181,6 +181,7 @@ function handleClick() {
       <slot>
         <v-button
           v-if="orgInvite"
+          size="sm"
           variant="outlined"
           :loading="acceptInviteLoading"
           @click="acceptInvite"
@@ -194,7 +195,6 @@ function handleClick() {
           color="light"
           icon
           :loading="switchOrgLoading"
-          @click="switchOrg"
         >
           <template #icon>
             <v-icon
