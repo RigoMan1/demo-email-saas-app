@@ -6,7 +6,10 @@
       <v-cell
         v-for="i in 6"
         :key="i"
-        span-x="2"
+        :span-x="{
+          base: 4,
+          md: 2,
+        }"
         class="h-20 rounded-lg bg-gray-200"
       />
     </v-grid>
