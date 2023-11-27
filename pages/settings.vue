@@ -22,8 +22,8 @@ const drawer = lgAndUp;
 
     <VNavigationDrawer
       v-model="drawer"
-      style="z-index: 3000"
       :temporary="mdAndDown"
+      style="z-index: 3000"
       width="220"
       class="bg-[#2D2B32]"
     >

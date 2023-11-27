@@ -5,6 +5,7 @@ import { useDisplay } from '~/modules/sui/runtime/composables';
 
 const { xlAndUp, smAndDown, lgAndDown } = useDisplay();
 const drawer = xlAndUp;
+const isTemporary = lgAndDown;
 
 const drawerWidth = computed(() => {
   return smAndDown.value ? '100%' : 420;
@@ -19,6 +20,7 @@ const { state, verifyEmails } = useBulkEmailStore();
 const selectedList = ref<EmailListData[]>();
 
 watch(selectedList, (newVal) => {
+  if (!isTemporary.value) return;
   if (newVal) drawer.value = false;
 });
 
@@ -53,12 +55,13 @@ const showSkeleton = computed(() => {
       color="light"
     />
   </v-button>
+
   <div class="relative h-full">
     <VNavigationDrawer
       v-model="drawer"
+      :temporary="isTemporary"
       :width="drawerWidth"
       style="z-index: 3000"
-      :temporary="lgAndDown"
       class="bg-[#2D2B32]"
     >
       <div class="flex h-full flex-col text-[#9C99A4]">
