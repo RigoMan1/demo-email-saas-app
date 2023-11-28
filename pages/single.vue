@@ -1,7 +1,47 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const { dialogs, openDialog, closeDialog } = useDialogManager({
+  email: false,
+});
+</script>
 
 <template>
-  <div></div>
-</template>
+  <dialog-bulk-email-table-row
+    v-model="dialogs.email"
+    @close="closeDialog('email')"
+  />
+  <div class="mx-auto max-w-[43.4375rem] space-y-6 pt-8">
+    <simple-card title="Email Verifier">
+      <vee-text-field
+        label="Enter an email address"
+        name="email"
+      >
+        <template #appendOuter>
+          <v-button
+            :loading="false"
+            text="Verify"
+            prepend-icon="i-heroicons-magnifying-glass"
+            @click="openDialog('email')"
+          />
+        </template>
+      </vee-text-field>
+    </simple-card>
 
-<style></style>
+    <simple-card>
+      <div class="flex justify-between">
+        <v-text>name@email.com</v-text>
+        <div class="flex space-x-2">
+          <v-progress-circular
+            color="primary"
+            size="sm"
+            indeterminate
+          />
+          <v-text tag="span"> Verifying... </v-text>
+        </div>
+      </div>
+    </simple-card>
+
+    <simple-card title="Recently Verified">
+      <!-- TODO: make table component that takes data prop  -->
+    </simple-card>
+  </div>
+</template>

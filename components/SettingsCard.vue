@@ -52,5 +52,3 @@ const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
     </div>
   </div>
 </template>
-
-<style></style>
