@@ -46,7 +46,6 @@ const showSkeleton = computed(() => {
 
 <template>
   <v-button
-    style="z-index: 2500"
     class="!fixed left-0 top-1/2 -translate-y-1/2 !rounded-l-none !pl-2 !pr-3"
     @click="drawer = !drawer"
   >
@@ -61,7 +60,6 @@ const showSkeleton = computed(() => {
       v-model="drawer"
       :temporary="isTemporary"
       :width="drawerWidth"
-      style="z-index: 3000"
       class="bg-[#2D2B32]"
     >
       <div class="flex h-full flex-col text-[#9C99A4]">

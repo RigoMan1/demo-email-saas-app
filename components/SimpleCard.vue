@@ -22,9 +22,16 @@ const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
     </v-toolbar>
 
     <!-- main -->
-
-    <div class="p-6">
+    <div class="px-6 pb-10 pt-6">
       <slot />
+    </div>
+
+    <!-- footer -->
+    <div
+      v-if="$slots.footer"
+      class="flex items-center justify-between border-t p-10"
+    >
+      <slot name="footer" />
     </div>
   </div>
 </template>

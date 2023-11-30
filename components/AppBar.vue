@@ -1,4 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const { dialogs, openDialog } = useDialogManager({
+  pricingCalculator: false,
+  creditSubscription: false,
+});
+</script>
 
 <template>
   <VAppBar class="w-full bg-[#252329]">
@@ -83,7 +88,10 @@
 
         <hr class="mx-6 h-6 border border-[#393640]" />
 
-        <v-button variant="tonal">
+        <v-button
+          variant="tonal"
+          @click="openDialog('pricingCalculator')"
+        >
           <template #prepend>
             <span
               class="bg-brand-500 -ml-[18px] flex h-6 w-6 items-center justify-center rounded-full border-[3px] border-[#252329]"
@@ -97,6 +105,13 @@
           </template>
           <span>Buy Credits</span>
         </v-button>
+
+        <pricing-calculator
+          v-model="dialogs.pricingCalculator"
+          @next="openDialog('creditSubscription')"
+        />
+
+        <credit-subscription v-model="dialogs.creditSubscription" />
       </div>
 
       <AppBarMenu />

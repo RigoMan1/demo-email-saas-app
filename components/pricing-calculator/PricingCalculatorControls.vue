@@ -1,0 +1,102 @@
+<script setup lang="ts">
+import usePricingCalculatorStore from '@/stores/usePricingCalculatorStore';
+import { formatWithCommas, abbreviateNumber } from '@/utils';
+
+const { pricingData, state, selectAmount, customUserAmount } =
+  usePricingCalculatorStore();
+
+function validateNumericInput(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const value = input.value;
+
+  if (value === '') return;
+
+  const lastChar = value[value.length - 1];
+  if (isNaN(Number(lastChar)) && lastChar !== ',') {
+    input.value = value.slice(0, -1);
+  }
+}
+</script>
+
+<template>
+  <div>
+    <div class="p-6 lg:p-10">
+      <div class="flex items-center justify-between">
+        <v-text
+          tag="label"
+          for="emailCountSelect"
+        >
+          Choose an amount
+        </v-text>
+
+        <v-text variant="body-2"> 1 Credit = 1 Verification </v-text>
+      </div>
+
+      <v-grid
+        no-gutters
+        class="mt-4 gap-4"
+        aria-label="Select an amount of emails"
+      >
+        <v-cell
+          v-for="amount in pricingData.presetAmounts"
+          :key="amount"
+          span-x="4"
+        >
+          <v-button
+            class="amount-cell flex-center h-[100px] w-full !rounded"
+            :class="{
+              'amount-cell--active':
+                amount === state.formData.creditAmountClamped,
+            }"
+            stacked
+            variant="outlined"
+            :color="null"
+            @click="selectAmount(amount)"
+          >
+            <template #default>
+              <label class="label cursor-pointer font-semibold">
+                <span class="hidden lg:inline-block">
+                  {{ formatWithCommas(amount) }}
+                </span>
+                <span class="inline-block lg:hidden">
+                  {{ abbreviateNumber(amount) }}
+                </span>
+              </label>
+            </template>
+            <template #append>
+              <v-text variant="body-2"> Credits </v-text>
+            </template>
+          </v-button>
+        </v-cell>
+      </v-grid>
+    </div>
+
+    <div class="border-t px-10 py-4">
+      <vee-text-field
+        id="emailCountInput"
+        v-model="customUserAmount"
+        name="emailCountInput"
+        inputmode="numeric"
+        placeholder="1,000"
+        maxlength="12"
+        label="Or enter a custom amount"
+        @input="validateNumericInput($event)"
+      />
+    </div>
+  </div>
+</template>
+
+<style>
+.label {
+  @apply text-xl lg:text-2xl;
+}
+
+.amount-cell {
+  @apply h-[6.25rem] cursor-pointer  select-none flex-col;
+  @apply rounded-lg border border-gray-200;
+}
+
+.amount-cell--active {
+  @apply border-primary-600 bg-[#E3D7FF] text-primary-600;
+}
+</style>

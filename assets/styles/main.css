@@ -78,7 +78,7 @@
 }
 
 [class*='--size-xl'] {
-  --v-icon-size: var(--v-icon-size-xl);
+  --v-icon-size: var(--v-icon-size-lg);
 }
 
 .container {
