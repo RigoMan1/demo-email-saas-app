@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@vee-validate/nuxt',
     '@nuxt/image',
+    '@pinia/nuxt'
   ],
   sui: {
     icons: [

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import usePricingCalculatorStore from '@/stores/usePricingCalculatorStore';
+import { usePricingCalculatorStore } from '@/stores/usePricingCalculatorStore';
 import { formatWithCommas, abbreviateNumber } from '@/utils';
 
-const { pricingData, state, selectAmount, customUserAmount } =
+const { pricingData, selectAmount, customUserAmount, isSelectedAmount } =
   usePricingCalculatorStore();
 
 function validateNumericInput(event: Event) {
@@ -45,8 +45,7 @@ function validateNumericInput(event: Event) {
           <v-button
             class="amount-cell flex-center h-[100px] w-full !rounded"
             :class="{
-              'amount-cell--active':
-                amount === state.formData.creditAmountClamped,
+              'amount-cell--active': isSelectedAmount(amount),
             }"
             stacked
             variant="outlined"

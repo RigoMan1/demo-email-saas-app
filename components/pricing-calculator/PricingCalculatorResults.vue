@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import usePricingCalculatorStore from '@/stores/usePricingCalculatorStore';
+import { usePricingCalculatorStore } from '@/stores/usePricingCalculatorStore';
+import { storeToRefs } from 'pinia';
 
-const { savings, baseTotal, monthlyTotal, activePrice, maxAmountExceeded } =
-  usePricingCalculatorStore();
+const { activePrice, baseTotal, monthlyTotal, savings, maxAmountExceeded } =
+  storeToRefs(usePricingCalculatorStore());
 
 const monthly = ref(false);
 
