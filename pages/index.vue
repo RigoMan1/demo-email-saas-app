@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import useBulkEmailStore from '~/stores/useBulkEmailStore';
+import { useBulkEmailStore } from '~/stores/useBulkEmailStore';
 import type { EmailListData } from '~/stores/useBulkEmailStore';
 import { useDisplay } from '~/modules/sui/runtime/composables';
 
@@ -46,6 +46,7 @@ const showSkeleton = computed(() => {
 
 <template>
   <v-button
+    style="z-index: 10"
     class="!fixed left-0 top-1/2 -translate-y-1/2 !rounded-l-none !pl-2 !pr-3"
     @click="drawer = !drawer"
   >

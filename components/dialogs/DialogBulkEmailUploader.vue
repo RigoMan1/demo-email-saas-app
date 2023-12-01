@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Ripple as vRipple } from '~/modules/sui/runtime/directives/ripple';
 import { humanReadableFileSize } from '~/modules/sui/runtime/util';
-import useBulkEmailStore from '~/stores/useBulkEmailStore';
+import { useBulkEmailStore } from '~/stores/useBulkEmailStore';
 
 const emit = defineEmits(['close']);
 
