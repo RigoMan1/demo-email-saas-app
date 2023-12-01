@@ -7,7 +7,7 @@ const props = defineProps<{
   emails: EmailSchema[];
 }>();
 
-const { dialogs, openDialog, closeDialog, onCloseDialog } = useDialogManager({
+const { dialogs, openDialog, closeDialog } = useDialogManager({
   emailData: false,
 });
 

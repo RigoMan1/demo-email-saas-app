@@ -2,8 +2,6 @@
 defineProps<{
   title?: string;
 }>();
-
-const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
 </script>
 
 <template>

@@ -47,7 +47,7 @@ const listNameSchema = object({
             @click="openDialog('editListName')"
           />
 
-          <vee-form v-slot="{ values, handleSubmit }">
+          <vee-form>
             <dialog-card
               v-model="dialogs.editListName"
               icon="i-heroicons-check-circle"
@@ -113,10 +113,7 @@ const listNameSchema = object({
         prepend-icon="i-heroicons-trash"
         @click="openDialog('deleteListConfirm')"
       />
-      <vee-form
-        v-slot="{ values, handleSubmit }"
-        :validation-schema="listNameSchema"
-      >
+      <vee-form :validation-schema="listNameSchema">
         <dialog-alert
           v-model="dialogs.deleteListConfirm"
           :loading="false"
