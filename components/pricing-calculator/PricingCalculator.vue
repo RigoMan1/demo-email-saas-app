@@ -3,7 +3,7 @@ const props = defineProps<{
   modelValue: boolean;
 }>();
 
-const emit = defineEmits(['update:modelValue', 'next']);
+const emit = defineEmits(['update:modelValue', 'checkOut', 'subscribe']);
 
 const dialog = computed({
   get() {
@@ -55,7 +55,10 @@ const dialog = computed({
             lg: 4,
           }"
         >
-          <pricing-calculator-results @next="emit('next')" />
+          <pricing-calculator-results
+            @check-out="emit('checkOut')"
+            @subscribe="emit('subscribe')"
+          />
         </v-cell>
       </v-grid>
     </div>

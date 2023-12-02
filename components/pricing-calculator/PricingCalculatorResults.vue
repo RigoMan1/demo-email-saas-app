@@ -7,7 +7,11 @@ const { activePrice, baseTotal, monthlyTotal, savings, maxAmountExceeded } =
 
 const monthly = ref(false);
 
-const emit = defineEmits(['next']);
+const emit = defineEmits(['checkOut', 'subscribe']);
+
+function handleNext() {
+  monthly.value ? emit('subscribe') : emit('checkOut');
+}
 </script>
 
 <template>
@@ -126,7 +130,7 @@ const emit = defineEmits(['next']);
       size="xl"
       text="Next"
       append-icon="i-heroicons-arrow-right"
-      @click="emit('next')"
+      @click="handleNext"
     />
   </div>
 </template>

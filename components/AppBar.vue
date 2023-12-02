@@ -2,6 +2,7 @@
 const { dialogs, openDialog } = useDialogManager({
   pricingCalculator: false,
   creditSubscription: false,
+  checkOut: false,
 });
 </script>
 
@@ -108,10 +109,13 @@ const { dialogs, openDialog } = useDialogManager({
 
         <pricing-calculator
           v-model="dialogs.pricingCalculator"
-          @next="openDialog('creditSubscription')"
+          @subscribe="openDialog('creditSubscription')"
+          @check-out="openDialog('checkOut')"
         />
 
-        <credit-subscription v-model="dialogs.creditSubscription" />
+        <dialog-credit-subscription v-model="dialogs.creditSubscription" />
+
+        <dialog-checkout v-model="dialogs.checkOut" />
       </div>
 
       <AppBarMenu />

@@ -3,6 +3,7 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
   creditSubscription: false,
   cancelSubscriptionConfirm: false,
   cancelSubscriptionSuccess: false,
+  checkOut: false,
 });
 </script>
 
@@ -53,10 +54,11 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
     </v-text>
 
     <!-- dialogs -->
-    <credit-subscription
+    <dialog-credit-subscription
       v-model="dialogs.creditSubscription"
       :from-billing-page="true"
       @cancel="openDialog('cancelSubscriptionConfirm')"
+      @check-out="openDialog('checkOut')"
     />
 
     <dialog-alert
@@ -81,4 +83,9 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
       @click:primary-action="closeDialog('cancelSubscriptionSuccess')"
     />
   </settings-card>
+
+  <dialog-checkout
+    v-model="dialogs.checkOut"
+    @close="closeDialog('checkOut')"
+  />
 </template>

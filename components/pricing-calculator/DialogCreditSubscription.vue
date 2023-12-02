@@ -31,7 +31,7 @@ const isActive = computed(
   () => (preset: any) => preset.qty === selectedPreset.value.qty
 );
 
-const emit = defineEmits(['cancel', 'update:modelValue']);
+const emit = defineEmits(['cancel', 'checkOut', 'update:modelValue']);
 
 const props = defineProps<{
   modelValue: boolean;
@@ -188,6 +188,7 @@ const dialog = computed({
           text="Next"
           append-icon="i-heroicons-arrow-right"
           size="xl"
+          @click="emit('checkOut')"
         />
       </template>
     </simple-card>
