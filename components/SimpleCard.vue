@@ -1,7 +1,10 @@
 <script setup lang="ts">
 defineProps<{
   title?: string;
+  closeable?: boolean;
 }>();
+
+const emit = defineEmits(['close']);
 </script>
 
 <template>
@@ -14,15 +17,28 @@ defineProps<{
     >
       <template #append>
         <div class="space-x-2">
-          <slot name="header-actions" />
+          <slot name="header-actions">
+            <v-button
+              v-if="closeable"
+              variant="text"
+              color="light"
+              icon="i-heroicons-x-mark"
+              @click="emit('close')"
+            />
+          </slot>
         </div>
       </template>
     </v-toolbar>
 
     <!-- main -->
-    <div class="px-6 pb-10 pt-6">
-      <slot />
+    <div
+      v-if="$slots.content"
+      class="px-6 py-6"
+    >
+      <slot name="content" />
     </div>
+
+    <slot />
 
     <!-- footer -->
     <div

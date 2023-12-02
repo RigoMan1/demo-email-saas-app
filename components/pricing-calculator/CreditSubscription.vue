@@ -54,112 +54,110 @@ const dialog = computed({
     class="max-w-[40rem]"
     persistent
   >
-    <simple-card title="New Credits Subscription">
-      <template #header-actions>
-        <v-button
-          variant="text"
+    <simple-card
+      title="New Credits Subscription"
+      closeable
+      @close="dialog = false"
+    >
+      <template #content>
+        <vee-text-field
+          id="emailCountInput"
+          v-model="customUserAmount"
+          name="emailCountInput"
+          inputmode="numeric"
+          placeholder="1,000"
+          label="Or enter a custom amount"
+          maxlength="12"
+          @input="validateNumericInput($event)"
+        >
+          <template #labelHint>
+            <v-button
+              v-if="fromBillingPage"
+              text="cancel"
+              unstyled
+              class="rounded px-1 capitalize underline hover:text-primary-600"
+              @click="emit('cancel')"
+            />
+          </template>
+        </vee-text-field>
+
+        <div class="flex items-center justify-between">
+          <v-text
+            tag="label"
+            for="emailCountSelect"
+          >
+            Choose a frequency
+          </v-text>
+
+          <v-text variant="body-2"> 1 Credit = 1 Verification </v-text>
+        </div>
+
+        <v-grid
+          no-gutters
+          class="mt-4 gap-4"
+          aria-label="Select an amount of emails"
+        >
+          <v-cell
+            v-for="preset in presets"
+            :key="preset.label"
+            span-x="4"
+          >
+            <v-button
+              class="amount-cell flex-center !h-32 w-full !rounded-lg"
+              :class="{
+                'amount-cell--active': isActive(preset),
+              }"
+              stacked
+              variant="outlined"
+              :color="null"
+              @click="selectFrequency(preset)"
+            >
+              <template #default>
+                <v-icon
+                  v-if="isActive(preset)"
+                  class="!absolute right-2 top-2"
+                  name="i-heroicons-solid-check-circle"
+                />
+                <label class="label cursor-pointer font-semibold">
+                  <span class="hidden lg:inline-block">
+                    {{ formatWithCommas(preset.qty) }}
+                  </span>
+                  <span class="inline-block lg:hidden">
+                    {{ abbreviateNumber(preset.qty) }}
+                  </span>
+                </label>
+              </template>
+              <template #append>
+                <div>
+                  <v-text
+                    class="lowercase"
+                    variant="body-2"
+                  >
+                    {{ preset.label }}
+                  </v-text>
+                  <v-chip
+                    label
+                    color="success"
+                    :class="{
+                      '!bg-primary-600 !text-white': isActive(preset),
+                    }"
+                    class="mt-3"
+                  >
+                    Save ${{ preset.save }}
+                  </v-chip>
+                </div>
+              </template>
+            </v-button>
+          </v-cell>
+        </v-grid>
+
+        <v-alert
+          class="mt-5"
+          icon="i-heroicons-information-circle"
+          text="Credits get added to your account at the start of each billing cycle and never expire."
           color="light"
-          icon="i-heroicons-x-mark"
-          @click="dialog = false"
         />
       </template>
-      <vee-text-field
-        id="emailCountInput"
-        v-model="customUserAmount"
-        name="emailCountInput"
-        inputmode="numeric"
-        placeholder="1,000"
-        label="Or enter a custom amount"
-        maxlength="12"
-        @input="validateNumericInput($event)"
-      >
-        <template #labelHint>
-          <v-button
-            v-if="fromBillingPage"
-            text="cancel"
-            unstyled
-            class="rounded px-1 capitalize underline hover:text-primary-600"
-            @click="emit('cancel')"
-          />
-        </template>
-      </vee-text-field>
-
-      <div class="flex items-center justify-between">
-        <v-text
-          tag="label"
-          for="emailCountSelect"
-        >
-          Choose a frequency
-        </v-text>
-
-        <v-text variant="body-2"> 1 Credit = 1 Verification </v-text>
-      </div>
-
-      <v-grid
-        no-gutters
-        class="mt-4 gap-4"
-        aria-label="Select an amount of emails"
-      >
-        <v-cell
-          v-for="preset in presets"
-          :key="preset.label"
-          span-x="4"
-        >
-          <v-button
-            class="amount-cell flex-center !h-32 w-full !rounded-lg"
-            :class="{
-              'amount-cell--active': isActive(preset),
-            }"
-            stacked
-            variant="outlined"
-            :color="null"
-            @click="selectFrequency(preset)"
-          >
-            <template #default>
-              <v-icon
-                v-if="isActive(preset)"
-                class="!absolute right-2 top-2"
-                name="i-heroicons-solid-check-circle"
-              />
-              <label class="label cursor-pointer font-semibold">
-                <span class="hidden lg:inline-block">
-                  {{ formatWithCommas(preset.qty) }}
-                </span>
-                <span class="inline-block lg:hidden">
-                  {{ abbreviateNumber(preset.qty) }}
-                </span>
-              </label>
-            </template>
-            <template #append>
-              <div>
-                <v-text
-                  class="lowercase"
-                  variant="body-2"
-                >
-                  {{ preset.label }}
-                </v-text>
-                <v-chip
-                  label
-                  color="success"
-                  :class="{
-                    '!bg-primary-600 !text-white': isActive(preset),
-                  }"
-                  class="mt-3"
-                >
-                  Save ${{ preset.save }}
-                </v-chip>
-              </div>
-            </template>
-          </v-button>
-        </v-cell>
-      </v-grid>
-
-      <v-alert
-        class="mt-5"
-        icon="i-heroicons-information-circle"
-        text="Credits get added to your account at the start of each billing cycle and never expire."
-        color="light"
-      />
 
       <template #footer>
         <div>
