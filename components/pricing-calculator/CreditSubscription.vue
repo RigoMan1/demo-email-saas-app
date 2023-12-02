@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { formatWithCommas, abbreviateNumber } from '@/utils';
 
-// this should scale based on selected amount
-// definitely use a store for this
 const presets = [
   {
     qty: 5000,
@@ -21,7 +19,6 @@ const presets = [
   },
 ];
 
-// temp
 const selectedPreset = ref(presets[0]);
 function selectFrequency(preset: any) {
   selectedPreset.value = preset;
@@ -38,6 +35,7 @@ const emit = defineEmits(['cancel', 'update:modelValue']);
 
 const props = defineProps<{
   modelValue: boolean;
+  fromBillingPage?: boolean;
 }>();
 
 const dialog = computed({
@@ -77,6 +75,7 @@ const dialog = computed({
       >
         <template #labelHint>
           <v-button
+            v-if="fromBillingPage"
             text="cancel"
             unstyled
             class="rounded px-1 capitalize underline hover:text-primary-600"
