@@ -1,6 +1,7 @@
 :root {
-  --v-overlay-opacity: 0.32;
   --v-overlay-scrim-color: var(--v-scrim-color);
+  --v-overlay-scrim-opacity: 0.32;
+  --v-overlay-scrim-blur: 8px;
 }
 
 .v-overlay-container {
@@ -48,14 +49,22 @@ html.v-overlay-scroll-blocked {
 
 .v-overlay__scrim {
   pointer-events: auto;
-  background-color: var(--v-overlay-scrim-color);
   border-radius: inherit;
   bottom: 0;
   left: 0;
-  opacity: var(--v-overlay-opacity);
   position: fixed;
   right: 0;
   top: 0;
+  backdrop-filter: blur(var(--v-overlay-scrim-blur));
+}
+
+.v-overlay__scrim::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 100%;
+  background-color: var(--v-overlay-scrim-color);
+  opacity: var(--v-overlay-scrim-opacity);
 }
 
 .v-overlay--absolute {
