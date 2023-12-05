@@ -7,7 +7,7 @@ import type {
 import { string, object } from 'yup';
 
 const { activeOrg, activeOrgMemberships, activeOrgPendingInvites, user } =
-  useOrganizationList();
+  storeToRefs(useClerkStore());
 
 const { dialogs, closeDialog, openDialog } = useDialogManager({
   setAdminConfirm: false,

@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { string } from 'yup';
+import { useClerk, useUser, useClerkProvide } from 'vue-clerk';
 
-const {
-  signOut,
-  user,
-  activeOrg,
-  createOrganization,
-  orgInvites,
-  orgMemberships,
-} = useOrganizationList();
+const { signOut } = useClerk();
+
+const { createOrganization, setActiveOrg } = useClerkStore();
+const { isClerkLoaded } = useClerkProvide();
+
+const { activeOrg, orgInvites, orgMemberships, profileInitial } =
+  storeToRefs(useClerkStore());
+
+const { user } = useUser();
 
 function handleSignOut() {
   signOut();
@@ -16,7 +18,7 @@ function handleSignOut() {
 }
 
 function deleteUser() {
-  user.value?.delete();
+  user?.value?.delete();
   navigateTo('/sign-in');
 }
 
@@ -36,8 +38,6 @@ const { handleSubmit, resetField } = useForm({
   validationSchema: { orgName: string().required() },
 });
 
-const { setActiveOrg } = useOrganizationList();
-
 const { execute: createNewTeam, pending: createNewTeamLoading } = useAsyncClerk(
   handleSubmit(async ({ orgName }) => {
     const res = await createOrganization({ name: orgName });
@@ -46,15 +46,6 @@ const { execute: createNewTeam, pending: createNewTeamLoading } = useAsyncClerk(
     navigateTo('/settings/account');
   })
 );
-
-// Display Name
-const displayInitial = computed(() => {
-  if (activeOrg.value) {
-    return activeOrg.value.organization.name[0].toUpperCase() || '';
-  } else if (user.value) {
-    return user.value.primaryEmailAddress?.emailAddress[0].toUpperCase() || '';
-  }
-});
 </script>
 
 <template>
@@ -77,7 +68,13 @@ const displayInitial = computed(() => {
     @click="openDialog('rootMenu')"
   >
     <v-avatar tag="span">
-      <span>{{ displayInitial }}</span>
+      <span v-if="isClerkLoaded">{{ profileInitial }}</span>
+      <v-icon
+        v-else
+        size="lg"
+        class="text-white opacity-75"
+        name="i-heroicons-solid-user-circle"
+      />
     </v-avatar>
 
     <v-icon
@@ -124,6 +121,22 @@ const displayInitial = computed(() => {
           name="i-heroicons-chevron-up-down"
         />
       </ProfileInfoTile>
+      <div v-else>
+        <v-text
+          variant="subtitle-2"
+          class="capitalize !text-[#344054]"
+        >
+          <pre>
+          activeOrg: {{ activeOrg }}
+        </pre
+          >
+
+          <pre>
+          user: {{ user }}
+        </pre
+          >
+        </v-text>
+      </div>
 
       <v-divider />
 

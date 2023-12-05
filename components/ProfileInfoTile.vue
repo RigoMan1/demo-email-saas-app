@@ -24,7 +24,7 @@ const props = defineProps<{
   clickable?: boolean;
 }>();
 
-const { setActiveOrg } = useOrganizationList();
+const { setActiveOrg } = useClerkStore();
 
 const { execute: switchOrg, pending: switchOrgLoading } = useAsyncClerk(
   async () => {
