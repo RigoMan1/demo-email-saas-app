@@ -10,7 +10,6 @@ const drawer = lgAndUp;
 <template>
   <div class="min-h-full bg-[#F4F6F9] pb-16">
     <v-button
-      style="z-index: 2500"
       class="!fixed left-0 top-1/2 -translate-y-1/2 !rounded-l-none !pl-2 !pr-3"
       @click="drawer = !drawer"
     >
@@ -23,7 +22,6 @@ const drawer = lgAndUp;
     <VNavigationDrawer
       v-model="drawer"
       :temporary="mdAndDown"
-      style="z-index: 3000"
       width="220"
       class="bg-[#2D2B32]"
     >

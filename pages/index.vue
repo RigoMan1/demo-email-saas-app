@@ -216,6 +216,35 @@ const showSkeleton = computed(() => {
         />
 
         <bulk-email-table-skeleton />
+
+        <div
+          v-if="selectedList && selectedList[0].status === 'unverified'"
+          class="absolute left-0 top-0 h-full w-full"
+        >
+          <v-dialog
+            :model-value="true"
+            style="z-index: 1000"
+            persistent
+            contained
+          >
+            <div
+              class="mx-auto max-w-[43.5rem] rounded-lg bg-white p-14 shadow-md"
+            >
+              <v-heading-1>Verify your list to see the results. </v-heading-1>
+              <v-text class="mt-6">
+                Click the button below and watch our state-of-the-art email
+                verification engine verify all 2,504 emails in your list, “Cold
+                email list.csv”
+              </v-text>
+              <v-button
+                class="mt-7"
+                prepend-icon="i-heroicons-solid-check-circle"
+                text="Verify List"
+                @click="verifyEmails(selectedList[0].id)"
+              />
+            </div>
+          </v-dialog>
+        </div>
       </template>
       <template v-if="!selectedList">
         <div class="mx-auto max-w-[43.5rem] rounded-lg bg-white p-14 shadow-md">
@@ -240,29 +269,5 @@ const showSkeleton = computed(() => {
         <bulk-email-table :emails="selectedList[0].data" />
       </template>
     </div>
-
-    <v-dialog
-      v-if="selectedList && selectedList[0].status === 'unverified'"
-      :model-value="true"
-      persistent
-      scroll-strategy="block"
-    >
-      <div
-        class="mx-auto mt-24 max-w-[43.5rem] rounded-lg bg-white p-14 shadow-md"
-      >
-        <v-heading-1>Verify your list to see the results. </v-heading-1>
-        <v-text class="mt-6">
-          Click the button below and watch our state-of-the-art email
-          verification engine verify all 2,504 emails in your list, “Cold email
-          list.csv”
-        </v-text>
-        <v-button
-          class="mt-7"
-          prepend-icon="i-heroicons-solid-check-circle"
-          text="Verify List"
-          @click="verifyEmails(selectedList[0].id)"
-        />
-      </div>
-    </v-dialog>
   </div>
 </template>
