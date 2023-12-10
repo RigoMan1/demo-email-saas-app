@@ -1,13 +1,13 @@
 :root {
   --v-button-disabled-opacity: 0.26;
-  --v-button-spacing: .75rem;
+  --v-button-spacing: 0.75rem;
   --v-button-size: 2.5rem;
 }
 
 .v-button {
   align-items: center;
   display: inline-grid;
-  grid-template-areas: "prepend content append";
+  grid-template-areas: 'prepend content append';
   grid-template-columns: max-content auto max-content;
   justify-content: center;
   line-height: normal;
@@ -27,7 +27,9 @@
 .v-button__append {
   align-items: center;
   display: flex;
-  transition: transform, opacity 0.2s var(--v-ease-in-out);
+  transition:
+    transform,
+    opacity 0.2s var(--v-ease-in-out);
 }
 
 .v-button__content {
@@ -58,7 +60,7 @@
 
 .v-button--block {
   flex: 1;
-  width: 100%
+  width: 100%;
 }
 
 .v-button--disabled {
@@ -69,7 +71,6 @@
 .v-button--disabled:hover {
   opacity: var(--v-button-disabled-opacity);
 }
-
 
 .v-button--loading {
   pointer-events: none;
@@ -100,12 +101,9 @@
 }
 
 .v-button--icon {
-  border-radius: 9999px !important;
-  padding: 0;
-
-  min-width: var(--v-button-size);
-  height: var(--v-button-size);
-}
+  min-width: var(--v-button-size) !important;
+  height: var(--v-button-size) !important;
+ }
 
 .v-button.v-button--icon.v-button--size-xs {
   --v-button-size: 2rem;
@@ -128,7 +126,7 @@
 }
 
 .v-button--stacked {
-  grid-template-areas: "prepend" "content" "append";
+  grid-template-areas: 'prepend' 'content' 'append';
   grid-template-columns: auto;
   grid-template-rows: max-content max-content max-content;
   justify-items: center;
@@ -142,9 +140,9 @@
 }
 
 .v-button--stacked .v-button__prepend {
-  margin-bottom: var(--v-button-spacing)
+  margin-bottom: var(--v-button-spacing);
 }
 
 .v-button--stacked .v-button__append {
-  margin-top: var(--v-button-spacing)
+  margin-top: var(--v-button-spacing);
 }

@@ -37,6 +37,7 @@ const options = [
         <div class="flex-1" />
         <v-button
           icon="i-heroicons-x-mark"
+          size="xl"
           color="light"
           variant="text"
           @click="emit('close')"

@@ -31,6 +31,7 @@ const dialog = computed({
             variant="text"
             color="light"
             icon="i-heroicons-x-mark"
+            size="xl"
             @click="dialog = false"
           />
         </template>

@@ -36,6 +36,7 @@ const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
       <slot name="footer">
         <v-button
           variant="outlined"
+          size="sm"
           color="light"
           @click.prevent="emit('click:secondary-action')"
         >
@@ -43,6 +44,7 @@ const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
         </v-button>
 
         <v-button
+          size="sm"
           :loading="loading"
           @click.prevent="emit('click:primary-action')"
         >

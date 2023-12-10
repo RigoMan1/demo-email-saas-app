@@ -14,7 +14,8 @@ const emit = defineEmits(['set-admin', 'remove']);
         v-bind="props"
         variant="tonal"
         color="light"
-        icon="i-heroicons-ellipsis-vertical"
+        icon="i-heroicons-solid-ellipsis-vertical"
+        size="xs"
         :disabled="disabled"
       />
     </template>

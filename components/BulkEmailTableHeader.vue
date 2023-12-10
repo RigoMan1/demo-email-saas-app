@@ -40,10 +40,10 @@ const listNameSchema = object({
         <div class="flex flex-1 items-center">
           <v-heading-2>List name</v-heading-2>
           <v-button
-            class="ml-2"
+            class="ml-2 !text-gray-400"
             color="light"
             variant="text"
-            icon="i-heroicons-pencil-square"
+            icon="i-heroicons-solid-pencil-square"
             @click="openDialog('editListName')"
           />
 
@@ -100,6 +100,7 @@ const listNameSchema = object({
 
       <v-button
         text="Export"
+        size="sm"
         color="light"
         variant="outlined"
         prepend-icon="i-heroicons-cloud-arrow-down"
@@ -108,6 +109,7 @@ const listNameSchema = object({
 
       <v-button
         text="Delete"
+        size="sm"
         color="light"
         variant="outlined"
         prepend-icon="i-heroicons-trash"

@@ -370,8 +370,11 @@ const clearSelectedMember = () => {
               handleSubmit(() => sendInvite(values.email, resetField))
             "
           >
-            <!-- <span>send invite</span> -->
-            <v-icon name="i-heroicons-paper-airplane" />
+            <span class="hidden sm:block">send invite</span>
+            <v-icon
+              class="sm:!hidden"
+              name="i-heroicons-paper-airplane"
+            />
           </v-button>
         </template>
       </vee-text-field>

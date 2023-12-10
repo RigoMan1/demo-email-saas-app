@@ -91,6 +91,7 @@ const { dialogs, openDialog } = useDialogManager({
 
         <v-button
           variant="tonal"
+          size="sm"
           @click="openDialog('pricingCalculator')"
         >
           <template #prepend>

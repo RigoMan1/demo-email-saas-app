@@ -30,6 +30,7 @@ const emit = defineEmits(['clickButton']);
       class="mt-8"
       :prepend-icon="buttonIcon"
       :text="buttonText"
+      size="lg"
       @click="emit('clickButton')"
     />
   </div>

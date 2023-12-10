@@ -33,6 +33,7 @@ const dialog = computed({
           icon="i-heroicons-x-mark"
           color="light"
           variant="text"
+          size="xl"
           @click="dialog = false"
         />
       </div>

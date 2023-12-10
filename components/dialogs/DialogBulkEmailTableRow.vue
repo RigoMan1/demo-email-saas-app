@@ -19,6 +19,7 @@ const emit = defineEmits(['close']);
           icon="i-heroicons-x-mark"
           color="light"
           variant="text"
+          size="xl"
           @click="emit('close')"
         />
       </div>

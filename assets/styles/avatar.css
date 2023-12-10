@@ -35,23 +35,25 @@
 }
 
 .v-avatar.v-avatar--size-xs {
+  --v-icon-size: var(--v-icon-size-sm);
   --v-avatar-size: 2rem;
   --v-icon-size: 1.25rem;
 }
 
 .v-avatar.v-avatar--size-sm {
+  --v-icon-size: var(--v-icon-size-base);
   font-size: 15px;
   --v-avatar-size: 36px;
-  /* --icon-size: 1.25rem;  */
-} 
+}
 
 .v-avatar.v-avatar--size-base {
+  --v-icon-size: var(--v-icon-size-base);
   @apply text-base;
   --v-avatar-size: 38px;
-  /* --icon-size: 1.5rem; */
 }
 
 .v-avatar.v-avatar--size-lg {
+  --v-icon-size: var(--v-icon-size-lg);
   @apply text-2xl;
   --v-avatar-size: 48px;
   --icon-size: 1.5rem;

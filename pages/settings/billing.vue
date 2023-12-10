@@ -41,6 +41,7 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
 
       <v-button
         text="Manage"
+        size="sm"
         @click="openDialog('creditSubscription')"
       />
     </div>

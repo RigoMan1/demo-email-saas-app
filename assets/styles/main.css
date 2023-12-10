@@ -61,26 +61,6 @@
   @apply bg-[#3A334F] text-[#9E7CFC];
 }
 
-[class*='--size-xs'] {
-  --v-icon-size: var(--v-icon-size-xs);
-}
-
-[class*='--size-sm'] {
-  --v-icon-size: var(--v-icon-size-sm);
-}
-
-[class*='--size-base'] {
-  --v-icon-size: var(--v-icon-size-base);
-}
-
-[class*='--size-lg'] {
-  --v-icon-size: var(--v-icon-size-lg);
-}
-
-[class*='--size-xl'] {
-  --v-icon-size: var(--v-icon-size-lg);
-}
-
 .container {
   @apply px-[20px] lg:px-[32px] xl:px-8;
 }

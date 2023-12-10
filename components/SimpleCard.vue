@@ -21,6 +21,7 @@ const emit = defineEmits(['close']);
             <v-button
               v-if="closeable"
               variant="text"
+              size="xl"
               color="light"
               icon="i-heroicons-x-mark"
               @click="emit('close')"

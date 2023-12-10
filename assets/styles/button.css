@@ -112,6 +112,10 @@
   background-color: transparent !important;
 }
 
+.v-button--icon {
+  @apply !rounded !px-0;
+}
+
 /* colors */
 
 .v-button--color-listcleanser.v-button--variant-filled {
@@ -181,6 +185,8 @@
 
 /* sizes */
 .v-button--size-xs {
+  --v-icon-size: var(--v-icon-size-base);
+  --v-button-size: 1.5rem !important;
   @apply h-7 rounded-lg px-2;
   font-size: 0.875rem;
   font-weight: 600;
@@ -188,6 +194,8 @@
 }
 
 .v-button--size-sm {
+  --v-icon-size: var(--v-icon-size-base);
+  --v-button-size: 1.75rem !important;
   @apply h-10 rounded-md px-4;
   font-size: 1rem;
   font-weight: 500;
@@ -195,6 +203,8 @@
 }
 
 .v-button--size-base {
+  --v-icon-size: var(--v-icon-size-base);
+  --v-button-size: 2rem !important;
   @apply h-11 rounded-lg px-[1.12rem];
   font-size: 1rem;
   font-style: normal;
@@ -203,6 +213,8 @@
 }
 
 .v-button--size-lg {
+  --v-icon-size: var(--v-icon-size-base);
+  --v-button-size: 2.25rem !important;
   @apply h-12 rounded-lg px-5;
   font-size: 1rem;
   font-style: normal;
@@ -211,6 +223,8 @@
 }
 
 .v-button--size-xl {
+  --v-icon-size: var(--v-icon-size-lg);
+  --v-button-size: 2.5rem !important;
   @apply h-14 rounded-full px-10;
   font-size: 1.25rem;
   font-weight: 600;

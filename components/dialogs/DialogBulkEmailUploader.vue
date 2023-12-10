@@ -120,7 +120,8 @@ function handleCancel() {
               icon="i-heroicons-trash"
               color="light"
               variant="text"
-              size="lg"
+              size="xl"
+              class="-mt-2"
               @click="removeFilesFromUploadList(listIndex)"
             />
           </div>
