@@ -227,41 +227,31 @@ const showSkeleton = computed(() => {
             persistent
             contained
           >
-            <div
-              class="mx-auto max-w-[43.5rem] rounded-lg bg-white p-14 shadow-md"
+            <cta-card
+              title="Verify your list to see the results."
+              button-text="Verify List"
+              button-icon="i-heroicons-solid-check-circle"
+              @click-button="verifyEmails(selectedList[0].id)"
             >
-              <v-heading-1>Verify your list to see the results. </v-heading-1>
-              <v-text class="mt-6">
-                Click the button below and watch our state-of-the-art email
-                verification engine verify all 2,504 emails in your list, “Cold
-                email list.csv”
-              </v-text>
-              <v-button
-                class="mt-7"
-                prepend-icon="i-heroicons-solid-check-circle"
-                text="Verify List"
-                @click="verifyEmails(selectedList[0].id)"
-              />
-            </div>
+              Click the button below and watch our state-of-the-art email
+              verification engine verify all 2,504 emails in your list, “Cold
+              email list.csv”
+            </cta-card>
           </v-dialog>
         </div>
       </template>
       <template v-if="!selectedList">
-        <div class="mx-auto max-w-[43.5rem] rounded-lg bg-white p-14 shadow-md">
-          <v-heading-1>Upload your email list to verify</v-heading-1>
-          <v-text class="mt-6">
-            You can upload a
-            <span class="font-bold">CSV, XLS, XLSX, or TXT</span>
-            file and let our cutting-edge email verification technology go to
-            work.
-          </v-text>
-          <v-button
-            class="mt-7"
-            prepend-icon="i-heroicons-arrow-up-tray"
-            text="Upload list"
-            @click="openDialog('uploadList')"
-          />
-        </div>
+        <cta-card
+          title="Upload your email list to verify"
+          button-text="Upload list"
+          button-icon="i-heroicons-solid-arrow-up-tray"
+          @click-button="openDialog('uploadList')"
+        >
+          You can upload a
+          <span class="font-bold">CSV, XLS, XLSX, or TXT</span>
+          file and let our cutting-edge email verification technology go to
+          work.
+        </cta-card>
       </template>
       <template v-else-if="selectedList[0].status === 'verified'">
         <bulk-email-table-header />
