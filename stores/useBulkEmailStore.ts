@@ -229,14 +229,19 @@ export const emailStatusValues = [
 
 export type EmailStatus = (typeof emailStatusValues)[number];
 
+export const emailReasonValues = [
+  'accepted_email',
+  'accepted_domain',
+  'rejected_email',
+  'rejected_domain',
+  'low_quality',
+] as const;
+
+export type EmailReason = (typeof emailReasonValues)[number];
+
 export interface EmailSchema {
   email: string;
-  reason:
-    | 'accepted_email'
-    | 'accepted_domain'
-    | 'rejected_email'
-    | 'rejected_domain'
-    | 'low_quality';
+  reason: EmailReason;
   score: number;
   status: EmailStatus;
   domain: string;

@@ -29,7 +29,11 @@ const slots = useSlots();
   <component
     :is="tag"
     class="v-chip"
-    :class="[colorClasses, sizeClasses, { 'v-chip--label': props.label }]"
+    :class="[
+      colorClasses,
+      sizeClasses,
+      { 'v-chip--variant-label': props.label },
+    ]"
     :style="sizeStyles"
   >
     <span

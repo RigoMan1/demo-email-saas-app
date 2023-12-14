@@ -7,9 +7,9 @@ defineProps<{
 
 const emit = defineEmits(['update:modelValue']);
 
-const filters = ['all', ...emailStatusValues];
+const filters = ['all emails', ...emailStatusValues];
 
-const activeFilterArr = ref<string[]>(['all']);
+const activeFilterArr = ref<string[]>(['all emails']);
 
 const activeFilter = computed({
   get() {
@@ -42,12 +42,20 @@ watch(activeFilterArr, (value) => {
       >
         <v-button
           :text="filter"
+          class="!font-medium"
           color="light"
           size="xs"
           variant="text"
           :active="isSelected"
           @click="select"
-        />
+        >
+          <template #prepend>
+            <span
+              v-if="isSelected"
+              class="-ml-1 h-2 w-2 rounded-full bg-gray-500"
+            />
+          </template>
+        </v-button>
       </v-item>
     </v-item-group>
 

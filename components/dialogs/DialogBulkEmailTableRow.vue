@@ -11,9 +11,11 @@ const emit = defineEmits(['close']);
   <v-dialog class="max-w-[500px]">
     <div class="mx-auto w-full divide-y rounded-lg bg-white shadow-xl">
       <!-- email -->
-      <div class="flex items-center px-8 py-4">
+      <div class="flex items-center p-4">
         <v-avatar icon="i-heroicons-solid-at-symbol" />
-        <v-heading-2 class="ml-3 truncate">{{ email?.email }}</v-heading-2>
+        <v-heading-4 class="ml-3 truncate text-[#101828]">{{
+          email?.email
+        }}</v-heading-4>
         <div class="flex-1" />
         <v-button
           icon="i-heroicons-x-mark"
@@ -192,6 +194,10 @@ const emit = defineEmits(['close']);
 
 <style scoped>
 .row {
-  @apply flex items-center whitespace-nowrap px-6 py-4;
+  @apply flex items-center whitespace-nowrap px-6 py-3;
+}
+
+.row .v-icon {
+  @apply text-gray-400;
 }
 </style>

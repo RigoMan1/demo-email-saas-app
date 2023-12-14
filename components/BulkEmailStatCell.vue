@@ -24,14 +24,18 @@ const { colorClasses } = useColor(props);
 <template>
   <div
     :class="colorClasses"
-    class="relative rounded-lg border p-4"
+    class="relative h-16 rounded-lg border px-5 py-2"
   >
     <span class="chart-stat__badge absolute -left-1.5 h-3 w-3 rounded-full" />
-    <v-heading-2>
+    <div class="text-xl font-bold text-[#101828]">
       {{ value }}
-    </v-heading-2>
+    </div>
 
-    <v-text class="mt-2 truncate">{{ label }}</v-text>
+    <v-text
+      class="truncate"
+      variant="body-2"
+      >{{ label }}</v-text
+    >
   </div>
 </template>
 
@@ -51,8 +55,8 @@ const { colorClasses } = useColor(props);
 }
 
 .chart-stat--color-warn {
-  border-color: theme('colors.yellow.600');
-  --chart-stat-color: theme('colors.yellow.600');
+  border-color: theme('colors.yellow.500');
+  --chart-stat-color: theme('colors.yellow.500');
 }
 
 .chart-stat--color-error {

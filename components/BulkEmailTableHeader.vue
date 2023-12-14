@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { string, object } from 'yup';
 
-const { dialogs, openDialog, closeDialog } = useDialogManager({
+  const { dialogs, openDialog, closeDialog } = useDialogManager({
   export: false,
   recentExports: false,
   deleteListConfirm: false,
@@ -23,19 +23,6 @@ const listNameSchema = object({
       }"
       class="flex items-center space-x-4"
     >
-      <v-progress-circular
-        color="primary"
-        model-value="50"
-        scale="56"
-        thickness="4"
-      >
-        <v-text
-          class="font-bold text-primary-600"
-          variant="subtitle-1"
-        >
-          50%
-        </v-text>
-      </v-progress-circular>
       <div>
         <div class="flex flex-1 items-center">
           <v-heading-2>List name</v-heading-2>
@@ -77,7 +64,7 @@ const listNameSchema = object({
           </vee-form>
         </div>
 
-        <v-text>Uploaded 9/20/23 at 5:45 pm</v-text>
+        <v-text variant="body-2">Uploaded 9/20/23 at 5:45 pm</v-text>
       </div>
     </v-cell>
     <v-cell
@@ -125,7 +112,7 @@ const listNameSchema = object({
           title="Delete list"
           text="Are you sure you want to delete this list?"
           secondary-action-text="Cancel"
-          primary-action-text="Confirm"
+          primary-action-text="Delete"
           primary-action-color="error"
           @click:primary-action="openDialog('deleteListSuccess')"
           @click:secondary-action="closeDialog('deleteListConfirm')"

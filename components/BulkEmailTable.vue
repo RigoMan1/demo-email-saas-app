@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { EmailSchema } from '@/stores/useBulkEmailStore';
+import type { EmailSchema, EmailReason } from '@/stores/useBulkEmailStore';
 import { emailStatusColors } from '@/stores/useBulkEmailStore';
 import { Ripple as vRipple } from '@/modules/sui/runtime/directives/ripple';
 
@@ -13,9 +13,9 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
 
 const tableHeaders = ['email', '', 'reason', 'score', 'status'];
 
-const activeFilter = ref('all');
+const activeFilter = ref('all emails');
 const filteredEmails = computed(() => {
-  if (activeFilter.value === 'all') {
+  if (activeFilter.value === 'all emails') {
     return props.emails;
   } else {
     return props.emails.filter((email) => email.status === activeFilter.value);
@@ -27,6 +27,14 @@ const iconMap: Record<string, string> = {
   role: 'i-heroicons-solid-user-circle',
   disposable: 'i-heroicons-solid-trash',
   accept_all: 'i-heroicons-solid-arrow-down-tray',
+};
+
+const reasonLabelsMap: Record<EmailReason, string> = {
+  accepted_domain: 'Accepted Domain',
+  accepted_email: 'Accepted Email',
+  low_quality: 'Low Quality',
+  rejected_domain: 'Rejected Domain',
+  rejected_email: 'Rejected Email',
 };
 
 const activeRow = ref<EmailSchema>();
@@ -44,17 +52,12 @@ function clearActiveRow() {
 
 <template>
   <div>
-    <bulk-email-stat-grid />
+    <bulk-email-stats />
 
-    <bulk-email-stat-bar
-      class="mt-8"
-      :percent-values="[25, 25, 20, 20, 10]"
-    />
-
-    <v-divider class="my-8 sm:my-16" />
+    <v-divider class="mb-6 mt-8 sm:mb-8 sm:mt-12" />
 
     <div class="flex items-center">
-      <v-heading-3>Emails</v-heading-3>
+      <v-heading-2>Emails</v-heading-2>
       <div class="flex-1" />
 
       <bulk-email-table-filter
@@ -72,28 +75,18 @@ function clearActiveRow() {
       "
     />
 
-    <table class="mt-10 block min-w-full overflow-scroll">
-      <thead class="bg-gray-100">
-        <tr>
-          <th
-            v-for="header in tableHeaders"
-            :key="header"
-            scope="col"
-            class="w-1/6 px-6 py-2 text-left text-xs font-medium uppercase tracking-wider text-gray-500 first:w-1/2 first:rounded-l-full last:rounded-r-full"
-          >
-            {{ header }}
-          </th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-gray-200 bg-white">
+    <table class="mt-8 block min-w-full">
+      <table-head :headers="tableHeaders" />
+
+      <tbody class="mt-1 divide-y divide-gray-200 bg-white">
         <tr
           v-for="(item, index) in filteredEmails"
           :key="index"
           v-ripple
-          class="cursor-pointer hover:bg-gray-100"
+          class="w-full cursor-pointer hover:bg-gray-100"
           @click="handleRowClick(item)"
         >
-          <td class="whitespace-nowrap px-6 py-4">
+          <td class="whitespace-nowrap px-[33px] py-4">
             <v-text>{{ item.email }}</v-text>
           </td>
 
@@ -105,7 +98,7 @@ function clearActiveRow() {
             >
               <v-icon
                 v-if="reason"
-                class="text-gray-400"
+                class="text-gray-300"
                 :name="iconMap[reason]"
               />
 
@@ -164,16 +157,16 @@ function clearActiveRow() {
             </div>
           </td>
 
-          <td class="whitespace-nowrap px-6 py-4">
+          <td class="whitespace-nowrap px-[33px] py-4">
             <v-chip
               class="!capitalize"
               color="light"
               label
             >
-              {{ item.reason }}
+              {{ reasonLabelsMap[item.reason] }}
             </v-chip>
           </td>
-          <td class="whitespace-nowrap px-6 py-4">
+          <td class="whitespace-nowrap px-[33px] py-4">
             <v-chip
               :color="emailStatusColors[item.status]"
               scale="2rem"
@@ -181,7 +174,7 @@ function clearActiveRow() {
               {{ item.score }}
             </v-chip>
           </td>
-          <td class="whitespace-nowrap px-6 py-4">
+          <td class="whitespace-nowrap px-[33px] py-4">
             <v-chip :color="emailStatusColors[item.status]">
               {{ item.status }}
               <template #tooltip>

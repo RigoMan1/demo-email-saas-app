@@ -71,9 +71,12 @@ const dialog = computed({
         />
       </VAvatar>
 
-      <v-heading-3 class="mt-4">{{ title }}</v-heading-3>
+      <v-heading-3 class="mt-5">{{ title }}</v-heading-3>
       <v-text class="mt-2">{{ text }}</v-text>
-      <slot />
+
+      <div class="mt-8">
+        <slot />
+      </div>
 
       <div class="mt-8 flex space-x-3">
         <slot name="actions">

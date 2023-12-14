@@ -62,5 +62,5 @@
 }
 
 .container {
-  @apply px-[20px] lg:px-[32px] xl:px-8;
+  @apply px-[20px] lg:px-[32px] xl:px-12;
 }

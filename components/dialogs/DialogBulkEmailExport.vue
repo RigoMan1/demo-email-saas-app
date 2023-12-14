@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { emailStatusColors, emailStatusValues } from '@/stores/useBulkEmailStore';
+import {
+  emailStatusColors,
+  emailStatusValues,
+} from '@/stores/useBulkEmailStore';
 
 const emit = defineEmits(['close', 'update:modelValue']);
 
@@ -30,7 +33,7 @@ const options = [
 
 <template>
   <v-dialog class="max-w-[50.5rem]">
-    <div class="mx-auto w-full space-y-8 rounded-lg bg-white p-8 shadow-xl">
+    <div class="mx-auto w-full space-y-10 rounded-lg bg-white p-8 shadow-xl">
       <!-- header -->
       <div class="flex items-center">
         <v-heading-2>Select the emails you would like to download</v-heading-2>
@@ -58,9 +61,9 @@ const options = [
                   base: 12,
                   sm: 6,
                 }"
-                class="relative flex h-[7.5rem] cursor-pointer space-x-4 rounded-lg border p-4 hover:bg-gray-100"
+                class="relative flex h-[7.5rem] cursor-pointer rounded-lg border p-4 hover:bg-gray-100"
                 :class="{
-                  'border-primary-600 bg-[#F8F6FD]': isSelected,
+                  'border-2 border-primary-600 bg-[#F8F6FD]': isSelected,
                 }"
                 @click="select"
               >
@@ -69,9 +72,12 @@ const options = [
                   :color="isSelected ? 'primary' : 'light'"
                   variant="tonal"
                 />
-                <div>
-                  <v-text variant="subtitle-1">{{ option.title }}</v-text>
-                  <v-text>{{ option.description }}</v-text>
+
+                <div class="ml-3">
+                  <v-heading-4 class="text-[#101828]">
+                    {{ option.title }}
+                  </v-heading-4>
+                  <v-text class="mt-2">{{ option.description }}</v-text>
                 </div>
 
                 <v-icon

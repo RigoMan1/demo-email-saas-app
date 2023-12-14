@@ -57,7 +57,7 @@ const hasPrepend = computed(() => !!(props.prependIcon || slots.prepend));
 const hasAppend = computed(() => !!(props.appendIcon || slots.append));
 const hasIcon = computed(() => !!(props.icon && props.icon !== true));
 const isLoadingWithText = computed(() => {
-  return !!props.loading && !!props.loadingText;
+  return (!!props.loading && !!props.loadingText) || slots.loadingText;
 });
 </script>
 
@@ -105,7 +105,7 @@ const isLoadingWithText = computed(() => {
     >
       <slot
         v-if="isLoadingWithText && props.loading && !props.icon"
-        name="loading"
+        name="loadingText"
       >
         {{ props.loadingText }}
       </slot>
