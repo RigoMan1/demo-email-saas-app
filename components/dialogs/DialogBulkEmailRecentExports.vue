@@ -1,7 +1,29 @@
 <script setup lang="ts">
 const emit = defineEmits(['close', 'newExport']);
 
-const tableHeaders = ['export type', 'created at', 'size', 'status'];
+// const tableHeaders = ['export type', 'created at', 'size', 'status'];
+const tableHeaders = [
+  {
+    label: 'Export Type',
+    key: 'exportType',
+    width: '40%',
+  },
+  {
+    label: 'Created At',
+    key: 'createdAt',
+    width: '40%',
+  },
+  {
+    label: 'Size',
+    key: 'size',
+    width: '40%',
+  },
+  {
+    label: 'Status',
+    key: 'status',
+    width: '0%',
+  },
+];
 
 const recentExports = [
   {
@@ -40,7 +62,7 @@ const recentExports = [
 <template>
   <v-dialog class="max-w-[50.5rem]">
     <div
-      class="mx-auto w-full space-y-8 rounded-lg bg-white p-4 shadow-xl sm:space-y-4"
+      class="mx-auto w-full space-y-8 rounded-lg bg-white px-8 py-4 shadow-xl sm:space-y-4"
     >
       <!-- header -->
       <div class="flex flex-wrap items-center justify-between">
@@ -71,16 +93,17 @@ const recentExports = [
           <tr
             v-for="(item, index) in recentExports"
             :key="index"
+            class="h-14"
           >
-            <td class="h-14 whitespace-nowrap px-2">
+            <td class="whitespace-nowrap px-3">
               <v-heading-4 tag="span">{{ item.exportType }}</v-heading-4>
               <v-icon
                 name="i-heroicons-solid-information-circle"
-                class="ml-2 text-gray-400"
+                class="ml-2 text-gray-300"
               />
             </td>
 
-            <td class="h-14 whitespace-nowrap px-6">
+            <td class="whitespace-nowrap px-3">
               <v-text
                 variant="body-2"
                 tag="span"
@@ -89,7 +112,8 @@ const recentExports = [
                 {{ item.createdAt }}
               </v-text>
             </td>
-            <td class="h-14 whitespace-nowrap px-6">
+
+            <td class="whitespace-nowrap px-3">
               <v-text
                 variant="body-2"
                 tag="span"
@@ -97,7 +121,8 @@ const recentExports = [
                 {{ item.size }}
               </v-text>
             </td>
-            <td class="h-14 whitespace-nowrap px-2 text-right">
+
+            <td class="whitespace-nowrap px-3 text-right">
               <v-chip
                 v-if="item.status === 'expired'"
                 text="expired"
@@ -109,7 +134,6 @@ const recentExports = [
                 prepend-icon="i-heroicons-solid-arrow-down-tray"
                 text="Download"
                 variant="text"
-                size="sm"
               >
                 <template
                   v-if="item.status === 'exporting'"
@@ -144,7 +168,7 @@ const recentExports = [
 </template>
 
 <style scoped>
-.row {
-  @apply flex items-center whitespace-nowrap px-6 py-4;
+td {
+  /* border: 1px solid red; */
 }
 </style>

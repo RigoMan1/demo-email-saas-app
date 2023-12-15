@@ -103,7 +103,7 @@
 .v-button--icon {
   min-width: var(--v-button-size) !important;
   height: var(--v-button-size) !important;
- }
+}
 
 .v-button.v-button--icon.v-button--size-xs {
   --v-button-size: 2rem;

@@ -32,7 +32,7 @@ watch(activeFilterArr, (value) => {
   <div>
     <v-item-group
       v-model="activeFilter"
-      class="hidden space-x-2 sm:block"
+      class="hidden space-x-3 sm:block"
     >
       <v-item
         v-for="filter in filters"

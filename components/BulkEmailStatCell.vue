@@ -26,7 +26,7 @@ const { colorClasses } = useColor(props);
     :class="colorClasses"
     class="relative h-16 rounded-lg border px-5 py-2"
   >
-    <span class="chart-stat__badge absolute -left-1.5 h-3 w-3 rounded-full" />
+    <span class="chart-stat__badge absolute -left-1.5 top-4 h-2.5 w-2.5 rounded-full" />
     <div class="text-xl font-bold text-[#101828]">
       {{ value }}
     </div>

@@ -60,6 +60,10 @@ const showSkeleton = computed(() => {
       <template v-else-if="selectedList[0].status === 'verified'">
         <bulk-email-table-header />
 
+        <bulk-email-stats bd />
+
+        <v-divider class="mb-6 mt-8 sm:mb-8 sm:mt-12" />
+
         <bulk-email-table :emails="selectedList[0].data" />
       </template>
 

@@ -2,7 +2,7 @@
 
 <template>
   <v-app>
-    <EmailVerifyBanner />
+    <!-- <EmailVerifyBanner /> -->
     <AppBar />
     <v-main>
       <slot />

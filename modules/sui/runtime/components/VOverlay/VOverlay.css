@@ -1,6 +1,7 @@
 :root {
   --v-overlay-scrim-color: var(--v-scrim-color);
-  --v-overlay-scrim-opacity: 0.32;
+  /* --v-overlay-scrim-opacity: 0.32; */
+  --v-overlay-scrim-opacity: 0.7;
   --v-overlay-scrim-blur: 8px;
 }
 

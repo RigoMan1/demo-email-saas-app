@@ -3,7 +3,7 @@
 }
 
 .v-chip {
-  @apply justify-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold capitalize tracking-wide text-slate-900;
+  @apply justify-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium capitalize  text-slate-900;
 }
 
 .v-tooltip__content {
@@ -66,9 +66,9 @@
 
 /* sizes */
 .v-chip--size-sm {
-  @apply px-2 py-0.5 text-xs;
+  @apply px-2 py-0.5 text-sm;
 }
 
 .v-chip--size-base {
-  @apply h-[26px] px-2.5 text-xs;
+  @apply h-[26px] px-2.5 text-sm;
 }

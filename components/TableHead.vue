@@ -1,7 +1,13 @@
 <script setup lang="ts">
+interface TableHeader {
+  label: string;
+  key: string;
+  width: string;
+}
+
 defineProps({
   headers: {
-    type: Array as PropType<string[]>,
+    type: Array as PropType<TableHeader[]>,
     required: true,
   },
 });
@@ -12,11 +18,12 @@ defineProps({
     <tr>
       <th
         v-for="header in headers"
-        :key="header"
+        :key="header.key"
         scope="col"
-        class="w-1/6 px-6 text-left text-xs font-medium uppercase tracking-wider text-gray-500 first:w-1/2 first:rounded-l-full last:rounded-r-full last:text-right"
+        class="px-3.5 text-left text-xs font-medium uppercase tracking-wider text-gray-600 first:rounded-l-full last:rounded-r-full last:text-right"
+        :style="{ width: header.width }"
       >
-        {{ header }}
+        {{ header.label }}
       </th>
     </tr>
   </thead>

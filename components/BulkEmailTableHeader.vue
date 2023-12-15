@@ -72,7 +72,7 @@ const listNameSchema = object({
         base: 12,
         sm: 4,
       }"
-      class="flex items-center space-x-2 sm:justify-end"
+      class="flex items-center space-x-3 sm:justify-end"
     >
       <dialog-bulk-email-recent-exports
         v-model="dialogs.recentExports"
@@ -84,6 +84,15 @@ const listNameSchema = object({
         v-model="dialogs.export"
         @close="closeDialog('export')"
       />
+
+      
+      <!-- <v-button
+        text="Export"
+        size="sm"
+        color="light"
+        variant="outlined"
+      /> -->
+
 
       <v-button
         text="Export"

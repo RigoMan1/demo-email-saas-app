@@ -62,6 +62,7 @@ watch(selectedList, (newVal) => {
         <v-button
           prepend-icon="i-heroicons-plus"
           text="New List"
+          size="sm"
           @click="
             openDialog('uploadList');
             drawer = false;

@@ -4,7 +4,7 @@ import { emailStatusValues } from '@/stores/useBulkEmailStore';
 </script>
 
 <template>
-  <v-grid class="mt-8">
+  <v-grid class="mt-6">
     <v-cell
       :span-x="{
         base: 4,
@@ -47,5 +47,3 @@ import { emailStatusValues } from '@/stores/useBulkEmailStore';
     </v-cell>
   </v-grid>
 </template>
-
-<style></style>

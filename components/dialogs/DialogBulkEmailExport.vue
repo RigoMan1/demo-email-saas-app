@@ -32,8 +32,10 @@ const options = [
 </script>
 
 <template>
-  <v-dialog class="max-w-[50.5rem]">
-    <div class="mx-auto w-full space-y-10 rounded-lg bg-white p-8 shadow-xl">
+  <v-dialog class="max-w-[50.75rem]">
+    <div
+      class="mx-auto w-full space-y-10 rounded-lg bg-white px-8 pt-4 p-10 shadow-xl"
+    >
       <!-- header -->
       <div class="flex items-center">
         <v-heading-2>Select the emails you would like to download</v-heading-2>
@@ -63,7 +65,8 @@ const options = [
                 }"
                 class="relative flex h-[7.5rem] cursor-pointer rounded-lg border p-4 hover:bg-gray-100"
                 :class="{
-                  'border-2 border-primary-600 bg-[#F8F6FD]': isSelected,
+                  'border-2 border-primary-600 bg-primary-600 bg-opacity-5':
+                    isSelected,
                 }"
                 @click="select"
               >
@@ -71,13 +74,16 @@ const options = [
                   :icon="option.icon"
                   :color="isSelected ? 'primary' : 'light'"
                   variant="tonal"
+                  class="-mt-1.5"
                 />
 
                 <div class="ml-3">
                   <v-heading-4 class="text-[#101828]">
                     {{ option.title }}
                   </v-heading-4>
-                  <v-text class="mt-2">{{ option.description }}</v-text>
+                  <v-text class="mt-2 !leading-normal">{{
+                    option.description
+                  }}</v-text>
                 </div>
 
                 <v-icon
@@ -97,21 +103,25 @@ const options = [
           <v-cell
             :span-x="{
               base: 12,
-              sm: 6,
+              sm: 7,
             }"
           >
             <div class="flex">
-              <v-text class="w-20">Total:</v-text>
+              <v-text
+                variant="subtitle-1"
+                class="w-20"
+                >Total:</v-text
+              >
               <v-text class="ml-6">
                 <span class="font-bold">1,000</span>
                 emails
               </v-text>
             </div>
-            <div class="mt-4 flex">
-              <v-text>Includes:</v-text>
+            <div class="mt-2 flex">
+              <v-text variant="subtitle-1">Includes:</v-text>
               <div class="ml-6 flex flex-wrap gap-2">
                 <v-chip
-                  v-for="status in emailStatusValues"
+                  v-for="status in emailStatusValues.toSpliced(0,1)"
                   :key="status"
                   :text="status"
                   :color="emailStatusColors[status]"
@@ -128,9 +138,9 @@ const options = [
           <v-cell
             :span-x="{
               base: 12,
-              sm: 6,
+              sm: 5,
             }"
-            class="flex h-full items-end space-x-4"
+            class="flex h-full items-end space-x-3"
           >
             <v-button
               text="Cancel"

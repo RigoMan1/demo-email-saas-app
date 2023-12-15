@@ -11,7 +11,33 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
   emailData: false,
 });
 
-const tableHeaders = ['email', '', 'reason', 'score', 'status'];
+const tableHeaders = [
+  {
+    label: 'Email',
+    key: 'email',
+    width: '60%',
+  },
+  {
+    label: '',
+    key: 'icon',
+    width: '20%',
+  },
+  {
+    label: 'Reason',
+    key: 'reason',
+    width: '10%',
+  },
+  {
+    label: 'Score',
+    key: 'score',
+    width: '0%',
+  },
+  {
+    label: 'Status',
+    key: 'status',
+    width: '10%',
+  },
+];
 
 const activeFilter = ref('all emails');
 const filteredEmails = computed(() => {
@@ -52,9 +78,14 @@ function clearActiveRow() {
 
 <template>
   <div>
-    <bulk-email-stats />
-
-    <v-divider class="mb-6 mt-8 sm:mb-8 sm:mt-12" />
+    <dialog-bulk-email-table-row
+      v-model="dialogs.emailData"
+      :email="activeRow || ({} as EmailSchema)"
+      @close="
+        closeDialog('emailData');
+        clearActiveRow();
+      "
+    />
 
     <div class="flex items-center">
       <v-heading-2>Emails</v-heading-2>
@@ -66,16 +97,7 @@ function clearActiveRow() {
       />
     </div>
 
-    <dialog-bulk-email-table-row
-      v-model="dialogs.emailData"
-      :email="activeRow || ({} as EmailSchema)"
-      @close="
-        closeDialog('emailData');
-        clearActiveRow();
-      "
-    />
-
-    <table class="mt-8 block min-w-full">
+    <table class="mt-8 min-w-full">
       <table-head :headers="tableHeaders" />
 
       <tbody class="mt-1 divide-y divide-gray-200 bg-white">
@@ -83,14 +105,14 @@ function clearActiveRow() {
           v-for="(item, index) in filteredEmails"
           :key="index"
           v-ripple
-          class="w-full cursor-pointer hover:bg-gray-100"
+          class="h-14 w-full cursor-pointer hover:bg-gray-100"
           @click="handleRowClick(item)"
         >
-          <td class="whitespace-nowrap px-[33px] py-4">
+          <td>
             <v-text>{{ item.email }}</v-text>
           </td>
 
-          <td class="space-x-4 whitespace-nowrap py-4 text-right">
+          <td class="space-x-3 whitespace-nowrap text-right">
             <div
               v-for="reason in ['free', 'role', 'disposable', 'accept_all']"
               :key="reason"
@@ -157,24 +179,25 @@ function clearActiveRow() {
             </div>
           </td>
 
-          <td class="whitespace-nowrap px-[33px] py-4">
+          <td>
             <v-chip
-              class="!capitalize"
+              class="ml-3 !capitalize"
               color="light"
               label
             >
               {{ reasonLabelsMap[item.reason] }}
             </v-chip>
           </td>
-          <td class="whitespace-nowrap px-[33px] py-4">
+          <td class="text-center">
             <v-chip
               :color="emailStatusColors[item.status]"
               scale="2rem"
+              class="!text-sm !font-semibold"
             >
               {{ item.score }}
             </v-chip>
           </td>
-          <td class="whitespace-nowrap px-[33px] py-4">
+          <td>
             <v-chip :color="emailStatusColors[item.status]">
               {{ item.status }}
               <template #tooltip>
@@ -216,3 +239,9 @@ function clearActiveRow() {
     </table>
   </div>
 </template>
+
+<style>
+td {
+  /* border: 1px solid red; */
+}
+</style>
