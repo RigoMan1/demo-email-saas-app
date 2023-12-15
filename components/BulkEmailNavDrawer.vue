@@ -50,10 +50,13 @@ watch(selectedList, (newVal) => {
   >
     <div class="flex h-full flex-col text-[#9C99A4]">
       <!-- header -->
-      <div class="flex items-center justify-between p-6">
-        <div>
-          <v-heading-3 class="text-white">Bulk Checker</v-heading-3>
-          <v-text>
+      <div class="flex items-center justify-between px-[30px] py-8">
+        <div class="w-full">
+          <v-heading-2 class="text-[#D7D5DE]">Bulk Checker</v-heading-2>
+          <v-text
+            class="mt-1"
+            variant="body-2"
+          >
             {{ state.uploadedLists.length }}
             lists
           </v-text>
@@ -70,7 +73,7 @@ watch(selectedList, (newVal) => {
         />
       </div>
 
-      <v-divider class="-mx-8 !border-[#39363F]" />
+      <v-divider class="-mx-8 !border-[#3D3A43]" />
       <!-- main -->
       <v-list
         v-model:selected="selectedList"
@@ -78,31 +81,57 @@ watch(selectedList, (newVal) => {
       >
         <v-list-item
           v-for="list in state.uploadedLists"
+          v-slot="{ isActive }"
           :key="list.name"
-          class="px-4 py-3 font-medium"
+          class="px-8 py-4 font-medium"
           active-class="bg-[#252329]"
           :value="list"
         >
           <div class="flex">
-            <v-avatar color="dark" />
-            <div class="ml-3 flex-1">
+            <v-avatar
+              v-if="list.status === 'verified'"
+              :color="null"
+              :class="{
+                'bg-[#3B354D] !text-primary-500': !isActive,
+                'bg-primary-600': isActive,
+              }"
+              icon="i-heroicons-envelope"
+            />
+            <v-progress-circular
+              v-else
+              :color="null"
+              style="--vpc-fill-color: #8a6be0; --vpc-track-color: #3b354d"
+              model-value="50"
+              size="xl"
+              class="text-primary-500"
+              thickness="2"
+            >
+              <span class="text-xs">50</span>
+              <span class="text-[8px]">%</span>
+            </v-progress-circular>
+            <div class="ml-3 flex-1 leading-none">
               <v-text
-                class="text-white"
-                variant="subtitle-1"
+                class="text-[#D7D5DE]"
+                variant="body-2"
               >
                 {{ list.name }}
               </v-text>
-              <v-text>0 MB</v-text>
+              <span class="text-[13px] text-[#9C99A4]">n/a emails</span>
             </div>
 
             <div
               v-if="list.status === 'verified'"
-              class="w-32"
+              class="flex w-40 flex-col justify-center space-y-2"
             >
-              <v-text>93% Deliverable</v-text>
+              <v-text
+                class="text-right"
+                variant="subtitle-2"
+              >
+                93% Deliverable
+              </v-text>
               <v-progress-linear
                 class="!relative !bottom-0 inline-flex"
-                model-value="50"
+                model-value="93"
                 color="primary"
                 rounded
               />
@@ -125,10 +154,20 @@ watch(selectedList, (newVal) => {
                 indeterminate
                 size="sm"
               />
-              <v-text v-if="list.status === 'processing'">
+              <v-text
+                v-if="list.status === 'processing'"
+                variant="body-2"
+                tag="span"
+              >
                 Processing...
               </v-text>
-              <v-text v-if="list.status === 'uploading'"> Uploading... </v-text>
+              <v-text
+                v-if="list.status === 'uploading'"
+                variant="body-2"
+                tag="span"
+              >
+                Uploading...
+              </v-text>
             </div>
           </div>
         </v-list-item>

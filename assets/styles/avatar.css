@@ -34,7 +34,7 @@
 }
 
 .v-avatar--variant-tonal {
-  @apply bg-opacity-20
+  @apply bg-opacity-20;
 }
 
 .v-avatar.v-avatar--size-xs {

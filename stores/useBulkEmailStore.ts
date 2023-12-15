@@ -269,6 +269,12 @@ export const useBulkEmailStore = defineStore('bulkEmail', () => {
   const state = reactive<State>({
     uploadedLists: [
       {
+        id: 4,
+        name: 'My email list.csv',
+        status: 'verified',
+        data: sampleData,
+      },
+      {
         id: 1,
         name: 'Uploading List',
         status: 'uploading',
@@ -285,12 +291,6 @@ export const useBulkEmailStore = defineStore('bulkEmail', () => {
         name: 'Unverified List',
         status: 'unverified',
         data: [],
-      },
-      {
-        id: 4,
-        name: 'Verified List',
-        status: 'verified',
-        data: sampleData,
       },
     ],
     filesToUpload: [],
