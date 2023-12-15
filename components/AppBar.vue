@@ -14,12 +14,11 @@ const { dialogs, openDialog } = useDialogManager({
         purple
       />
 
-      <div class="ml-20 hidden space-x-2 lg:flex">
+      <div class="ml-16 hidden space-x-2 lg:flex">
         <v-button
-          size="sm"
           variant="text"
           color="white"
-          class="!rounded-full hover:bg-[#8a6be01a]"
+          class="!rounded-full hover:bg-primary-500"
           active-class="active-appbar-link"
           to="/"
         >
@@ -35,10 +34,9 @@ const { dialogs, openDialog } = useDialogManager({
         </v-button>
 
         <v-button
-          size="sm"
           variant="text"
           color="white"
-          class="!rounded-full hover:bg-[#8a6be01a]"
+          class="!rounded-full hover:bg-primary-500"
           active-class="active-appbar-link"
           to="/single"
         >
@@ -54,14 +52,13 @@ const { dialogs, openDialog } = useDialogManager({
         </v-button>
 
         <v-button
-          size="sm"
           variant="text"
           color="white"
-          class="!rounded-full hover:bg-[#8a6be01a]"
+          class="!rounded-full hover:bg-primary-500"
           active-class="active-appbar-link"
           to="/api"
         >
-          <span class="appbar-link__text"> Api </span>
+          <span class="appbar-link__text"> API </span>
           <template #prepend>
             <v-avatar
               size="xs"
@@ -76,15 +73,9 @@ const { dialogs, openDialog } = useDialogManager({
       <div class="flex-1" />
 
       <div class="hidden items-center sm:flex">
-        <div class="text-right">
-          <v-heading-2 class="text-[#D7D5DE]">0</v-heading-2>
-          <v-text
-            tag="div"
-            variant="body-2"
-            class="text-[#9C99A4]"
-          >
-            Credit Balance
-          </v-text>
+        <div class="text-right leading-none">
+          <v-heading-2 class="text-[#D7D5DE]">2,856</v-heading-2>
+          <span class="text-[13px] text-[#9C99A4]"> Credit Balance </span>
         </div>
 
         <hr class="mx-6 h-6 border border-[#393640]" />
@@ -96,11 +87,11 @@ const { dialogs, openDialog } = useDialogManager({
         >
           <template #prepend>
             <span
-              class="bg-brand-500 -ml-[18px] flex h-6 w-6 items-center justify-center rounded-full border-[3px] border-[#252329]"
+              class="bg-primary-500 -ml-[18px] flex h-6 w-6 items-center justify-center rounded-full border-[3px] border-[#252329]"
             >
               <v-icon
                 class="text-[#252329]"
-                size="xs"
+                scale="14px"
                 name="i-heroicons-solid-plus"
               />
             </span>

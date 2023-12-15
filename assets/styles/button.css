@@ -11,55 +11,6 @@
   );
 }
 
-@tailwind utilities;
-
-@layer utilities {
-  .bg-brand-700 {
-    --tw-bg-opacity: 1;
-    background-color: rgba(105, 65, 198, var(--tw-bg-opacity));
-  }
-
-  .border-brand-700 {
-    --tw-border-opacity: 1;
-    border-color: rgba(105, 65, 198, var(--tw-border-opacity));
-  }
-
-  .text-brand-700 {
-    --tw-text-opacity: 1;
-    color: rgba(105, 65, 198, var(--tw-text-opacity));
-  }
-
-  .bg-brand-600 {
-    --tw-bg-opacity: 1;
-    background-color: rgba(127, 86, 217, var(--tw-bg-opacity));
-  }
-
-  .border-brand-600 {
-    --tw-border-opacity: 1;
-    border-color: rgba(127, 86, 217, var(--tw-border-opacity));
-  }
-
-  .text-brand-600 {
-    --tw-text-opacity: 1;
-    color: rgba(127, 86, 217, var(--tw-text-opacity));
-  }
-
-  .bg-brand-500 {
-    --tw-bg-opacity: 1;
-    background-color: rgba(138, 107, 224, var(--tw-bg-opacity));
-  }
-
-  .border-brand-500 {
-    --tw-border-opacity: 1;
-    border-color: rgba(138, 107, 224, var(--tw-border-opacity));
-  }
-
-  .text-brand-500 {
-    --tw-text-opacity: 1;
-    color: rgba(138, 107, 224, var(--tw-text-opacity));
-  }
-}
-
 .v-button {
   @apply font-medium capitalize shadow-sm;
   transition-duration: 0.2s !important;
@@ -84,10 +35,10 @@
 }
 
 .v-button--variant-tonal {
-  --tw-bg-opacity: 0.1 !important;
+  --tw-bg-opacity: 0.21 !important;
 }
 .v-button--variant-tonal:hover {
-  --tw-bg-opacity: 0.15 !important;
+  --tw-bg-opacity: 0.26 !important;
 }
 
 .v-button--variant-text {
@@ -97,7 +48,7 @@
 }
 
 .v-button--variant-text:hover {
-  --tw-bg-opacity: 0.2 !important;
+  --tw-bg-opacity: 0.26 !important;
 }
 
 .v-button--variant-text.v-button--active {
@@ -132,8 +83,13 @@
 .v-button--color-primary {
   --vpc-fill-color: theme('colors.primary.600');
   --vpc-track-color: theme('colors.primary.100');
-  @apply bg-brand-600 border-brand-600 text-brand-700;
-  @apply hover:bg-brand-600 hover:border-brand-600;
+  @apply border-primary-600 bg-primary-600 text-primary-700;
+  @apply hover:border-primary-600 hover:bg-primary-600;
+}
+
+.v-button--color-primary.v-button--variant-tonal {
+  @apply border-primary-500 bg-primary-500 text-[#9E7CFC];
+  @apply hover:border-primary-500 hover:bg-primary-500;
 }
 
 .v-button--color-success {

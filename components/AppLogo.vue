@@ -23,7 +23,7 @@ defineProps({
         alt="ListCleanser Logo"
       />
       <div
-        class="text-xl font-semibold text-[#101828]"
+        class="text-xl font-medium text-[#101828]"
         :class="{ 'text-[#E7E4EE]': light }"
       >
         ListCleanser
