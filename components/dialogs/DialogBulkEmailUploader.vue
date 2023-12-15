@@ -51,16 +51,14 @@ function handleCancel() {
 
 <template>
   <v-dialog>
-    <div
-      class="mx-auto w-full max-w-[30rem] space-y-8 rounded-lg bg-white p-8 shadow-md"
-    >
+    <div class="mx-auto w-full max-w-[30rem] rounded-lg bg-white p-6 shadow-md">
       <div>
-        <v-heading-2>Upload your email list(s) to verify</v-heading-2>
+        <v-heading-3>Upload your email list(s) to verify</v-heading-3>
       </div>
 
-      <div>
+      <div class="mt-6">
         <div
-          class="mb-4 text-center"
+          class="text-center"
           @click="fileInput.click()"
         >
           <div
@@ -74,15 +72,19 @@ function handleCancel() {
             <v-avatar
               icon="i-heroicons-cloud-arrow-up"
               :color="isOverDropZone ? 'primary' : 'light'"
-              size="lg"
               variant="tonal"
+              style="--v-icon-size: var(--v-icon-size-lg)"
             />
 
-            <v-text class="mt-3">
+            <v-text
+              variant="body-2"
+              class="mt-3"
+            >
               <span class="font-bold text-primary-600">Click to upload</span>
               or drag and drop
             </v-text>
-            <v-text>CSV, XLS, XLSX, or TXT</v-text>
+
+            <span class="text-xs">CSV, XLS, XLSX, or TXT</span>
           </div>
         </div>
 
@@ -95,39 +97,43 @@ function handleCancel() {
           @change="handleFileInput"
         />
 
-        <div class="max-h-[20rem] overflow-y-auto">
+        <!-- email list cards -->
+        <div class="mt-4 max-h-[20rem] space-y-3 overflow-y-auto">
           <div
             v-for="(list, listIndex) in state.filesToUpload"
             :key="list.name"
-            class="mt-3 flex space-x-4 rounded-xl border p-4"
+            class="flex h-[72px] space-x-4 rounded-xl border py-4 pl-[14px] pr-2"
           >
             <v-avatar
-              icon="i-heroicons-table-cells"
+              icon="i-heroicons-solid-table-cells"
               variant="tonal"
+              size="xs"
             />
 
             <div class="flex-1">
               <v-text
                 class="!text-[#344054]"
-                variant="subtitle-1"
+                variant="subtitle-2"
               >
                 {{ list.name }}
               </v-text>
-              <v-text>{{ humanReadableFileSize(list.size) }}</v-text>
+              <v-text variant="body-2">{{
+                humanReadableFileSize(list.size)
+              }}</v-text>
             </div>
 
             <v-button
               icon="i-heroicons-trash"
               color="light"
               variant="text"
-              size="xl"
               class="-mt-2"
               @click="removeFilesFromUploadList(listIndex)"
             />
           </div>
         </div>
       </div>
-      <div class="flex space-x-4">
+
+      <div class="mt-8 flex space-x-4">
         <v-button
           text="Cancel"
           variant="outlined"

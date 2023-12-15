@@ -3,7 +3,7 @@
 }
 
 .v-avatar--color-primary {
-  @apply bg-primary-600 text-primary-600;
+  @apply bg-primary-400 text-primary-400;
 }
 
 .v-avatar--color-error {
@@ -15,10 +15,7 @@
 }
 
 .v-avatar--color-light {
-  @apply bg-gray-400 text-gray-600;
-}
-.v-avatar--color-light.v-avatar--variant-tonal {
-  @apply text-gray-400;
+  @apply bg-gray-300 text-gray-600;
 }
 
 .v-avatar--color-dark {
@@ -40,7 +37,7 @@
 .v-avatar.v-avatar--size-xs {
   --v-icon-size: var(--v-icon-size-sm);
   --v-avatar-size: 2rem;
-  --v-icon-size: 1.25rem;
+  --v-icon-size: 1rem;
 }
 
 .v-avatar.v-avatar--size-sm {
