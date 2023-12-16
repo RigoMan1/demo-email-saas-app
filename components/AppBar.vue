@@ -87,7 +87,7 @@ const { dialogs, openDialog } = useDialogManager({
         >
           <template #prepend>
             <span
-              class="bg-primary-500 -ml-[18px] flex h-6 w-6 items-center justify-center rounded-full border-[3px] border-[#252329]"
+              class="-ml-[18px] flex h-6 w-6 items-center justify-center rounded-full border-[3px] border-[#252329] bg-primary-500"
             >
               <v-icon
                 class="text-[#252329]"

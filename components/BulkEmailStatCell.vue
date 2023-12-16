@@ -11,6 +11,7 @@ const props = withDefaults(
     {
       label: string;
       value: number | string;
+      hideDot?: boolean;
     } & ColorProps
   >(),
   {
@@ -26,16 +27,20 @@ const { colorClasses } = useColor(props);
     :class="colorClasses"
     class="relative h-16 rounded-lg border px-5 py-2"
   >
-    <span class="chart-stat__badge absolute -left-1.5 top-4 h-2.5 w-2.5 rounded-full" />
+    <span
+      v-if="!hideDot"
+      class="chart-stat__badge absolute -left-1.5 top-4 h-2.5 w-2.5 rounded-full"
+    />
     <div class="text-xl font-bold text-[#101828]">
       {{ value }}
     </div>
 
     <v-text
-      class="truncate"
+      class="truncate capitalize"
       variant="body-2"
-      >{{ label }}</v-text
     >
+      {{ label }}
+    </v-text>
   </div>
 </template>
 

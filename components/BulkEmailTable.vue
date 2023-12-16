@@ -239,9 +239,3 @@ function clearActiveRow() {
     </table>
   </div>
 </template>
-
-<style>
-td {
-  /* border: 1px solid red; */
-}
-</style>

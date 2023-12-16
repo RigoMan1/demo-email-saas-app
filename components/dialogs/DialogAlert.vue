@@ -54,7 +54,7 @@ const dialog = computed({
   <v-dialog
     v-model="dialog"
     persistent
-    class="max-w-[460px]"
+    class="max-w-[440px]"
   >
     <div
       class="mx-auto w-full rounded-lg bg-white px-4 py-6 text-center shadow-xl sm:px-6"
@@ -72,7 +72,7 @@ const dialog = computed({
       </VAvatar>
 
       <v-heading-3 class="mt-5">{{ title }}</v-heading-3>
-      <v-text class="mt-2">{{ text }}</v-text>
+      <v-text variant="body-2" class="mt-2">{{ text }}</v-text>
 
       <div class="mt-8">
         <slot />

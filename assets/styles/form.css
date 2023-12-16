@@ -1,6 +1,6 @@
 /* V-INPUT */
 .v-label {
-  @apply text-base font-medium leading-normal text-gray-700;
+  @apply text-sm font-medium leading-normal text-gray-700;
 }
 
 .v-input--error {

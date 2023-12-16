@@ -86,7 +86,7 @@ const recentExports = [
       </div>
       <!-- main -->
 
-      <table class="block h-full max-h-[20rem] min-w-full overflow-auto">
+      <table class="max-h-[20rem]">
         <table-head :headers="tableHeaders" />
 
         <tbody class="divide-y divide-gray-200 bg-white">

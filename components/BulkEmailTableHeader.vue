@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { string, object } from 'yup';
 
-  const { dialogs, openDialog, closeDialog } = useDialogManager({
+const { dialogs, openDialog, closeDialog } = useDialogManager({
   export: false,
   recentExports: false,
   deleteListConfirm: false,
@@ -84,15 +84,6 @@ const listNameSchema = object({
         v-model="dialogs.export"
         @close="closeDialog('export')"
       />
-
-      
-      <!-- <v-button
-        text="Export"
-        size="sm"
-        color="light"
-        variant="outlined"
-      /> -->
-
 
       <v-button
         text="Export"

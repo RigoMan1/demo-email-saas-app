@@ -107,7 +107,8 @@ function handleCancel() {
             <v-avatar
               icon="i-heroicons-solid-table-cells"
               variant="tonal"
-              size="xs"
+              scale="32px"
+              style="--v-icon-size: 1rem"
             />
 
             <div class="flex-1">
