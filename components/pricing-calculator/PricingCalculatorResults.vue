@@ -15,117 +15,118 @@ function handleNext() {
 </script>
 
 <template>
-  <div class="flex h-full flex-col items-center justify-center">
+  <div class="mt-16 h-full px-14">
     <div class="flex items-center space-x-4">
-      <v-text
+      <v-heading-2
         tag="label"
         for="pricingSwitch"
         class="whitespace-nowrap font-normal text-[#101828]"
-        variant="subtitle-1"
         :class="{ 'opacity-50': monthly }"
       >
         <span class="hidden sm:inline-block">Pay-as-you-go</span>
         <span class="inline-block sm:hidden">One-time</span>
-      </v-text>
+      </v-heading-2>
       <v-switch
         id="pricingSwitch"
         v-model="monthly"
+        class="v-switch--variant-outlined"
       />
-      <v-text
+      <v-heading-2
         tag="label"
         for="pricingSwitch"
         class="text-[#101828]"
-        variant="subtitle-1"
         :class="{
           'opacity-50': !monthly,
         }"
       >
         Subscribe
-      </v-text>
+      </v-heading-2>
     </div>
 
-    <div
-      v-if="maxAmountExceeded"
-      class="mb-2 mt-10 w-full rounded-xl border p-4 text-center"
-    >
-      <v-text variant="body-2">
-        <span class="whitespace-nowrap">Need more than 25M credits?</span>
-        <br />
-        <nuxt-link
-          class="mt-1 inline-block text-primary-600 underline"
-          to="/contact"
-        >
-          Contact us
-        </nuxt-link>
-      </v-text>
-    </div>
-
-    <template v-else>
-      <TransitionGroup
-        tag="div"
-        name="anim"
-        class="outer-container relative flex flex-col items-center justify-center"
+    <div class="mt-12">
+      <div
+        v-if="maxAmountExceeded"
+        class="w-full rounded-xl border p-4 text-center"
       >
-        <div
-          :key="1"
-          class="flex flex-col items-start"
-        >
-          <div class="payg-price relative flex items-center">
-            <span
-              class="animate overflow-hidden text-center font-bold text-[#101828]"
-              :class="{
-                'discount text-[1.50rem]': monthly,
-                'text-[2.5rem]': !monthly,
-              }"
-            >
-              ${{ baseTotal }}
-            </span>
-
-            <Transition name="anim-fir">
-              <v-chip
-                v-if="monthly"
-                class="bg-primary-500 text-primary-400 absolute ml-[125%] inline-block whitespace-nowrap rounded bg-opacity-25 px-2 !text-[.75rem] text-sm font-medium"
-                :text="`Save $${savings}`"
-                color="success"
-                label
-                size="sm"
-              />
-            </Transition>
-          </div>
-
-          <div
-            v-if="monthly"
-            class="monthly-price flex items-center space-x-2 leading-tight"
+        <v-text variant="body-2">
+          <span class="whitespace-nowrap">Need more than 25M credits?</span>
+          <br />
+          <nuxt-link
+            class="mt-1 inline-block text-primary-600 underline"
+            to="/contact"
           >
-            <span
-              class="relative select-none text-center font-bold text-[#101828]"
-            >
-              ${{ monthlyTotal }}
-            </span>
-            <v-text
-              tag="span"
-              class="ml-2 inline-block"
-            >
-              /month
-            </v-text>
-          </div>
-        </div>
-      </TransitionGroup>
-
-      <div class="text-center">
-        <v-divider
-          class="mx-auto mb-4 w-12"
-          thickness="3"
-        />
-
-        <div class="text-2xl font-semibold">${{ activePrice || 0 }}</div>
-
-        <v-text variant="caption"> cost per credit </v-text>
+            Contact us
+          </nuxt-link>
+        </v-text>
       </div>
-    </template>
+
+      <template v-else>
+        <TransitionGroup
+          tag="div"
+          name="anim"
+          class="outer-container relative flex flex-col items-center justify-center"
+        >
+          <div
+            :key="1"
+            class="flex flex-col items-start"
+          >
+            <div class="payg-price relative flex items-center">
+              <span
+                class="animate overflow-hidden text-center font-bold text-[#101828]"
+                :class="{
+                  'discount text-[1.50rem]': monthly,
+                  'text-[2.5rem]': !monthly,
+                }"
+              >
+                ${{ baseTotal }}
+              </span>
+
+              <Transition name="anim-fir">
+                <v-chip
+                  v-if="monthly"
+                  class="absolute ml-[125%] inline-block whitespace-nowrap rounded bg-primary-500 bg-opacity-25 px-2 !text-[.75rem] text-sm font-medium text-primary-400"
+                  :text="`Save $${savings}`"
+                  color="success"
+                  label
+                  size="sm"
+                />
+              </Transition>
+            </div>
+
+            <div
+              v-if="monthly"
+              class="monthly-price flex items-center space-x-2 leading-tight"
+            >
+              <span
+                class="relative select-none text-center font-bold text-[#101828]"
+              >
+                ${{ monthlyTotal }}
+              </span>
+              <v-text
+                tag="span"
+                class="ml-2 inline-block"
+              >
+                /month
+              </v-text>
+            </div>
+          </div>
+        </TransitionGroup>
+
+        <div class="text-center">
+          <v-divider
+            class="mx-auto w-12"
+            thickness="3"
+          />
+
+          <div class="text-2xl font-semibold">${{ activePrice || 0 }}</div>
+
+          <v-text variant="caption"> cost per credit </v-text>
+        </div>
+      </template>
+    </div>
 
     <v-button
-      class="mt-8 w-full max-w-[20rem]"
+      class="mt-20 w-full max-w-[20rem]"
       variant="filled"
       size="xl"
       text="Next"

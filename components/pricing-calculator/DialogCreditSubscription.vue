@@ -66,7 +66,6 @@ const dialog = computed({
           name="emailCountInput"
           inputmode="numeric"
           placeholder="1,000"
-          label="Or enter a custom amount"
           maxlength="12"
           @input="validateNumericInput($event)"
         >
@@ -79,17 +78,23 @@ const dialog = computed({
               @click="emit('cancel')"
             />
           </template>
+          <template #label>
+            <v-text
+              class="mb-2 text-gray-500"
+              variant="subtitle-1"
+            >
+              Enter amount of credits
+            </v-text>
+          </template>
         </vee-text-field>
 
-        <div class="flex items-center justify-between">
+        <div class="mt-8 flex items-center justify-between">
           <v-text
             tag="label"
             for="emailCountSelect"
           >
             Choose a frequency
           </v-text>
-
-          <v-text variant="body-2"> 1 Credit = 1 Verification </v-text>
         </div>
 
         <v-grid
@@ -152,7 +157,7 @@ const dialog = computed({
         </v-grid>
 
         <v-alert
-          class="mt-5"
+          class="mt-6"
           icon="i-heroicons-information-circle"
           text="Credits get added to your account at the start of each billing cycle and never expire."
           color="light"
@@ -161,7 +166,7 @@ const dialog = computed({
 
       <template #footer>
         <div>
-          <div class="monthly-price flex items-center space-x-2 leading-tight">
+          <div class="flex items-center space-x-2 text-[40px] leading-tight">
             <span
               class="relative select-none text-center font-bold text-[#101828]"
             >

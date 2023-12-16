@@ -29,7 +29,7 @@ function validateNumericInput(event: Event) {
           Choose an amount
         </v-text>
 
-        <v-text variant="body-2"> 1 Credit = 1 Verification </v-text>
+        <v-text variant="subtitle-2"> 1 Credit = 1 Verification </v-text>
       </div>
 
       <v-grid
@@ -63,7 +63,12 @@ function validateNumericInput(event: Event) {
               </label>
             </template>
             <template #append>
-              <v-text variant="body-2"> Credits </v-text>
+              <v-text
+                class="text-gray-400"
+                variant="body-2"
+              >
+                Credits
+              </v-text>
             </template>
           </v-button>
         </v-cell>
@@ -78,9 +83,17 @@ function validateNumericInput(event: Event) {
         inputmode="numeric"
         placeholder="1,000"
         maxlength="12"
-        label="Or enter a custom amount"
         @input="validateNumericInput($event)"
-      />
+      >
+        <template #label>
+          <v-text
+            class="mb-2 text-gray-500"
+            variant="subtitle-1"
+          >
+            Or enter a custom amount
+          </v-text>
+        </template>
+      </vee-text-field>
     </div>
   </div>
 </template>
@@ -96,6 +109,6 @@ function validateNumericInput(event: Event) {
 }
 
 .amount-cell--active {
-  @apply border-primary-600 bg-[#E3D7FF] text-primary-600;
+  @apply border-primary-600 bg-[#E3D7FF] !text-primary-800;
 }
 </style>

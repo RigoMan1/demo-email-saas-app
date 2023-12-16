@@ -19,11 +19,11 @@ const dialog = computed({
   <v-dialog
     v-model="dialog"
     persistent
-    class="max-w-5xl"
+    class="max-w-[1084px]"
   >
     <div class="rounded-xl border border-gray-200 bg-white shadow">
       <v-toolbar
-        class="border-b border-gray-200 px-6"
+        class="border-b border-gray-200 pl-10 pr-4"
         title="Buy Credits"
       >
         <template #append>
@@ -42,18 +42,18 @@ const dialog = computed({
           :span-x="{
             base: 12,
             md: 6,
-            lg: 8,
+            lg: 7,
           }"
         >
           <pricing-calculator-controls />
         </v-cell>
 
         <v-cell
-          class="border-l p-8 sm:h-full"
+          class="border-l sm:h-full"
           :span-x="{
             base: 12,
             md: 6,
-            lg: 4,
+            lg: 5,
           }"
         >
           <pricing-calculator-results

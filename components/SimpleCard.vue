@@ -12,7 +12,7 @@ const emit = defineEmits(['close']);
     <!-- header -->
     <v-toolbar
       v-if="title"
-      class="border-b border-gray-200 px-6"
+      class="border-b border-gray-200 pl-8 pr-4"
       :title="title"
     >
       <template #append>
@@ -34,7 +34,7 @@ const emit = defineEmits(['close']);
     <!-- main -->
     <div
       v-if="$slots.content"
-      class="px-6 py-6"
+      class="px-8 py-10"
     >
       <slot name="content" />
     </div>

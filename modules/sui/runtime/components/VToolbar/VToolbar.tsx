@@ -1,18 +1,12 @@
-import VHeading3 from '../typography/VHeading3.vue';
+import VHeading2 from '../typography/VHeading2.vue';
 
 // Composables
-import { makeVToolbarProps } from './props'
+import { makeVToolbarProps } from './props';
 import { makeComponentProps } from '../../composables/component';
 
 // Utilities
 import { computed } from 'vue';
-import {
-  convertToUnit,
-  genericComponent,
-  useRender,
-} from '../../util';
-
-
+import { convertToUnit, genericComponent, useRender } from '../../util';
 
 export type VToolbarSlots = {
   default: never;
@@ -31,8 +25,6 @@ export const VToolbar = genericComponent<VToolbarSlots>()({
 
   setup(props, { slots }) {
     const contentHeight = computed(() => convertToUnit(props.height));
-
-
 
     useRender(() => {
       const hasTitle = !!(props.title || slots.title);
@@ -56,9 +48,9 @@ export const VToolbar = genericComponent<VToolbarSlots>()({
             )}
 
             {hasTitle && (
-              <VHeading3 key="title">
+              <VHeading2 key="title">
                 {slots.title?.() || props.title}
-              </VHeading3>
+              </VHeading2>
             )}
 
             {slots.default?.()}
