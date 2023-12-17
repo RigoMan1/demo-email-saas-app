@@ -118,21 +118,24 @@ function handleNext() {
             thickness="3"
           />
 
-          <div class="text-2xl font-semibold">${{ activePrice || 0 }}</div>
+          <div class="mt-6 text-2xl font-semibold">${{ activePrice || 0 }}</div>
 
           <v-text variant="caption"> cost per credit </v-text>
         </div>
       </template>
     </div>
 
-    <v-button
-      class="mt-20 w-full max-w-[20rem]"
-      variant="filled"
-      size="xl"
-      text="Next"
-      append-icon="i-heroicons-arrow-right"
-      @click="handleNext"
-    />
+    <div class="mx-auto max-w-[300px]">
+      <v-button
+        class="mt-20"
+        block
+        variant="filled"
+        size="xl"
+        text="Next"
+        append-icon="i-heroicons-arrow-right"
+        @click="handleNext"
+      />
+    </div>
   </div>
 </template>
 
@@ -164,7 +167,7 @@ function handleNext() {
   @apply transition-all duration-200;
 }
 .outer-container {
-  @apply h-[7rem] w-full rounded;
+  @apply h-[6rem] w-full;
 }
 
 .monthly-price {

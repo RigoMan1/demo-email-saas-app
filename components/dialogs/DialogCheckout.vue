@@ -31,12 +31,14 @@ const selectedPaymentMethod = ref(paymentMethods.value[0]);
 function purchase() {
   console.log('Purchase', selectedPaymentMethod.value);
 }
+// class="w-[30rem]"
 </script>
 
 <template>
   <v-dialog
     v-model="dialog"
-    class="w-[30rem]"
+    class="mx-auto w-[30rem]"
+    persistent
   >
     <simple-card
       title="Complete your order"
@@ -45,37 +47,21 @@ function purchase() {
     >
       <template #content>
         <!-- Order Summary -->
-        <div class="rounded-lg bg-gray-50 p-5">
-          <div class="flex justify-between pb-4">
+        <div class="rounded-lg bg-[#EDEFF2]">
+          <div class="flex justify-between border-b border-[#C8CDD4] p-5">
             <div>
-              <v-heading-2
-                class="text-[#101828]"
-                tag="div"
-              >
-                5,000
-              </v-heading-2>
-              <v-text
-                class="mt-2"
-                variant="subtitle-1"
-                >credits</v-text
-              >
+              <div class="text-2xl font-semibold text-[#101828]">5,000</div>
+              <v-text variant="subtitle-1">credits</v-text>
             </div>
             <div>
-              <v-heading-2
-                tag="div"
-                class="text-right text-[#101828]"
-              >
+              <div class="text-right text-2xl font-semibold text-[#101828]">
                 $30
-              </v-heading-2>
-              <v-text
-                class="mt-2"
-                variant="subtitle-1"
-                >one-time</v-text
-              >
+              </div>
+              <v-text variant="subtitle-1">one-time</v-text>
             </div>
           </div>
-          <v-divider class="-mx-4 mb-6 mt-5" />
-          <div class="space-y-5">
+
+          <div class="space-y-3 px-5 py-6">
             <v-text
               variant="subtitle-1"
               class="flex justify-between"
@@ -101,16 +87,26 @@ function purchase() {
         </div>
 
         <!-- Payment Methods -->
-        <v-divider class="-mx-6 my-10" />
+        <v-divider class="-mx-8 my-8" />
 
         <vee-text-field
           id="payment-methods"
-          label="Choose a payment method"
           name="payment-methods"
           class="vee-text-field"
-        />
+        >
+          <template #label>
+            <v-text
+              class="mb-2 text-gray-500"
+              variant="subtitle-1"
+              tag="span"
+            >
+              Choose a payment method
+            </v-text>
+          </template>
+        </vee-text-field>
 
         <v-button
+          class="mt-6"
           text="Purchase"
           block
           @click="purchase"

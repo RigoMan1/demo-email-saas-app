@@ -20,7 +20,7 @@ function validateNumericInput(event: Event) {
 
 <template>
   <div>
-    <div class="p-6 lg:p-10">
+    <div class="p-6 lg:px-10 lg:pb-10 lg:pt-8">
       <div class="flex items-center justify-between">
         <v-text
           tag="label"
@@ -50,6 +50,7 @@ function validateNumericInput(event: Event) {
             stacked
             variant="outlined"
             :color="null"
+            style="--v-button-spacing: 0"
             @click="selectAmount(amount)"
           >
             <template #default>
@@ -75,7 +76,7 @@ function validateNumericInput(event: Event) {
       </v-grid>
     </div>
 
-    <div class="border-t px-10 py-4">
+    <div class="border-t px-10 pb-11 pt-9">
       <vee-text-field
         id="emailCountInput"
         v-model="customUserAmount"

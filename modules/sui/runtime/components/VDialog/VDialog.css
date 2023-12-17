@@ -1,5 +1,5 @@
 :root {
-  --v-dialog-margin: 24px;
+  --v-dialog-margin: 0px;
 }
 
 .v-dialog {
@@ -8,7 +8,7 @@
   margin: auto;
 }
 
-.v-dialog>.v-overlay__content {
+.v-dialog > .v-overlay__content {
   max-height: calc(100% - var(--v-dialog-margin));
   width: calc(100% - var(--v-dialog-margin));
   max-width: calc(100% - var(--v-dialog-margin));
@@ -21,7 +21,7 @@
   --v-scrollbar-offset: 0px;
 }
 
-.v-dialog--fullscreen>.v-overlay__content {
+.v-dialog--fullscreen > .v-overlay__content {
   border-radius: 0;
   margin: 0;
   padding: 0;
@@ -34,8 +34,8 @@
   left: 0;
 }
 
-.v-dialog--scrollable>.v-overlay__content,
-.v-dialog--scrollable>.v-overlay__content>form {
+.v-dialog--scrollable > .v-overlay__content,
+.v-dialog--scrollable > .v-overlay__content > form {
   display: flex;
   overflow: hidden;
 }
