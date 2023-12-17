@@ -62,13 +62,16 @@ async function signInWith(strategy: any) {
       />
     </VExpandTransition>
 
-    <div class="gradient-bg h-[700px]">
+    <div class="si-gradient-bg h-[700px]">
       <div class="p-8">
-        <AppLogo light />
+        <AppLogo
+          light
+          size="lg"
+        />
       </div>
 
       <div
-        class="mx-auto bg-white px-8 py-12 pb-16 sm:mt-12 sm:max-w-[550px] sm:rounded-xl sm:p-16 sm:shadow-lg"
+        class="mx-auto bg-white px-8 py-12 pb-16 sm:mt-12 sm:max-w-[490px] sm:rounded-xl sm:p-16 sm:shadow-lg"
       >
         <div class="mx-auto max-w-[400px]">
           <v-heading-1>Sign in</v-heading-1>
@@ -83,7 +86,8 @@ async function signInWith(strategy: any) {
 
           <v-divider
             text="Or sign in with email"
-            class="mb-9 mt-12"
+            class="mb-9 mt-12 text-xs uppercase"
+            style="--v-divider-color: #d0d5dd"
           />
 
           <form @submit="signInWithEmailAndPassword">
@@ -100,6 +104,7 @@ async function signInWith(strategy: any) {
               placeholder="Enter your password"
               type="password"
               autocomplete="current-password"
+              class="mt-6"
             >
               <template #labelHint>
                 <nuxt-link
@@ -112,7 +117,7 @@ async function signInWith(strategy: any) {
             </VeeTextField>
 
             <v-button
-              class="mt-6"
+              class="mt-8"
               color="listcleanser"
               text="Sign In"
               loading-text="Signing in..."
@@ -121,34 +126,34 @@ async function signInWith(strategy: any) {
             />
           </form>
         </div>
-
-        <v-text
-          class="mt-8 block text-center"
-          variant="body-2"
-        >
-          Don’t have an account yet?
-          <nuxt-link
-            to="sign-up"
-            class="font-semibold text-[#369350]"
-          >
-            Sign up
-          </nuxt-link>
-        </v-text>
       </div>
+
+      <v-text
+        class="mt-8 block text-center"
+        variant="body-2"
+      >
+        Don’t have an account yet?
+        <nuxt-link
+          to="sign-up"
+          class="font-semibold text-[#369350]"
+        >
+          Sign up
+        </nuxt-link>
+      </v-text>
     </div>
   </div>
 </template>
 
 <style>
-.gradient-bg {
+.si-gradient-bg {
   background: #102730;
   background-image: radial-gradient(
-      ellipse at 100% 20%,
-      rgba(82, 245, 151, 0.25) -20%,
-      rgba(82, 245, 151, 0) 60%
+      ellipse at 35% 10%,
+      rgba(82, 245, 151, 0.25) -10%,
+      rgba(82, 245, 151, 0) 50%
     ),
     radial-gradient(
-      ellipse at 100% 75%,
+      ellipse at 80% 10%,
       rgba(88, 204, 248, 0.3) -20%,
       rgba(88, 204, 248, 0) 60%
     );

@@ -18,6 +18,7 @@ defineProps({
     block
     variant="outlined"
     color="light"
+    class="space-x-1.5"
   >
     <template #prepend>
       <VProgressCircular
@@ -27,13 +28,25 @@ defineProps({
         thickness="3"
       />
 
-      <GoogleLogo v-if="type === 'google' && !loading" />
+      <GoogleLogo
+        v-if="type === 'google' && !loading"
+        class="w-5"
+      />
 
-      <MicrosoftLogo v-if="type === 'microsoft' && !loading" />
+      <MicrosoftLogo
+        v-if="type === 'microsoft' && !loading"
+        class="w-5"
+      />
 
-      <GithubLogo v-if="type === 'github' && !loading" />
+      <GithubLogo
+        v-if="type === 'github' && !loading"
+        class="w-5"
+      />
 
-      <LinkedInLogo v-if="type === 'linkedin' && !loading" />
+      <LinkedInLogo
+        v-if="type === 'linkedin' && !loading"
+        class="w-5"
+      />
     </template>
 
     <template v-if="type === 'google'">Google</template>

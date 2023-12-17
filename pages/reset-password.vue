@@ -80,7 +80,7 @@ const {
 </script>
 
 <template>
-  <div class="gradient-bg flex h-full flex-col items-center justify-center">
+  <div class="rp-gradient-bg flex h-full flex-col items-center justify-center">
     <div class="w-full">
       <VExpandTransition>
         <VBanner
@@ -94,12 +94,15 @@ const {
       </VExpandTransition>
     </div>
     <div class="w-full p-8">
-      <AppLogo light />
+      <AppLogo
+        light
+        size="lg"
+      />
     </div>
 
     <div class="flex h-full w-full flex-col items-center justify-center pb-16">
       <div
-        class="mx-auto w-full bg-white px-8 py-14 sm:max-w-[30rem] sm:rounded-xl sm:pb-12 sm:pt-14 sm:shadow-lg"
+        class="mx-auto w-full bg-white px-8 py-14 sm:max-w-[30rem] sm:rounded-xl sm:p-12 sm:shadow-lg"
       >
         <template
           v-if="
@@ -128,6 +131,7 @@ const {
             />
 
             <v-button
+              class="mt-6"
               block
               color="listcleanser"
               text="Send password reset"
@@ -234,7 +238,7 @@ const {
 </template>
 
 <style>
-.gradient-bg {
+.rp-gradient-bg {
   background: #102730;
   background-image: radial-gradient(
       ellipse at 100% 20%,

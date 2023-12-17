@@ -1,7 +1,7 @@
 :root {
   --v-divider-opacity: 1;
   --v-divider-vertical-border-width: 0 thin 0 0;
-  --v-divider-color: #E7EAF0;
+  --v-divider-color: #e7eaf0;
   --v-divider-text-color: #6c7789;
 }
 
@@ -31,9 +31,6 @@
   display: flex;
   align-items: center;
   text-align: center;
-  font-size: 14px;
-  font-weight: 500;
-  text-transform: uppercase;
 }
 
 .v-divider--text::before,

@@ -14,7 +14,7 @@ const emit = defineEmits([
 <template>
   <v-grid
     no-gutters
-    class="mt-10 gap-4"
+    class="mt-9 gap-4"
   >
     <v-cell span-x="6">
       <button-social

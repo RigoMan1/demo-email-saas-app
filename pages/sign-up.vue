@@ -75,7 +75,7 @@ async function signUpWith(strategy: any) {
         <AppLogo />
       </div>
 
-      <div class="mx-auto mt-[6vh] max-w-[480px] px-8">
+      <div class="mx-auto mt-[6vh] max-w-[360px]">
         <v-heading-1>Sign up for free</v-heading-1>
 
         <v-text class="mt-2">
@@ -95,7 +95,7 @@ async function signUpWith(strategy: any) {
 
         <v-divider
           text="Or sign up with email"
-          class="mb-9 mt-12"
+          class="mb-9 mt-12 text-xs uppercase"
         />
 
         <form @submit="signUpWithEmailAndPassword">
@@ -112,6 +112,7 @@ async function signUpWith(strategy: any) {
             placeholder="Create a password"
             type="password"
             autocomplete="current-password"
+            class="mt-6"
           />
 
           <v-button
@@ -139,9 +140,9 @@ async function signUpWith(strategy: any) {
       </div>
     </div>
 
-    <!-- Feature Cards -->
+    <!-- Feature Cards Section -->
     <div
-      class="gradient-bg hidden w-1/2 flex-col items-center pt-16 text-white lg:flex"
+      class="su-gradient-bg hidden w-1/2 flex-col items-center pt-16 text-white lg:flex"
     >
       <v-heading-1
         class="mt-[6vh] max-w-[400px] text-center !leading-normal text-white"
@@ -156,7 +157,7 @@ async function signUpWith(strategy: any) {
         email verification
       </v-heading-1>
 
-      <div class="relative mt-16 max-w-[460px]">
+      <div class="relative mt-16 max-w-[525px]">
         <div
           v-for="feature in [
             {
@@ -209,7 +210,7 @@ async function signUpWith(strategy: any) {
   );
 }
 
-.gradient-bg {
+.su-gradient-bg {
   background: #102730;
   background-image: radial-gradient(
       ellipse at 100% 20%,
