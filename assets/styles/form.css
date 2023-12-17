@@ -23,7 +23,7 @@
 /* TEXT FIELD */
 
 .v-text-field__input {
-  @apply inline-flex items-center justify-start gap-2 self-stretch rounded-lg border-2 bg-white px-3.5 py-2.5 shadow;
+  @apply inline-flex items-center justify-start gap-2 self-stretch rounded-lg border-2 bg-white px-3.5 py-2 shadow-sm;
   @apply shrink grow basis-0 text-base font-normal leading-normal text-gray-500;
   @apply outline-none focus:border-primary-600;
 }

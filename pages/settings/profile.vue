@@ -62,43 +62,48 @@ const preferences = {
 
 <template>
   <settings-card title="Profile">
-    <div class="flex flex-wrap sm:gap-4">
+    <div class="space-y-4">
+      <div class="flex flex-wrap sm:gap-4">
+        <vee-text-field
+          label="First Name"
+          name="firstName"
+        />
+        <vee-text-field
+          label="Last Name"
+          name="lastName"
+        />
+      </div>
       <vee-text-field
-        label="First Name"
-        name="firstName"
-      />
-      <vee-text-field
-        label="Last Name"
-        name="lastName"
+        label="Email"
+        name="email"
+        prepend-icon="i-heroicons-solid-envelope"
       />
     </div>
-    <vee-text-field
-      label="Email"
-      name="email"
-    />
   </settings-card>
 
   <settings-card title="Change Password">
-    <vee-text-field
-      label="Current Password"
-      name="currentPassword"
-      type="password"
-      placeholder="Enter current password"
-    />
+    <div class="space-y-4">
+      <vee-text-field
+        label="Current Password"
+        name="currentPassword"
+        type="password"
+        placeholder="Enter current password"
+      />
 
-    <div class="flex flex-wrap sm:gap-4">
-      <vee-text-field
-        label="New Password"
-        name="newPassword"
-        type="password"
-        placeholder="Enter new password"
-      />
-      <vee-text-field
-        label="Confirm New Password"
-        name="confirmPassword"
-        type="password"
-        placeholder="Enter new password again"
-      />
+      <div class="flex flex-wrap sm:gap-4">
+        <vee-text-field
+          label="New Password"
+          name="newPassword"
+          type="password"
+          placeholder="Enter new password"
+        />
+        <vee-text-field
+          label="Confirm New Password"
+          name="confirmPassword"
+          type="password"
+          placeholder="Enter new password again"
+        />
+      </div>
     </div>
   </settings-card>
 
@@ -106,17 +111,29 @@ const preferences = {
     title="Connected Accounts"
     hide-footer
   >
-    <div class="space-y-8">
+    <div class="space-y-5">
       <div
         v-for="setting in preferences.oauthAccounts"
         :key="setting.label"
         class="flex items-center"
       >
         <div>
-          <GoogleLogo v-if="setting.label === 'google'" />
-          <MicrosoftLogo v-if="setting.label === 'microsoft'" />
-          <GithubLogo v-if="setting.label === 'github'" />
-          <LinkedInLogo v-if="setting.label === 'linkedin'" />
+          <GoogleLogo
+            v-if="setting.label === 'google'"
+            class="h-8 w-8"
+          />
+          <MicrosoftLogo
+            v-if="setting.label === 'microsoft'"
+            class="h-8 w-8"
+          />
+          <GithubLogo
+            v-if="setting.label === 'github'"
+            class="h-8 w-8"
+          />
+          <LinkedInLogo
+            v-if="setting.label === 'linkedin'"
+            class="h-8 w-8"
+          />
         </div>
         <div class="ml-4 flex-1">
           <v-text
@@ -135,7 +152,7 @@ const preferences = {
     title="2-Step Verification"
     hide-footer
   >
-    <div class="space-y-8">
+    <div class="space-y-6">
       <div
         v-for="setting in preferences.verify"
         :key="setting.label"
@@ -156,16 +173,20 @@ const preferences = {
           >
             {{ setting.label }}
           </v-text>
-          <v-text>
+          <v-text variant="body-2">
             {{ setting.description }}
           </v-text>
         </div>
+        <v-button
+          size="sm"
+          text="Set up"
+        />
       </div>
     </div>
   </settings-card>
 
   <settings-card title="Notifications">
-    <div class="space-y-8">
+    <div class="space-y-6">
       <div
         v-for="setting in preferences.notifications"
         :key="setting.label"
@@ -179,7 +200,7 @@ const preferences = {
           >
             {{ setting.label }}
           </v-text>
-          <v-text>
+          <v-text variant="body-2">
             {{ setting.description }}
           </v-text>
         </div>

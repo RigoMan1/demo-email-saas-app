@@ -8,7 +8,10 @@ const emit = defineEmits(['set-admin', 'remove']);
 </script>
 
 <template>
-  <v-menu>
+  <v-menu
+    location="bottom end"
+    offset="8"
+  >
     <template #activator="{ props }">
       <v-button
         v-bind="props"

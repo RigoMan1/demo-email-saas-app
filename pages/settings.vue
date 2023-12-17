@@ -19,60 +19,75 @@ const drawer = lgAndUp;
       />
     </v-button>
 
-    <VNavigationDrawer
+    <v-navigation-drawer
       v-model="drawer"
       :temporary="mdAndDown"
       width="220"
       class="bg-[#2D2B32]"
     >
-      <div class="flex h-full flex-col gap-2 px-6 py-2 text-[#74717c]">
+      <div class="flex h-full flex-col text-[#74717c]">
         <!-- header -->
-        <div class="flex h-[4rem] items-center px-3">
+        <div class="flex items-center px-6 py-4">
           <v-avatar
-            scale="2rem"
             color="dark"
-            icon="i-heroicons-solid-cog-6-tooth"
-          />
-          <v-heading-3 class="ml-3 text-center text-white">
+            size="xs"
+          >
+            <v-icon
+              name="i-heroicons-solid-cog-6-tooth"
+              class="text-[#5E596B]"
+            />
+          </v-avatar>
+
+          <v-text
+            variant="subtitle-1"
+            class="ml-2 text-center text-[#E7E4EE] tracking-wide"
+          >
             Settings
-          </v-heading-3>
+          </v-text>
         </div>
-        <v-divider class="-mx-8 !border-[#39363F]" />
+
+        <v-divider class="!border-[#39363F]" />
         <!-- main -->
-        <v-list-item
-          v-for="item in [
-            {
-              title: 'Profile',
-              icon: 'i-heroicons-solid-user',
-              href: '/settings/profile',
-            },
-            {
-              title: 'Account',
-              icon: 'i-heroicons-solid-building-office',
-              href: '/settings/account',
-            },
-            {
-              title: 'Billing',
-              icon: 'i-heroicons-solid-credit-card',
-              href: '/settings/billing',
-            },
-          ]"
-          :key="item.title"
-          class="rounded-lg px-4 py-3 font-medium"
-          :to="item.href"
-          active-class="settings-list-item--active"
-        >
-          <template #prepend>
-            <v-icon :name="item.icon"></v-icon>
-          </template>
+        <v-list class="mt-6 space-y-2 px-6">
+          <v-list-item
+            v-for="item in [
+              {
+                title: 'Profile',
+                icon: 'i-heroicons-solid-user',
+                href: '/settings/profile',
+              },
+              {
+                title: 'Account',
+                icon: 'i-heroicons-solid-building-office',
+                href: '/settings/account',
+              },
+              {
+                title: 'Billing',
+                icon: 'i-heroicons-solid-credit-card',
+                href: '/settings/billing',
+              },
+            ]"
+            :key="item.title"
+            :to="item.href"
+            class="rounded p-2 text-sm font-semibold text-[#9C99A4]"
+            active-class="settings-list-item--active"
+          >
+            <template #prepend>
+              <v-icon
+                class="text-[#5E596B]"
+                :name="item.icon"
+                size="base"
+              />
+            </template>
 
-          <span class="ml-4">{{ item.title }}</span>
-        </v-list-item>
+            <span class="ml-2">{{ item.title }}</span>
+          </v-list-item>
+        </v-list>
       </div>
-    </VNavigationDrawer>
+    </v-navigation-drawer>
 
-    <div class="mx-auto max-w-3xl space-y-6 px-4 pt-12">
-      <NuxtPage />
+    <div class="mx-auto max-w-[695px] space-y-6 px-4 pt-12">
+      <nuxt-page />
     </div>
   </div>
 </template>

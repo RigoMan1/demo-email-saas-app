@@ -174,7 +174,7 @@ function handleClick() {
         v-if="chipText && !hideChip"
         :color="chipColor"
         :text="chipText"
-        size="sm"
+        size="xs"
         label
       />
 

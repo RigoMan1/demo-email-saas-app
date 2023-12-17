@@ -12,7 +12,7 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
     hide-footer
     title="Credits Subscription"
   >
-    <div class="flex items-end">
+    <div class="flex items-center">
       <nuxt-img
         class="h-[60px] w-[60px]"
         src="/images/calendar-plus-icon.png"
@@ -28,10 +28,11 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
               class="ml-4"
               text="active"
               color="success"
+              size="xs"
               label
             />
           </v-text>
-          <v-text class="mt-1">
+          <v-text variant="body-2" class="mt-0.5">
             Save 15% every month by subscribing to a credits package.
           </v-text>
         </div>

@@ -65,6 +65,10 @@
 }
 
 /* sizes */
+.v-chip--size-xs {
+  @apply rounded px-2 py-0.5 text-xs font-semibold;
+}
+
 .v-chip--size-sm {
   @apply px-2 py-0.5 text-sm;
 }

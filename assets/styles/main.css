@@ -61,6 +61,10 @@
   @apply bg-[#3A334F] text-[#9E7CFC];
 }
 
+.settings-list-item--active .v-icon {
+  @apply text-[#9E7CFC];
+}
+
 .container {
   @apply px-[20px] lg:px-[32px] xl:px-12;
 }

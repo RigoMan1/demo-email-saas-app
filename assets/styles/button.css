@@ -151,7 +151,7 @@
 .v-button--size-sm {
   --v-icon-size: var(--v-icon-size-base);
   --v-button-size: 1.75rem !important;
-  @apply h-10 rounded-md px-4;
+  @apply h-10 rounded-lg px-4;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;
