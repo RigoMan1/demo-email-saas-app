@@ -61,9 +61,7 @@ const recentExports = [
 
 <template>
   <v-dialog class="max-w-[50.5rem]">
-    <div
-      class="mx-auto w-full space-y-8 rounded-lg bg-white px-8 py-4 shadow-xl sm:space-y-4"
-    >
+    <div class="mx-auto w-full rounded-lg bg-white px-8 py-4 shadow-xl">
       <!-- header -->
       <div class="flex flex-wrap items-center justify-between">
         <v-heading-2>Recent exports</v-heading-2>
@@ -84,18 +82,19 @@ const recentExports = [
           />
         </div>
       </div>
+
       <!-- main -->
-
-      <table class="max-h-[20rem]">
-        <table-head :headers="tableHeaders" />
-
+      <table-wrapper
+        class="mt-6 max-h-[22rem]"
+        :headers="tableHeaders"
+      >
         <tbody class="divide-y divide-gray-200 bg-white">
           <tr
             v-for="(item, index) in recentExports"
             :key="index"
             class="h-14"
           >
-            <td class="whitespace-nowrap px-3">
+            <td class="whitespace-nowrap">
               <v-heading-4 tag="span">{{ item.exportType }}</v-heading-4>
               <v-icon
                 name="i-heroicons-solid-information-circle"
@@ -103,17 +102,17 @@ const recentExports = [
               />
             </td>
 
-            <td class="whitespace-nowrap px-3">
+            <td class="whitespace-nowrap">
               <v-text
                 variant="body-2"
                 tag="span"
-                class="font-medium"
+                class="pl-3 font-medium"
               >
                 {{ item.createdAt }}
               </v-text>
             </td>
 
-            <td class="whitespace-nowrap px-3">
+            <td class="whitespace-nowrap pl-3">
               <v-text
                 variant="body-2"
                 tag="span"
@@ -122,7 +121,7 @@ const recentExports = [
               </v-text>
             </td>
 
-            <td class="whitespace-nowrap px-3 text-right">
+            <td class="whitespace-nowrap text-right">
               <v-chip
                 v-if="item.status === 'expired'"
                 text="expired"
@@ -145,7 +144,7 @@ const recentExports = [
             </td>
           </tr>
         </tbody>
-      </table>
+      </table-wrapper>
 
       <!-- footer -->
       <div class="flex sm:hidden">
@@ -166,9 +165,3 @@ const recentExports = [
     </div>
   </v-dialog>
 </template>
-
-<style scoped>
-td {
-  /* border: 1px solid red; */
-}
-</style>

@@ -97,9 +97,10 @@ function clearActiveRow() {
       />
     </div>
 
-    <table class="mt-8 min-w-full">
-      <table-head :headers="tableHeaders" />
-
+    <table-wrapper
+      class="mt-8"
+      :headers="tableHeaders"
+    >
       <tbody class="mt-1 divide-y divide-gray-200 bg-white">
         <tr
           v-for="(item, index) in filteredEmails"
@@ -236,6 +237,6 @@ function clearActiveRow() {
           </td>
         </tr>
       </tbody>
-    </table>
+    </table-wrapper>
   </div>
 </template>
