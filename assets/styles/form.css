@@ -28,6 +28,10 @@
   @apply outline-none focus:border-primary-600;
 }
 
+.v-text-field__input::placeholder {
+  @apply text-gray-400;
+}
+
 /* OTP INPUT */
 .v-otp-input__field {
   @apply rounded-md border border-gray-300 text-xl;

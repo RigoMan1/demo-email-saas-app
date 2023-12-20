@@ -9,6 +9,7 @@ export default {
     extend: {
       colors: {
         primary: {
+          50: '#F9F5FF',
           100: '#E3D7FF',
           400: '#9A70F9',
           500: '#8A6BE0',

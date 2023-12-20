@@ -15,6 +15,9 @@ const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
       class="border-b border-gray-200 px-6"
       :title="title"
     >
+      <template #default>
+        <slot name="header" />
+      </template>
       <template #append>
         <div class="space-x-2">
           <slot name="header-actions" />
@@ -24,9 +27,14 @@ const emit = defineEmits(['click:primary-action', 'click:secondary-action']);
 
     <!-- main -->
 
-    <div class="p-6">
+    <div
+      v-if="$slots.default"
+      class="relative p-6"
+    >
       <slot />
     </div>
+
+    <slot name="content-no-padding" />
 
     <!-- footer -->
     <div
