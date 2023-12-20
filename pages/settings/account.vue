@@ -242,6 +242,7 @@ const clearSelectedMember = () => {
       <vee-text-field
         label="Invite New Member"
         name="email"
+        prepend-inner="i-heroicons-solid-envelope"
       >
         <template #appendOuter>
           <v-button

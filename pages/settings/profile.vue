@@ -76,7 +76,7 @@ const preferences = {
       <vee-text-field
         label="Email"
         name="email"
-        prepend-icon="i-heroicons-solid-envelope"
+        prepend-inner="i-heroicons-solid-envelope"
       />
     </div>
   </settings-card>

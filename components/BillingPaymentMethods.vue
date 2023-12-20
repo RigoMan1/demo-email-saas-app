@@ -297,9 +297,11 @@ function setDefaultPaymentMethod(number: string) {
             placeholder="MM / YY"
           />
           <vee-text-field
+            append-inner="i-heroicons-solid-credit-card"
             name="cvc"
             label="CVC"
             placeholder="CVC"
+            style="--v-icon-size: 24px"
           />
         </div>
 
