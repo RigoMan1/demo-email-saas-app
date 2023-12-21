@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { emailStatusColors } from '@/stores/useBulkEmailStore';
 import type { EmailStatus } from '@/stores/useBulkEmailStore';
-const { dialogs, openDialog, closeDialog } = useDialogManager({
+const { openDialog } = useDialogManager({
   email: false,
 });
 
@@ -125,9 +125,7 @@ const recentlyVerified: EmailSchema[] = [
                   </v-chip>
                 </td>
                 <td class="pr-4">
-                  <v-chip :color="emailStatusColors[item.status]">
-                    {{ item.status }}
-                  </v-chip>
+                  <email-table-status-chip :status="item.status" />
                 </td>
               </tr>
             </tbody>

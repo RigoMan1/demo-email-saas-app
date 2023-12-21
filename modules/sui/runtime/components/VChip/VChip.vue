@@ -23,18 +23,22 @@ const { colorClasses } = useColor(props);
 const { sizeClasses, sizeStyles } = useSize(props);
 
 const slots = useSlots();
+
+const tooltipVisible = ref(false);
 </script>
 
 <template>
   <component
     :is="tag"
-    class="v-chip"
+    class="v-chip group"
     :class="[
       colorClasses,
       sizeClasses,
       { 'v-chip--variant-label': props.label },
     ]"
     :style="sizeStyles"
+    @mouseover="tooltipVisible = true"
+    @mouseleave="tooltipVisible = false"
   >
     <span
       v-if="slots.tooltip"
@@ -46,7 +50,7 @@ const slots = useSlots();
     </span>
 
     <v-tooltip
-      v-if="slots.tooltip"
+      v-if="slots.tooltip && tooltipVisible"
       activator="parent"
       location="top center"
     >

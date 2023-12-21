@@ -37,10 +37,11 @@ const emit = defineEmits(['close']);
         </v-text>
 
         <div class="flex-1" />
-        <v-chip
+        <!-- <v-chip
           :text="email?.status"
           :color="emailStatusColors[email?.status]"
-        />
+        /> -->
+        <email-table-status-chip :status="email?.status" />
       </div>
 
       <!-- reason -->
@@ -121,70 +122,32 @@ const emit = defineEmits(['close']);
         <v-text>{{ email?.mx_record }}</v-text>
       </div>
 
-      <!-- free -->
-      <div class="row">
-        <v-icon name="i-heroicons-solid-currency-dollar" />
-        <v-text
-          class="ml-2"
-          variant="subtitle-1"
-        >
-          Free
-        </v-text>
-
-        <div class="flex-1" />
-        <v-chip
-          :text="email?.free ? 'Yes' : 'No'"
-          color="light"
+      <!-- attributes -->
+      <div
+        v-for="(attribute, index) in [
+          'free',
+          'role',
+          'disposable',
+          'accept_all',
+        ]"
+        :key="index"
+        class="row"
+      >
+        <email-table-attribute-icon
+          class="text-gray-400"
+          :attribute="attribute"
         />
-      </div>
 
-      <!-- role -->
-      <div class="row">
-        <v-icon name="i-heroicons-solid-user-circle" />
         <v-text
           class="ml-2"
           variant="subtitle-1"
         >
-          Role
+          {{ attribute.charAt(0).toUpperCase() + attribute.slice(1) }}
         </v-text>
 
         <div class="flex-1" />
         <v-chip
-          :text="email?.role ? 'Yes' : 'No'"
-          color="light"
-        />
-      </div>
-
-      <!-- dispoable -->
-      <div class="row">
-        <v-icon name="i-heroicons-solid-trash" />
-        <v-text
-          class="ml-2"
-          variant="subtitle-1"
-        >
-          Disposable
-        </v-text>
-
-        <div class="flex-1" />
-        <v-chip
-          :text="email?.disposable ? 'Yes' : 'No'"
-          color="light"
-        />
-      </div>
-
-      <!-- accept_all -->
-      <div class="row">
-        <v-icon name="i-heroicons-solid-arrow-down-tray" />
-        <v-text
-          class="ml-2"
-          variant="subtitle-1"
-        >
-          Accept All
-        </v-text>
-
-        <div class="flex-1" />
-        <v-chip
-          :text="email?.accept_all ? 'Yes' : 'No'"
+          :text="email[attribute] ? 'Yes' : 'No'"
           color="light"
         />
       </div>
