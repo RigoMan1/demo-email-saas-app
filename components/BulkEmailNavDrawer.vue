@@ -15,7 +15,7 @@ const drawerWidth = computed(() => {
   return smAndDown.value ? '100%' : 420;
 });
 
-const { openDialog } = useDialogManager({
+const { openDialog, closeDialog, dialogs } = useDialogManager({
   uploadList: false,
 });
 
@@ -70,6 +70,11 @@ watch(selectedList, (newVal) => {
             openDialog('uploadList');
             drawer = false;
           "
+        />
+
+        <dialog-bulk-email-uploader
+          v-model="dialogs.uploadList"
+          @close="closeDialog('uploadList')"
         />
       </div>
 
