@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { usePricingCalculatorStore } from '@/stores/usePricingCalculatorStore';
 import { formatWithCommas, abbreviateNumber } from '@/utils';
+import { storeToRefs } from 'pinia';
 
-const { pricingData, selectAmount, customUserAmount, isSelectedAmount } =
+const { selectAmount, pricingData, isSelectedAmount } =
   usePricingCalculatorStore();
+
+const { customUserAmount } = storeToRefs(usePricingCalculatorStore());
 
 function validateNumericInput(event: Event) {
   const input = event.target as HTMLInputElement;
