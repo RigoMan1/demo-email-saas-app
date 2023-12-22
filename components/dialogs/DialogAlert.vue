@@ -54,51 +54,53 @@ const dialog = computed({
   <v-dialog
     v-model="dialog"
     persistent
-    class="max-w-[440px]"
+    width="440px"
+    content-class="rounded-lg bg-white px-4 py-6 text-center shadow-xl sm:px-6"
   >
-    <div
-      class="mx-auto w-full rounded-lg bg-white px-4 py-6 text-center shadow-xl sm:px-6"
+    <VAvatar
+      size="lg"
+      variant="tonal"
+      :color="iconColor"
+      :icon="icon"
+      class="mx-auto"
     >
-      <VAvatar
-        size="lg"
-        variant="tonal"
-        :color="iconColor"
-        :icon="icon"
-      >
-        <VProgressCircular
-          color="primary"
-          indeterminate
+      <VProgressCircular
+        color="primary"
+        indeterminate
+      />
+    </VAvatar>
+
+    <v-heading-3 class="mt-5">{{ title }}</v-heading-3>
+    <v-text
+      variant="body-2"
+      class="mt-2"
+      >{{ text }}</v-text
+    >
+
+    <div class="mt-8">
+      <slot />
+    </div>
+
+    <div class="mt-8 flex space-x-3">
+      <slot name="actions">
+        <v-button
+          v-if="secondaryActionText"
+          variant="outlined"
+          :color="secondaryActionColor"
+          :text="secondaryActionText"
+          block
+          @click="emit('click:secondary-action')"
         />
-      </VAvatar>
-
-      <v-heading-3 class="mt-5">{{ title }}</v-heading-3>
-      <v-text variant="body-2" class="mt-2">{{ text }}</v-text>
-
-      <div class="mt-8">
-        <slot />
-      </div>
-
-      <div class="mt-8 flex space-x-3">
-        <slot name="actions">
-          <v-button
-            v-if="secondaryActionText"
-            variant="outlined"
-            :color="secondaryActionColor"
-            :text="secondaryActionText"
-            block
-            @click="emit('click:secondary-action')"
-          />
-          <v-button
-            v-if="primaryActionText"
-            :text="primaryActionText"
-            :color="primaryActionColor"
-            block
-            :loading="loading"
-            :disabled="disabled"
-            @click="emit('click:primary-action')"
-          />
-        </slot>
-      </div>
+        <v-button
+          v-if="primaryActionText"
+          :text="primaryActionText"
+          :color="primaryActionColor"
+          block
+          :loading="loading"
+          :disabled="disabled"
+          @click="emit('click:primary-action')"
+        />
+      </slot>
     </div>
   </v-dialog>
 </template>

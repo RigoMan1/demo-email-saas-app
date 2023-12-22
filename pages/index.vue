@@ -129,6 +129,7 @@ const showSkeleton = computed(() => {
             style="z-index: 1000"
             persistent
             contained
+            width="695px"
           >
             <cta-card
               title="Verify your list to see the results."

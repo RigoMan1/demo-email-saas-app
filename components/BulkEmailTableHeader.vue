@@ -39,7 +39,6 @@ const listNameSchema = object({
               v-model="dialogs.editListName"
               icon="i-heroicons-check-circle"
               title="Update List Name"
-              class="max-w-[29rem]"
             >
               <template #content>
                 <vee-text-field

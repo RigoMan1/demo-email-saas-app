@@ -76,6 +76,7 @@ export type OverlaySlots = {
 
 export const makeVOverlayProps = propsFactory(
   {
+    width: String,
     absolute: Boolean,
     attach: [Boolean, String, Object] as PropType<boolean | string | Element>,
     closeOnBack: {
@@ -312,6 +313,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
                 persisted
                 transition={props.transition}
                 target={activatorEl.value}
+                style={{ width: props.width }}
                 onAfterLeave={() => {
                   onAfterLeave();
                   emit('afterLeave');

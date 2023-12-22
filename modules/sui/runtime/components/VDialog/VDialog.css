@@ -1,5 +1,5 @@
 :root {
-  --v-dialog-margin: 0px;
+  --v-dialog-margin: 2rem;
 }
 
 .v-dialog {

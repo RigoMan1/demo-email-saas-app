@@ -32,10 +32,8 @@ const options = [
 </script>
 
 <template>
-  <v-dialog class="max-w-[50.75rem]">
-    <div
-      class="mx-auto w-full space-y-10 rounded-lg bg-white px-8 pt-4 p-10 shadow-xl"
-    >
+  <v-dialog width="813px">
+    <div class="space-y-10 rounded-lg bg-white p-10 px-8 pt-4 shadow-xl">
       <!-- header -->
       <div class="flex items-center">
         <v-heading-2>Select the emails you would like to download</v-heading-2>
@@ -121,7 +119,7 @@ const options = [
               <v-text variant="subtitle-1">Includes:</v-text>
               <div class="ml-6 flex flex-wrap gap-2">
                 <v-chip
-                  v-for="status in emailStatusValues.toSpliced(0,1)"
+                  v-for="status in emailStatusValues.toSpliced(0, 1)"
                   :key="status"
                   :text="status"
                   :color="emailStatusColors[status]"

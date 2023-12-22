@@ -60,8 +60,8 @@ const recentExports = [
 </script>
 
 <template>
-  <v-dialog class="max-w-[50.5rem]">
-    <div class="mx-auto w-full rounded-lg bg-white px-8 py-4 shadow-xl">
+  <v-dialog width="808px">
+    <div class="rounded-lg bg-white px-8 py-4 shadow-xl">
       <!-- header -->
       <div class="flex flex-wrap items-center justify-between">
         <v-heading-2>Recent exports</v-heading-2>

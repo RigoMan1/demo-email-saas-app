@@ -226,7 +226,6 @@ const { execute: createNewTeam, pending: createNewTeamLoading } = useAsyncClerk(
     v-model="dialogs.newTeam"
     icon="i-heroicons-check-circle"
     title="Create a new team"
-    class="max-w-[29rem]"
   >
     <template #content>
       <form @submit.prevent="createNewTeam">

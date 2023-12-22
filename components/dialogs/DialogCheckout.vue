@@ -37,8 +37,8 @@ function purchase() {
 <template>
   <v-dialog
     v-model="dialog"
-    class="mx-auto w-[30rem]"
     persistent
+    width="480px"
   >
     <simple-card
       title="Complete your order"

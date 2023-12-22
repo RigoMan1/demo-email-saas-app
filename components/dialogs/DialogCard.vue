@@ -24,6 +24,7 @@ const dialog = computed({
   <v-dialog
     v-model="dialog"
     persistent
+    width="464px"
   >
     <div class="mx-auto w-full divide-y rounded-lg bg-white shadow-xl">
       <!-- header -->

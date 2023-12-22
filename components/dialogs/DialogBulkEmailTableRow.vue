@@ -8,8 +8,8 @@ const emit = defineEmits(['close']);
 </script>
 
 <template>
-  <v-dialog class="max-w-[500px]">
-    <div class="mx-auto w-full divide-y rounded-lg bg-white shadow-xl">
+  <v-dialog width="500px">
+    <div class="divide-y rounded-lg bg-white shadow-xl">
       <!-- email -->
       <div class="flex items-center p-4">
         <v-avatar icon="i-heroicons-solid-at-symbol" />

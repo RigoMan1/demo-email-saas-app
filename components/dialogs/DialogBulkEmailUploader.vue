@@ -50,105 +50,106 @@ function handleCancel() {
 </script>
 
 <template>
-  <v-dialog>
-    <div class="mx-auto w-full max-w-[30rem] rounded-lg bg-white p-6 shadow-md">
-      <div>
-        <v-heading-3>Upload your email list(s) to verify</v-heading-3>
-      </div>
+  <v-dialog
+    width="480px"
+    content-class="rounded-lg bg-white p-6 shadow-md"
+  >
+    <div>
+      <v-heading-3>Upload your email list(s) to verify</v-heading-3>
+    </div>
 
-      <div class="mt-6">
+    <div class="mt-6">
+      <div
+        class="text-center"
+        @click="fileInput.click()"
+      >
         <div
-          class="text-center"
-          @click="fileInput.click()"
+          ref="fileInputDropZone"
+          v-ripple="true"
+          class="cursor-pointer rounded-xl border p-4"
+          :class="{
+            'border-primary-600': isOverDropZone,
+          }"
         >
-          <div
-            ref="fileInputDropZone"
-            v-ripple="true"
-            class="cursor-pointer rounded-xl border p-4"
-            :class="{
-              'border-primary-600': isOverDropZone,
-            }"
-          >
-            <v-avatar
-              icon="i-heroicons-cloud-arrow-up"
-              :color="isOverDropZone ? 'primary' : 'light'"
-              variant="tonal"
-              style="--v-icon-size: var(--v-icon-size-lg)"
-            />
+          <v-avatar
+            icon="i-heroicons-cloud-arrow-up"
+            :color="isOverDropZone ? 'primary' : 'light'"
+            variant="tonal"
+            style="--v-icon-size: var(--v-icon-size-lg)"
+          />
 
+          <v-text
+            variant="body-2"
+            class="mt-3"
+          >
+            <span class="font-bold text-primary-600">Click to upload</span>
+            or drag and drop
+          </v-text>
+
+          <span class="text-xs">CSV, XLS, XLSX, or TXT</span>
+        </div>
+      </div>
+
+      <input
+        ref="fileInput"
+        type="file"
+        multiple
+        accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel, text/plain"
+        class="hidden"
+        @change="handleFileInput"
+      />
+
+      <!-- email list cards -->
+      <div class="mt-4 max-h-[20rem] space-y-3 overflow-y-auto">
+        <div
+          v-for="(list, listIndex) in state.filesToUpload"
+          :key="list.name"
+          class="flex h-[72px] space-x-4 rounded-xl border py-4 pl-[14px] pr-2"
+        >
+          <v-avatar
+            icon="i-heroicons-solid-table-cells"
+            variant="tonal"
+            scale="32px"
+            style="--v-icon-size: 1rem"
+          />
+
+          <div class="flex-1">
             <v-text
-              variant="body-2"
-              class="mt-3"
+              class="!text-[#344054]"
+              variant="subtitle-2"
             >
-              <span class="font-bold text-primary-600">Click to upload</span>
-              or drag and drop
+              {{ list.name }}
             </v-text>
-
-            <span class="text-xs">CSV, XLS, XLSX, or TXT</span>
+            <v-text variant="body-2">{{
+              humanReadableFileSize(list.size)
+            }}</v-text>
           </div>
-        </div>
 
-        <input
-          ref="fileInput"
-          type="file"
-          multiple
-          accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel, text/plain"
-          class="hidden"
-          @change="handleFileInput"
-        />
-
-        <!-- email list cards -->
-        <div class="mt-4 max-h-[20rem] space-y-3 overflow-y-auto">
-          <div
-            v-for="(list, listIndex) in state.filesToUpload"
-            :key="list.name"
-            class="flex h-[72px] space-x-4 rounded-xl border py-4 pl-[14px] pr-2"
-          >
-            <v-avatar
-              icon="i-heroicons-solid-table-cells"
-              variant="tonal"
-              scale="32px"
-              style="--v-icon-size: 1rem"
-            />
-
-            <div class="flex-1">
-              <v-text
-                class="!text-[#344054]"
-                variant="subtitle-2"
-              >
-                {{ list.name }}
-              </v-text>
-              <v-text variant="body-2">{{
-                humanReadableFileSize(list.size)
-              }}</v-text>
-            </div>
-
-            <v-button
-              icon="i-heroicons-trash"
-              color="light"
-              variant="text"
-              class="-mt-2"
-              @click="removeFilesFromUploadList(listIndex)"
-            />
-          </div>
+          <v-button
+            icon="i-heroicons-trash"
+            color="light"
+            variant="text"
+            class="-mt-2"
+            @click="removeFilesFromUploadList(listIndex)"
+          />
         </div>
       </div>
+    </div>
 
-      <div class="mt-8 flex space-x-4">
-        <v-button
-          text="Cancel"
-          variant="outlined"
-          color="light"
-          block
-          @click="handleCancel"
-        />
-        <v-button
-          text="Upload"
-          block
-          :disabled="state.filesToUpload.length === 0"
-          @click="handleUpload"
-        />
-      </div>
+    <div class="mt-8 flex space-x-4">
+      <v-button
+        text="Cancel"
+        variant="outlined"
+        color="light"
+        block
+        @click="handleCancel"
+      />
+      <v-button
+        text="Upload"
+        block
+        :disabled="state.filesToUpload.length === 0"
+        @click="handleUpload"
+      />
     </div>
   </v-dialog>
 </template>

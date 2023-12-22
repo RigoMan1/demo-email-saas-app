@@ -51,8 +51,8 @@ const dialog = computed({
 <template>
   <v-dialog
     v-model="dialog"
-    class="max-w-[40rem]"
     persistent
+    width="640px"
   >
     <simple-card
       title="New Credits Subscription"

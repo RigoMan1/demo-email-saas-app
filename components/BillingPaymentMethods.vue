@@ -232,7 +232,7 @@ function setDefaultPaymentMethod(number: string) {
 
   <v-dialog
     v-model="dialogs.paymentMethodForm"
-    class="max-w-[636px]"
+    width="636px"
   >
     <simple-card
       title="Add Payment Method"
