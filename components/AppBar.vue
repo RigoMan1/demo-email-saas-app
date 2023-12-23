@@ -122,6 +122,7 @@ const { dialogs, openDialog } = useDialogManager({
 }
 
 .appbar-link__text {
+  @apply font-medium;
   color: #9c99a4;
 }
 

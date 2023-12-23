@@ -5,9 +5,9 @@
   flex-direction: column;
   justify-content: space-between;
   max-width: 100%;
-  position: relative;
   transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transition-property: height, width, transform, max-width, left, right, top, bottom, box-shadow;
+  transition-property: height, width, transform, max-width, left, right, top,
+    bottom, box-shadow;
   width: 100%;
 }
 

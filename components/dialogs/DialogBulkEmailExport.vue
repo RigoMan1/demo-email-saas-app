@@ -118,17 +118,16 @@ const options = [
             <div class="mt-2 flex">
               <v-text variant="subtitle-1">Includes:</v-text>
               <div class="ml-6 flex flex-wrap gap-2">
-                <v-chip
+                <email-table-status-chip
                   v-for="status in emailStatusValues.toSpliced(0, 1)"
                   :key="status"
-                  :text="status"
-                  :color="emailStatusColors[status]"
+                  :status="status"
                 />
-                <v-chip
+                <email-table-attribute-icon
                   v-for="val in ['Free', 'Role', 'Accept-All']"
                   :key="val"
-                  :text="val"
-                  color="light"
+                  :attribute="val.toLowerCase().replace('-', '_')"
+                  chip
                 />
               </div>
             </div>

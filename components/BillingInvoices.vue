@@ -115,12 +115,12 @@ const invoices = [
         </table>
       </div>
 
-      <div class="border-t px-8 py-4">
+      <div class="border-t px-8 py-2">
         <v-button
           variant="text"
           unstyled
           text="See older invoices"
-          class="rounded px-1 text-base font-medium text-primary-600"
+          class="rounded-md px-3 py-2 text-base font-medium text-primary-600 -ml-3"
         />
       </div>
     </template>

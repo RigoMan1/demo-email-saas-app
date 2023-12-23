@@ -116,7 +116,7 @@ function clearActiveRow() {
                 class="inline-block"
               >
                 <email-table-attribute-icon
-                  class="text-gray-300"
+                  class="text-gray-400/80"
                   :attribute="attribute"
                 />
               </div>

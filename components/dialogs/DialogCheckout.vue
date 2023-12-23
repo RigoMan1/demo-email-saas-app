@@ -133,8 +133,9 @@ function purchase() {
         <v-button
           block
           class="mb-2 !bg-[#FFC34B]"
-          text="PayPal"
-        />
+        >
+          <nuxt-img src="/images/paypal.svg" />
+        </v-button>
       </template>
     </simple-card>
   </v-dialog>

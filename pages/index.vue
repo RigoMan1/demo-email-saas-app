@@ -31,7 +31,10 @@ const showSkeleton = computed(() => {
 </script>
 
 <template>
-  <div class="relative h-full">
+  <div
+    class="relative h-full"
+    :class="!selectedList ? 'bg-[#F4F6F9]' : 'bg-white'"
+  >
     <bulk-email-nav-drawer v-model="selectedList" />
 
     <dialog-bulk-email-uploader
@@ -130,6 +133,8 @@ const showSkeleton = computed(() => {
             persistent
             contained
             width="695px"
+            content-class="top-24"
+            scroll-strategy="block"
           >
             <cta-card
               title="Verify your list to see the results."

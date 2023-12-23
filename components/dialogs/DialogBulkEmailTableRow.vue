@@ -37,10 +37,7 @@ const emit = defineEmits(['close']);
         </v-text>
 
         <div class="flex-1" />
-        <!-- <v-chip
-          :text="email?.status"
-          :color="emailStatusColors[email?.status]"
-        /> -->
+
         <email-table-status-chip :status="email?.status" />
       </div>
 

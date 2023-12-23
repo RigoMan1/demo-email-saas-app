@@ -146,7 +146,9 @@ watch(selectedList, (newVal) => {
               v-if="list.status === 'unverified'"
               text="Verify"
               prepend-icon="i-heroicons-check"
-              color="success"
+              :color="null"
+              :variant="null"
+              class="bg-[#56D95C] !text-[#205022]"
               @click="verifyEmails(list.id)"
             />
 

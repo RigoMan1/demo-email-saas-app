@@ -14,7 +14,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="-mx-4 overflow-auto px-4">
+  <div class="-mx-4 overflow-auto px-4 lg:px-5">
     <table class="min-w-full">
       <thead class="mb-1 h-[25px] scale-x-[1.025] bg-gray-100">
         <tr>

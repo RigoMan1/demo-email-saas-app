@@ -3,6 +3,7 @@ import {} from '~/modules/sui/runtime/components/VIcon/VIcon.vue';
 
 defineProps<{
   attribute: string;
+  chip: boolean;
 }>();
 
 const iconMap: Record<string, string> = {
@@ -18,10 +19,16 @@ const tooltipVisible = ref(false);
 <template>
   <div>
     <v-icon
-      v-if="attribute"
+      v-if="attribute && !chip"
       :name="iconMap[attribute]"
       @mouseover="tooltipVisible = true"
       @mouseleave="tooltipVisible = false"
+    />
+
+    <v-chip
+      v-if="attribute && chip"
+      :text="attribute"
+      color="light"
     />
 
     <v-tooltip
