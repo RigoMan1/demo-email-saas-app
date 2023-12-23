@@ -71,7 +71,7 @@ function clearActiveRow() {
 
 <template>
   <div>
-    <dialog-bulk-email-table-row
+    <dialog-bulk-table-row
       v-model="dialogs.emailData"
       :email="activeRow || ({} as EmailSchema)"
       @close="
@@ -84,7 +84,7 @@ function clearActiveRow() {
       <v-heading-2>Emails</v-heading-2>
       <div class="flex-1" />
 
-      <bulk-email-table-filter
+      <bulk-table-filter
         v-model="activeFilter"
         :emails="props.emails"
       />

@@ -72,7 +72,7 @@ watch(selectedList, (newVal) => {
           "
         />
 
-        <dialog-bulk-email-uploader
+        <dialog-bulk-uploader
           v-model="dialogs.uploadList"
           @close="closeDialog('uploadList')"
         />

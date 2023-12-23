@@ -35,9 +35,9 @@ const showSkeleton = computed(() => {
     class="relative h-full"
     :class="!selectedList ? 'bg-[#F4F6F9]' : 'bg-white'"
   >
-    <bulk-email-nav-drawer v-model="selectedList" />
+    <bulk-nav-drawer v-model="selectedList" />
 
-    <dialog-bulk-email-uploader
+    <dialog-bulk-uploader
       v-model="dialogs.uploadList"
       @close="closeDialog('uploadList')"
     />
@@ -61,13 +61,13 @@ const showSkeleton = computed(() => {
 
       <!-- ================================ TABLE ================================= -->
       <template v-else-if="selectedList[0].status === 'verified'">
-        <bulk-email-table-header />
+        <bulk-table-header />
 
-        <bulk-email-stats />
+        <bulk-stats />
 
         <v-divider class="mb-6 mt-8 sm:mb-8 sm:mt-12" />
 
-        <bulk-email-table :emails="selectedList[0].data" />
+        <bulk-table :emails="selectedList[0].data" />
       </template>
 
       <template v-if="showSkeleton">
@@ -111,17 +111,17 @@ const showSkeleton = computed(() => {
         </div>
 
         <template v-if="isProcessing">
-          <bulk-email-stats />
+          <bulk-stats />
         </template>
 
-        <bulk-email-table-head-skeleton
+        <bulk-table-head-skeleton
           v-if="!isProcessing"
           :class="{
             'mt-20': IsUnverified,
           }"
         />
 
-        <bulk-email-table-skeleton />
+        <bulk-table-skeleton />
 
         <div
           v-if="selectedList && selectedList[0].status === 'unverified'"

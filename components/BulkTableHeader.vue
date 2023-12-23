@@ -73,13 +73,13 @@ const listNameSchema = object({
       }"
       class="flex items-center space-x-3 sm:justify-end"
     >
-      <dialog-bulk-email-recent-exports
+      <dialog-bulk-recent-exports
         v-model="dialogs.recentExports"
         @new-export="openDialog('export')"
         @close="closeDialog('recentExports')"
       />
 
-      <dialog-bulk-email-export
+      <dialog-bulk-export
         v-model="dialogs.export"
         @close="closeDialog('export')"
       />

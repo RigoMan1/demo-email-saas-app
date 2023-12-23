@@ -1,9 +1,9 @@
 <script setup lang="ts"></script>
 
 <template>
-  <bulk-email-stat-grid />
+  <bulk-stat-grid />
 
-  <bulk-email-stat-bar
+  <bulk-stat-bar
     class="mt-6"
     :percent-values="[25, 25, 20, 20, 10]"
   />
