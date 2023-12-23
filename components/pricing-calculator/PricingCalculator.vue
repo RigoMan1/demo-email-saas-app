@@ -21,9 +21,9 @@ const dialog = computed({
     persistent
     width="1084px"
   >
-    <div class="rounded-xl border border-gray-200 bg-white shadow">
+    <div class="rounded-xl border border-gray-200 bg-white shadow overflow-auto">
       <v-toolbar
-        class="border-b border-gray-200 pl-10 pr-4"
+        class="border-b border-gray-200 pl-10 pr-4 sticky top-0 z-10 bg-white"
         title="Buy Credits"
       >
         <template #append>

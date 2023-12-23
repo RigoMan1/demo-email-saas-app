@@ -43,6 +43,7 @@ function purchase() {
     <simple-card
       title="Complete your order"
       closeable
+      sticky
       @close="dialog = false"
     >
       <template #content>
@@ -134,7 +135,10 @@ function purchase() {
           block
           class="mb-2 !bg-[#FFC34B]"
         >
-          <nuxt-img src="/images/paypal.svg" />
+          <nuxt-img
+            class="h-6"
+            src="/images/paypal.svg"
+          />
         </v-button>
       </template>
     </simple-card>

@@ -57,6 +57,7 @@ const dialog = computed({
     <simple-card
       title="New Credits Subscription"
       closeable
+      sticky
       @close="dialog = false"
     >
       <template #content>

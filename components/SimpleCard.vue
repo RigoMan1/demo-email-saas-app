@@ -2,17 +2,22 @@
 defineProps<{
   title?: string;
   closeable?: boolean;
+  sticky?: boolean;
 }>();
 
 const emit = defineEmits(['close']);
 </script>
 
 <template>
-  <div class="rounded-xl border border-gray-200 bg-white shadow">
+  <div
+    class="rounded-xl border border-gray-200 bg-white shadow"
+    :class="{ 'overflow-auto': sticky }"
+  >
     <!-- header -->
     <v-toolbar
       v-if="title"
       class="border-b border-gray-200 pl-8 pr-4"
+      :class="{ 'simple-card--sticky': sticky }"
       :title="title"
     >
       <template #append>
@@ -50,3 +55,9 @@ const emit = defineEmits(['close']);
     </div>
   </div>
 </template>
+
+<style>
+.simple-card--sticky {
+  @apply sticky top-0 z-10 bg-white;
+}
+</style>

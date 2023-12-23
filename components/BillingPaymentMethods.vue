@@ -237,6 +237,7 @@ function setDefaultPaymentMethod(number: string) {
     <simple-card
       title="Add Payment Method"
       closeable
+      sticky
       @close="closeDialog('paymentMethodForm')"
     >
       <div class="p-8">

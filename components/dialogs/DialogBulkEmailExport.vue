@@ -33,9 +33,9 @@ const options = [
 
 <template>
   <v-dialog width="813px">
-    <div class="space-y-10 rounded-lg bg-white p-10 px-8 pt-4 shadow-xl">
+    <div class="overflow-auto rounded-lg bg-white shadow-xl">
       <!-- header -->
-      <div class="flex items-center">
+      <div class="sticky top-0 z-10 flex items-center bg-white px-8 pt-5">
         <v-heading-2>Select the emails you would like to download</v-heading-2>
         <div class="flex-1" />
         <v-button
@@ -43,11 +43,12 @@ const options = [
           size="xl"
           color="light"
           variant="text"
+          class="-mr-3"
           @click="emit('close')"
         />
       </div>
       <!-- main -->
-      <div class="max-h-[15rem] overflow-y-auto sm:max-h-full">
+      <div class="mt-8 max-h-[15rem] overflow-y-auto px-8 sm:max-h-full">
         <v-item-group>
           <v-grid>
             <v-item
@@ -96,7 +97,7 @@ const options = [
       </div>
 
       <!-- footer -->
-      <div>
+      <div class="mt-10 px-8 pb-10">
         <v-grid>
           <v-cell
             :span-x="{

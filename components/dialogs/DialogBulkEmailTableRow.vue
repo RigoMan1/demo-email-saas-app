@@ -9,9 +9,9 @@ const emit = defineEmits(['close']);
 
 <template>
   <v-dialog width="500px">
-    <div class="divide-y rounded-lg bg-white shadow-xl">
+    <div class="divide-y overflow-auto rounded-lg bg-white shadow-xl">
       <!-- email -->
-      <div class="flex items-center p-4">
+      <div class="sticky top-0 z-10 flex items-center bg-white p-4">
         <v-avatar icon="i-heroicons-solid-at-symbol" />
         <v-heading-4 class="ml-3 truncate text-[#101828]">{{
           email?.email
@@ -28,7 +28,8 @@ const emit = defineEmits(['close']);
 
       <!-- status -->
       <div class="row">
-        <v-icon name="i-heroicons-solid-information-circle" />
+        <v-icon name="i-heroicons-solid-information-circle " />
+
         <v-text
           class="ml-2"
           variant="subtitle-1"

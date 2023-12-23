@@ -15,7 +15,7 @@ function handleNext() {
 </script>
 
 <template>
-  <div class="mt-16 h-full px-14">
+  <div class="h-full px-14 pt-16">
     <div class="flex items-center space-x-4">
       <v-heading-2
         tag="label"
