@@ -1,34 +1,68 @@
 <script setup lang="ts">
 import {
-  emailStatusColors,
   emailStatusValues,
+  emailAttributeValues,
 } from '@/stores/useBulkEmailStore';
+import type { EmailAttribute, EmailStatus } from '@/stores/useBulkEmailStore';
 
 const emit = defineEmits(['close', 'update:modelValue']);
 
-const options = [
+type IncludesType = EmailStatus | EmailAttribute;
+
+interface ExportOption {
+  icon: string;
+  title: string;
+  description: string;
+  includes: IncludesType[];
+}
+
+const options: ExportOption[] = [
   {
     icon: 'i-heroicons-solid-shield-check',
     title: 'Maximum Deliverability',
     description: 'Includes only deliverable emails',
+    includes: ['deliverable', 'free'],
   },
   {
     icon: 'i-heroicons-solid-paper-airplane',
     title: 'Maximum Reach',
     description: 'Most popular choice for email marketing',
+    includes: ['deliverable', 'risky', 'unknown', 'free', 'role', 'accept_all'],
   },
   {
     icon: 'i-heroicons-solid-hand-thumb-down',
     title: 'Only Bad Emails',
     description: 'Includes only undeliverable emails',
+    includes: ['undeliverable', 'free', 'role', 'accept_all', 'disposable'],
   },
+
   {
     icon: 'i-heroicons-solid-table-cells',
     title: 'Everything',
     description:
       'Includes all emails so you can do your own filtering & analysis',
+    includes: [
+      'deliverable',
+      'risky',
+      'unknown',
+      'undeliverable',
+      'free',
+      'role',
+      'accept_all',
+      'disposable',
+    ],
   },
 ];
+
+function isEmailStatus(val: IncludesType): val is EmailStatus {
+  return emailStatusValues.includes(val as EmailStatus);
+}
+
+function isEmailAttribute(val: IncludesType): val is EmailAttribute {
+  return emailAttributeValues.includes(val as EmailAttribute);
+}
+
+const selectedOption = ref<ExportOption>(options[1]);
 </script>
 
 <template>
@@ -49,7 +83,7 @@ const options = [
       </div>
       <!-- main -->
       <div class="mt-8 max-h-[15rem] overflow-y-auto px-8 sm:max-h-full">
-        <v-item-group>
+        <v-item-group v-model="selectedOption">
           <v-grid>
             <v-item
               v-for="option in options"
@@ -119,17 +153,19 @@ const options = [
             <div class="mt-2 flex">
               <v-text variant="subtitle-1">Includes:</v-text>
               <div class="ml-6 flex flex-wrap gap-2">
-                <email-table-status-chip
-                  v-for="status in emailStatusValues.toSpliced(0, 1)"
-                  :key="status"
-                  :status="status"
-                />
-                <email-table-attribute-icon
-                  v-for="val in ['Free', 'Role', 'Accept-All']"
-                  :key="val"
-                  :attribute="val.toLowerCase().replace('-', '_')"
-                  chip
-                />
+                <template v-for="val in selectedOption.includes">
+                  <email-table-status-chip
+                    v-if="isEmailStatus(val)"
+                    :key="val"
+                    :status="val"
+                  />
+                  <email-table-attribute-icon
+                    v-if="isEmailAttribute(val)"
+                    :key="val"
+                    :attribute="val.toLowerCase().replace('-', '_')"
+                    chip
+                  />
+                </template>
               </div>
             </div>
           </v-cell>

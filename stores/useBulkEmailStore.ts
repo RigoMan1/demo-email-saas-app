@@ -239,6 +239,14 @@ export const emailReasonValues = [
 
 export type EmailReason = (typeof emailReasonValues)[number];
 
+export const emailAttributeValues = [
+  'free',
+  'role',
+  'disposable',
+  'accept_all',
+] as const;
+export type EmailAttribute = (typeof emailAttributeValues)[number];
+
 export interface EmailSchema {
   email: string;
   reason: EmailReason;
