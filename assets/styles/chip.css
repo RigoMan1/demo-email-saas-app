@@ -65,6 +65,23 @@
   --v-chip-indicator-color: theme('colors.gray.500');
 }
 
+/* dark */
+.v-chip--dark.v-chip--color-error {
+  @apply bg-[#533A3A] text-[#F97777];
+}
+
+.v-chip--dark.v-chip--color-success {
+  @apply bg-[#314E3C] text-[#65C18A];
+}
+
+.v-chip--dark.v-chip--color-warn {
+  @apply bg-[#4F4733] text-[#A17E20];
+}
+
+.v-chip--dark.v-chip--color-light {
+  @apply bg-neutral-500/25 text-neutral-400;
+}
+
 /* sizes */
 .v-chip--size-xs {
   @apply rounded px-2 py-0.5 text-xs font-semibold;

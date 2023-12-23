@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import type { ExportType } from '@/stores/useBulkEmailStore';
 const emit = defineEmits(['close', 'newExport']);
 
-// const tableHeaders = ['export type', 'created at', 'size', 'status'];
 const tableHeaders = [
   {
     label: 'Export Type',
@@ -25,33 +25,40 @@ const tableHeaders = [
   },
 ];
 
-const recentExports = [
+interface ExportsAbridged {
+  exportType: ExportType;
+  createdAt: string;
+  size: number;
+  status: 'exporting' | 'download' | 'expired';
+}
+
+const recentExports: ExportsAbridged[] = [
   {
-    exportType: 'Everything',
+    exportType: 'everything',
     createdAt: '10/9/23 4:55 PM',
     size: 21098,
     status: 'exporting',
   },
   {
-    exportType: 'Maximum Reach',
+    exportType: 'maximum-reach',
     createdAt: '10/8/23 8:02 AM',
     size: 15744,
     status: 'download',
   },
   {
-    exportType: 'Maximum Deliverability',
+    exportType: 'maximum-deliverability',
     createdAt: '10/3/23 10:21 AM',
     size: 12203,
     status: 'download',
   },
   {
-    exportType: 'Only Bad Emails',
+    exportType: 'only-bad-emails',
     createdAt: '9/22/23 6:36 PM',
     size: 6553,
     status: 'expired',
   },
   {
-    exportType: 'Maximum Deliverability',
+    exportType: 'everything',
     createdAt: '10/3/23 10:21 AM',
     size: 12203,
     status: 'expired',
@@ -96,9 +103,9 @@ const recentExports = [
           >
             <td class="whitespace-nowrap">
               <v-heading-4 tag="span">{{ item.exportType }}</v-heading-4>
-              <v-icon
-                name="i-heroicons-solid-information-circle"
-                class="ml-2 text-gray-300"
+              <email-export-type-info-icon
+                :export-type="item.exportType"
+                class="ml-2"
               />
             </td>
 

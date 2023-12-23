@@ -1,68 +1,16 @@
 <script setup lang="ts">
 import {
-  emailStatusValues,
-  emailAttributeValues,
+  isEmailAttribute,
+  isEmailStatus,
+  exportTypesMap,
 } from '@/stores/useBulkEmailStore';
-import type { EmailAttribute, EmailStatus } from '@/stores/useBulkEmailStore';
+import type { ExportTypeInfo } from '@/stores/useBulkEmailStore';
 
 const emit = defineEmits(['close', 'update:modelValue']);
 
-type IncludesType = EmailStatus | EmailAttribute;
-
-interface ExportOption {
-  icon: string;
-  title: string;
-  description: string;
-  includes: IncludesType[];
-}
-
-const options: ExportOption[] = [
-  {
-    icon: 'i-heroicons-solid-shield-check',
-    title: 'Maximum Deliverability',
-    description: 'Includes only deliverable emails',
-    includes: ['deliverable', 'free'],
-  },
-  {
-    icon: 'i-heroicons-solid-paper-airplane',
-    title: 'Maximum Reach',
-    description: 'Most popular choice for email marketing',
-    includes: ['deliverable', 'risky', 'unknown', 'free', 'role', 'accept_all'],
-  },
-  {
-    icon: 'i-heroicons-solid-hand-thumb-down',
-    title: 'Only Bad Emails',
-    description: 'Includes only undeliverable emails',
-    includes: ['undeliverable', 'free', 'role', 'accept_all', 'disposable'],
-  },
-
-  {
-    icon: 'i-heroicons-solid-table-cells',
-    title: 'Everything',
-    description:
-      'Includes all emails so you can do your own filtering & analysis',
-    includes: [
-      'deliverable',
-      'risky',
-      'unknown',
-      'undeliverable',
-      'free',
-      'role',
-      'accept_all',
-      'disposable',
-    ],
-  },
-];
-
-function isEmailStatus(val: IncludesType): val is EmailStatus {
-  return emailStatusValues.includes(val as EmailStatus);
-}
-
-function isEmailAttribute(val: IncludesType): val is EmailAttribute {
-  return emailAttributeValues.includes(val as EmailAttribute);
-}
-
-const selectedOption = ref<ExportOption>(options[1]);
+const selectedOption = ref<ExportTypeInfo>(
+  exportTypesMap['maximum-deliverability']
+);
 </script>
 
 <template>
@@ -86,9 +34,9 @@ const selectedOption = ref<ExportOption>(options[1]);
         <v-item-group v-model="selectedOption">
           <v-grid>
             <v-item
-              v-for="option in options"
+              v-for="option in exportTypesMap"
               v-slot="{ select, isSelected }"
-              :key="option.title"
+              :key="option.label"
               :value="option"
             >
               <v-cell
@@ -112,7 +60,7 @@ const selectedOption = ref<ExportOption>(options[1]);
 
                 <div class="ml-3">
                   <v-heading-4 class="text-[#101828]">
-                    {{ option.title }}
+                    {{ option.label }}
                   </v-heading-4>
                   <v-text class="mt-2 !leading-normal">{{
                     option.description

@@ -2,6 +2,65 @@ import { defineStore } from 'pinia';
 import { reactive } from 'vue';
 import type { Color } from '~/modules/sui/runtime/composables/color';
 
+export type ExportType =
+  | 'everything'
+  | 'maximum-reach'
+  | 'maximum-deliverability'
+  | 'only-bad-emails';
+
+export type IncludesType = EmailStatus | EmailAttribute;
+export interface ExportTypeInfo {
+  icon: string;
+  label: string;
+  description: string;
+  includes: IncludesType[];
+}
+
+export const exportTypesMap: Record<ExportType, ExportTypeInfo> = {
+  'maximum-deliverability': {
+    icon: 'i-heroicons-solid-shield-check',
+    label: 'Maximum Deliverability',
+    description: 'Includes only deliverable emails',
+    includes: ['deliverable', 'free'],
+  },
+  'only-bad-emails': {
+    icon: 'i-heroicons-solid-hand-thumb-down',
+    label: 'Only Bad Emails',
+    description: 'Includes only undeliverable emails',
+    includes: ['undeliverable', 'free', 'role', 'accept_all', 'disposable'],
+  },
+  'maximum-reach': {
+    icon: 'i-heroicons-solid-paper-airplane',
+    label: 'Maximum Reach',
+    description: 'Most popular choice for email marketing',
+    includes: ['deliverable', 'risky', 'unknown', 'free', 'role', 'accept_all'],
+  },
+  everything: {
+    icon: 'i-heroicons-solid-table-cells',
+    label: 'Everything',
+    description:
+      'Includes all emails so you can do your own filtering & analysis',
+    includes: [
+      'deliverable',
+      'risky',
+      'unknown',
+      'undeliverable',
+      'free',
+      'role',
+      'accept_all',
+      'disposable',
+    ],
+  },
+};
+
+export function isEmailStatus(val: IncludesType): val is EmailStatus {
+  return emailStatusValues.includes(val as EmailStatus);
+}
+
+export function isEmailAttribute(val: IncludesType): val is EmailAttribute {
+  return emailAttributeValues.includes(val as EmailAttribute);
+}
+
 const sampleData = [
   {
     email: 'brooke20@brown.info',
@@ -245,6 +304,7 @@ export const emailAttributeValues = [
   'disposable',
   'accept_all',
 ] as const;
+
 export type EmailAttribute = (typeof emailAttributeValues)[number];
 
 export interface EmailSchema {
