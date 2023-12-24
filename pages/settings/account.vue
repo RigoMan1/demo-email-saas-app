@@ -3,10 +3,12 @@ import type {
   OrganizationMembershipResource,
   OrganizationInvitationResource,
 } from '@clerk/types';
+import { useUser } from 'vue-clerk';
 
 import { string, object } from 'yup';
 
-const { activeOrg, activeOrgMemberships, activeOrgPendingInvites, user } =
+const { user } = useUser();
+const { activeOrg, activeOrgMemberships, activeOrgPendingInvites } =
   storeToRefs(useClerkStore());
 
 const { dialogs, closeDialog, openDialog } = useDialogManager({
@@ -190,7 +192,7 @@ const clearSelectedMember = () => {
 </script>
 
 <template>
-   <vee-form
+  <vee-form
     v-slot="{ values, handleSubmit, resetField }"
     :validation-schema="teamNameSchema"
   >
