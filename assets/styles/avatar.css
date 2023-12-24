@@ -15,7 +15,7 @@
 }
 
 .v-avatar--color-light {
-  @apply bg-gray-300 text-gray-600;
+  @apply bg-gray-200 text-gray-500;
 }
 
 .v-avatar--color-dark {
@@ -26,7 +26,7 @@
   @apply bg-[#39363F] text-[#9C99A4];
 }
 
-.v-avatar--variant-filled {
+.v-avatar--variant-filled:not(.v-avatar--color-light) {
   @apply text-white;
 }
 

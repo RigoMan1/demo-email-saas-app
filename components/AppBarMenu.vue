@@ -46,9 +46,45 @@ const { execute: createNewTeam, pending: createNewTeamLoading } = useAsyncClerk(
     navigateTo('/settings/account');
   })
 );
+
+const emit = defineEmits(['buy-credits']);
 </script>
 
 <template>
+  <app-bar-mobile-menu @buy-credits="emit('buy-credits')">
+    <ProfileInfoTile
+      v-if="!activeOrg && user"
+      :personal-account="user"
+      active
+      hide-chip
+      clickable
+      @click="openDialog('switchTeamMenu')"
+    >
+      <v-button
+        size="xs"
+        variant="text"
+        color="light"
+        class="ml-auto rounded"
+      >
+        <v-icon name="i-heroicons-chevron-up-down" />
+      </v-button>
+    </ProfileInfoTile>
+    <ProfileInfoTile
+      v-else-if="activeOrg"
+      :org-active="activeOrg"
+      active
+      hide-chip
+      clickable
+      @click="openDialog('switchTeamMenu')"
+    >
+      <v-icon
+        size="base"
+        class="!m-0 !p-0"
+        name="i-heroicons-chevron-up-down"
+      />
+    </ProfileInfoTile>
+  </app-bar-mobile-menu>
+
   <dialog-alert
     v-model="dialogs.confirmDeleteUser"
     icon="i-heroicons-exclamation-circle"
@@ -64,7 +100,7 @@ const { execute: createNewTeam, pending: createNewTeamLoading } = useAsyncClerk(
 
   <v-button
     unstyled
-    class="ml-5 max-h-[4rem] rounded-full pr-2 text-white"
+    class="ml-5 hidden max-h-[4rem] rounded-full pr-2 text-white md:block"
     @click="openDialog('rootMenu')"
   >
     <v-avatar tag="span">

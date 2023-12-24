@@ -14,65 +14,11 @@ const { dialogs, openDialog } = useDialogManager({
         purple
       />
 
-      <div class="ml-16 hidden space-x-2 lg:flex">
-        <v-button
-          variant="text"
-          color="white"
-          class="!rounded-full hover:bg-primary-500"
-          active-class="active-appbar-link"
-          to="/"
-        >
-          <span class="appbar-link__text"> Bulk </span>
-          <template #prepend>
-            <v-avatar
-              size="xs"
-              class="-ml-1 text-white"
-              color="dark"
-              icon="i-heroicons-envelope"
-            />
-          </template>
-        </v-button>
-
-        <v-button
-          variant="text"
-          color="white"
-          class="!rounded-full hover:bg-primary-500"
-          active-class="active-appbar-link"
-          to="/single"
-        >
-          <span class="appbar-link__text"> Single </span>
-          <template #prepend>
-            <v-avatar
-              size="xs"
-              class="-ml-1 text-white"
-              color="dark"
-              icon="i-heroicons-at-symbol"
-            />
-          </template>
-        </v-button>
-
-        <v-button
-          variant="text"
-          color="white"
-          class="!rounded-full hover:bg-primary-500"
-          active-class="active-appbar-link"
-          to="/api"
-        >
-          <span class="appbar-link__text"> API </span>
-          <template #prepend>
-            <v-avatar
-              size="xs"
-              class="-ml-1 text-white"
-              color="dark"
-              icon="i-heroicons-code-bracket"
-            />
-          </template>
-        </v-button>
-      </div>
+      <app-bar-page-links class="hidden md:ml-8 md:flex lg:ml-16" />
 
       <div class="flex-1" />
 
-      <div class="hidden items-center sm:flex">
+      <div class="hidden items-center md:flex">
         <div class="text-right leading-none">
           <v-heading-2 class="text-[#D7D5DE]">2,856</v-heading-2>
           <span class="text-[13px] text-[#9C99A4]"> Credit Balance </span>
@@ -110,23 +56,9 @@ const { dialogs, openDialog } = useDialogManager({
         <dialog-checkout v-model="dialogs.checkOut" />
       </div>
 
-      <AppBarMenu />
+      <AppBarMenu @buy-credits="openDialog('creditSubscription')" />
     </div>
   </VAppBar>
 </template>
 
-<style>
-.active-appbar-link .v-avatar {
-  background-color: theme('colors.primary.600');
-  color: #fff;
-}
-
-.appbar-link__text {
-  @apply font-medium;
-  color: #9c99a4;
-}
-
-.active-appbar-link .appbar-link__text {
-  color: #e7e4ee;
-}
-</style>
+<style></style>
