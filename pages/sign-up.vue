@@ -142,7 +142,7 @@ async function signUpWith(strategy: any) {
 
     <!-- Feature Cards Section -->
     <div
-      class="su-gradient-bg hidden w-1/2 flex-col items-center pt-16 text-white lg:flex"
+      class="su-gradient-bg hidden w-1/2 flex-col items-center pt-16 lg:flex"
     >
       <v-heading-1
         class="mt-[6vh] max-w-[400px] text-center !leading-normal text-white"

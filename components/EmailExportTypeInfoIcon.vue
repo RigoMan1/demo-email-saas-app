@@ -28,7 +28,7 @@ const exportTypeInfo = computed(() => exportTypesMap[props.exportType]);
       location="top center"
     >
       <div class="v-tooltip__content">
-        <v-heading-3 class="text-white">
+        <v-heading-3 class="text-[#D7D5DE]" bd>
           {{ exportTypeInfo.label }}
         </v-heading-3>
         <v-text class="mt-2"> {{ exportTypeInfo.description }} </v-text>

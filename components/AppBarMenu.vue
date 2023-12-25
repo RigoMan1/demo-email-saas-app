@@ -100,7 +100,7 @@ const emit = defineEmits(['buy-credits']);
 
   <v-button
     unstyled
-    class="ml-5 hidden max-h-[4rem] rounded-full pr-2 text-white md:block"
+    class="ml-5 hidden max-h-[4rem] rounded-full pr-2 md:block"
     @click="openDialog('rootMenu')"
   >
     <v-avatar tag="span">
@@ -115,7 +115,7 @@ const emit = defineEmits(['buy-credits']);
 
     <v-icon
       size="sm"
-      class="ml-1 text-white"
+      class="ml-1 text-[#9C99A4]"
       name="i-heroicons-chevron-down"
     />
   </v-button>

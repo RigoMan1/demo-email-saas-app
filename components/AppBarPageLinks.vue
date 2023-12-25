@@ -17,7 +17,8 @@ defineProps<{
       <template #prepend>
         <v-avatar
           size="xs"
-          class="-ml-1 text-white"
+          class="-ml-1"
+          :class="light ? 'text-[#6C7789]' : '!text-[#E7E4EE]'"
           :color="light ? 'light' : 'dark'"
           icon="i-heroicons-envelope"
         />
@@ -35,7 +36,8 @@ defineProps<{
       <template #prepend>
         <v-avatar
           size="xs"
-          class="-ml-1 text-white"
+          class="-ml-1"
+          :class="light ? 'text-[#6C7789]' : '!text-[#E7E4EE]'"
           :color="light ? 'light' : 'dark'"
           icon="i-heroicons-at-symbol"
         />
@@ -53,7 +55,8 @@ defineProps<{
       <template #prepend>
         <v-avatar
           size="xs"
-          class="-ml-1 text-white"
+          class="-ml-1"
+          :class="light ? 'text-[#6C7789]' : '!text-[#E7E4EE]'"
           :color="light ? 'light' : 'dark'"
           icon="i-heroicons-code-bracket"
         />
