@@ -129,7 +129,7 @@ const showSkeleton = computed(() => {
         >
           <v-dialog
             :model-value="true"
-            style="z-index: 1000"
+            style="z-index: 500"
             persistent
             contained
             width="695px"
