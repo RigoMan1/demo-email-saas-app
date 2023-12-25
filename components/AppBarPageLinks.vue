@@ -5,20 +5,23 @@ defineProps<{
 </script>
 
 <template>
-  <div class="space-x-2">
+  <div
+    class="space-x-2"
+    :class="{ 'appbar--light': light }"
+  >
     <v-button
       variant="text"
       color="white"
       class="!rounded-full hover:bg-primary-500"
-      :active-class="light ? 'active-appbar-link--light' : 'active-appbar-link'"
+      active-class="appbar-link--active"
       to="/"
     >
-      <span class="appbar-link__text font-medium"> Bulk </span>
+      <span class="appbar-link__text"> Bulk </span>
       <template #prepend>
         <v-avatar
           size="xs"
           class="-ml-1"
-          :class="light ? 'text-[#6C7789]' : '!text-[#E7E4EE]'"
+          :class="light ? 'text-[#6C7789]' : '!text-[#9C99A4]'"
           :color="light ? 'light' : 'dark'"
           icon="i-heroicons-envelope"
         />
@@ -29,15 +32,15 @@ defineProps<{
       variant="text"
       color="white"
       class="!rounded-full hover:bg-primary-500"
-      :active-class="light ? 'active-appbar-link--light' : 'active-appbar-link'"
+      active-class="appbar-link--active"
       to="/single"
     >
-      <span class="appbar-link__text font-medium"> Single </span>
+      <span class="appbar-link__text"> Single </span>
       <template #prepend>
         <v-avatar
           size="xs"
           class="-ml-1"
-          :class="light ? 'text-[#6C7789]' : '!text-[#E7E4EE]'"
+          :class="light ? 'text-[#6C7789]' : '!text-[#9C99A4]'"
           :color="light ? 'light' : 'dark'"
           icon="i-heroicons-at-symbol"
         />
@@ -48,15 +51,15 @@ defineProps<{
       variant="text"
       color="white"
       class="!rounded-full hover:bg-primary-500"
-      :active-class="light ? 'active-appbar-link--light' : 'active-appbar-link'"
+      active-class="appbar-link--active"
       to="/api"
     >
-      <span class="appbar-link__text font-medium"> API </span>
+      <span class="appbar-link__text"> API </span>
       <template #prepend>
         <v-avatar
           size="xs"
           class="-ml-1"
-          :class="light ? 'text-[#6C7789]' : '!text-[#E7E4EE]'"
+          :class="light ? 'text-[#6C7789]' : '!text-[#9C99A4]'"
           :color="light ? 'light' : 'dark'"
           icon="i-heroicons-code-bracket"
         />
@@ -66,22 +69,28 @@ defineProps<{
 </template>
 
 <style>
-.active-appbar-link .v-avatar,
-.active-appbar-link--light .v-avatar {
-  background-color: theme('colors.primary.600');
-  color: #fff;
-}
-
 .appbar-link__text {
-  @apply text-neutral-400;
+  @apply font-medium text-neutral-400;
 }
 
-.active-appbar-link .appbar-link__text {
-  color: #e7e4ee;
+.appbar-link--active .appbar-link__text {
+  @apply text-[#e7e4ee];
+}
+
+.appbar-link--active .v-avatar {
+  @apply bg-primary-600 !text-[#e7e4ee];
 }
 
 /* light */
-.active-appbar-link--light .appbar-link__text {
+.appbar--light .appbar-link__text {
+  @apply text-[#6C7789];
+}
+
+.appbar--light .appbar-link--active .appbar-link__text {
   @apply text-[#344054];
+}
+
+.appbar--light .appbar-link--active .v-avatar {
+  @apply bg-primary-600 !text-[#e7e4ee];
 }
 </style>
