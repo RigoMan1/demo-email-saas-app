@@ -106,7 +106,10 @@ const dialog = computed({
           <v-cell
             v-for="preset in presets"
             :key="preset.label"
-            span-x="4"
+            :span-x="{
+              base: 12,
+              sm: 4,
+            }"
           >
             <v-button
               class="amount-cell flex-center !h-32 w-full !rounded-lg"
@@ -124,13 +127,8 @@ const dialog = computed({
                   class="!absolute right-2 top-2"
                   name="i-heroicons-solid-check-circle"
                 />
-                <label class="label cursor-pointer font-semibold">
-                  <span class="hidden lg:inline-block">
-                    {{ formatWithCommas(preset.qty) }}
-                  </span>
-                  <span class="inline-block lg:hidden">
-                    {{ abbreviateNumber(preset.qty) }}
-                  </span>
+                <label class="cursor-pointer text-2xl font-semibold">
+                  {{ formatWithCommas(preset.qty) }}
                 </label>
               </template>
               <template #append>
@@ -166,36 +164,47 @@ const dialog = computed({
       </template>
 
       <template #footer>
-        <div>
-          <div class="flex items-center space-x-2 text-[40px] leading-tight">
-            <span
-              class="relative select-none text-center font-bold text-[#101828]"
-            >
-              $00
-            </span>
-            <v-text
-              tag="span"
-              class="ml-2 inline-block"
-            >
-              /month
-            </v-text>
-          </div>
+        <!-- flex-col -->
+        <div
+          class="
+          
+          flex 
+          flex-col space-y-8 w-full justify-center items-center
 
+          sm:flex-row sm:justify-between sm:space-y-0"
+        >
           <div>
-            <v-text variant="body-2">
-              <span class="font-semibold"> $0.00</span>
+            <div class="flex items-center space-x-2 text-[40px] leading-tight">
+              <span
+                class="relative select-none text-center font-bold text-[#101828]"
+              >
+                $00
+              </span>
+              <v-text
+                tag="span"
+                class="ml-2 inline-block"
+              >
+                /month
+              </v-text>
+            </div>
 
-              <span class="ml-2">per credit</span>
-            </v-text>
+            <div>
+              <v-text variant="body-2">
+                <span class="font-semibold"> $0.00</span>
+
+                <span class="ml-2">per credit</span>
+              </v-text>
+            </div>
           </div>
-        </div>
 
-        <v-button
-          text="Next"
-          append-icon="i-heroicons-arrow-right"
-          size="xl"
-          @click="emit('checkOut')"
-        />
+          <v-button
+            text="Next"
+            append-icon="i-heroicons-arrow-right"
+            size="xl"
+            class="w-full mx-40 sm:w-auto"
+            @click="emit('checkOut')"
+          />
+        </div>
       </template>
     </simple-card>
   </v-dialog>

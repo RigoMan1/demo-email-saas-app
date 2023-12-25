@@ -102,7 +102,7 @@ function validateNumericInput(event: Event) {
   </div>
 </template>
 
-<style>
+<style scoped>
 .label {
   @apply text-xl lg:text-2xl;
 }
