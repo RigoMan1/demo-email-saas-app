@@ -7,7 +7,7 @@
 }
 
 .v-tooltip__content {
-  @apply w-[17rem] origin-top-left rounded bg-[#2D2B32] p-4 text-[#D7D5DE];
+  @apply w-[17rem] origin-top-left rounded bg-[#2D2B32] p-4 text-[#D7D5DE] text-sm;
 }
 
 /* tooltip tail */

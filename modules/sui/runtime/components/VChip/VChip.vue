@@ -14,6 +14,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  hideTooltipIndicator: {
+    type: Boolean,
+    default: false,
+  },
   ...makeColorProps(),
   ...makeSizeProps(),
   ...makeTagProps({ tag: 'span' }),
@@ -41,7 +45,7 @@ const tooltipVisible = ref(false);
     @mouseleave="tooltipVisible = false"
   >
     <span
-      v-if="slots.tooltip"
+      v-if="slots.tooltip && !hideTooltipIndicator"
       class="v-chip__tooltip-indicator"
     />
 

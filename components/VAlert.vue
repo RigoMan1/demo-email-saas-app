@@ -32,7 +32,11 @@ const { colorClasses } = useColor(props);
       size="lg"
     />
 
-    <v-text class="ml-2"> {{ text }} </v-text>
+    <v-text class="ml-2">
+      <slot>
+        {{ text }}
+      </slot>
+    </v-text>
   </div>
 </template>
 

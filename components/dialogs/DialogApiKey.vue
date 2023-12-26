@@ -133,18 +133,15 @@ const testKey = ref(false);
                 location="top center"
               >
                 <div class="v-tooltip__content">
-                  <v-text variant="body-2">
+                  <div>
                     Our API will block incoming requests unless they originate
                     from one of the IPs in this list.
-                  </v-text>
+                  </div>
 
-                  <v-text
-                    variant="body-2"
-                    class="mt-2"
-                  >
+                  <div class="mt-2">
                     If you want to allow requests from all IPs, leave this field
                     empty.
-                  </v-text>
+                  </div>
                 </div>
               </v-tooltip>
             </v-icon>
@@ -175,18 +172,15 @@ const testKey = ref(false);
                 location="top center"
               >
                 <div class="v-tooltip__content">
-                  <v-text variant="body-2">
+                  <div>
                     Our API will block incoming requests unless they belong to
                     one of the domains in this list.
-                  </v-text>
+                  </div>
 
-                  <v-text
-                    variant="body-2"
-                    class="mt-2"
-                  >
+                  <div class="mt-2">
                     If you want to allow requests from all domains, leave this
                     field empty.
-                  </v-text>
+                  </div>
                 </div>
               </v-tooltip>
             </v-icon>

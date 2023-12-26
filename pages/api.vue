@@ -2,11 +2,47 @@
 const { dialogs, openDialog } = useDialogManager({
   apiKeyManager: false,
 });
+
+export interface ApiKeysData {
+  name: string;
+  key: string;
+  type: 'public' | 'private' | 'test';
+  test: 'yes' | 'no';
+}
+
+const apiKeysData: ApiKeysData[] = [
+  {
+    name: 'live-prod-key',
+    key: 'key_235t8fvjsjs09wa4tg4w39jfa0j90a',
+    type: 'private',
+    test: 'no',
+  },
+  {
+    name: 'live-prod-key',
+    key: 'key_235t8fvjsjs09wa4tg4w39jfa0j90b',
+    type: 'public',
+    test: 'yes',
+  },
+  {
+    name: 'live-prod-key',
+    key: 'key_235t8fvjsjs09wa4tg4w39jfa0j90c',
+    type: 'public',
+    test: 'yes',
+  },
+  {
+    name: 'test-key',
+    key: 'key_235t8fvjsjs09wa4tg4w39jfa0j90d',
+    type: 'test',
+    test: 'no',
+  },
+];
 </script>
 
 <template>
-  <div class="container pt-10">
+  <div class="container max-w-[1000px] pb-36 pt-10">
+    <dialog-api-key v-model="dialogs.apiKeyManager" />
     <cta-card
+      v-if="apiKeysData.length === 0"
       title="Email Verification API"
       button-text="Get Started"
       @click-button="openDialog('apiKeyManager')"
@@ -15,8 +51,55 @@ const { dialogs, openDialog } = useDialogManager({
       our highly accurate and easy-to-integrate JSON-based API.
     </cta-card>
 
-    <dialog-api-key v-model="dialogs.apiKeyManager" />
+    <div
+      v-else
+      class="space-y-10"
+    >
+      <simple-card title="API Usage">
+        <template #header-actions> { todo: dropdown } </template>
+        <div>
+          <div class="px-8 py-7">
+            <bulk-stats />
+          </div>
+
+          <div class="mt-8 border-t p-8 text-center">
+            { todo: API Usage Chart }
+          </div>
+        </div>
+      </simple-card>
+
+      <simple-card
+        title="API Keys"
+        class="overflow-hidden"
+      >
+        <template #header-actions>
+          <v-button
+            prepend-icon="i-heroicons-solid-plus"
+            size="sm"
+            text="New API Key"
+            @click="openDialog('apiKeyManager')"
+          />
+        </template>
+        <api-keys-table :api-keys-data="apiKeysData" />
+      </simple-card>
+
+      <simple-card title="How to use the API">
+        <div class="px-8 py-7">
+          <div
+            class="flex items-center justify-between rounded bg-gray-100 px-8 py-6"
+          >
+            <v-text class="max-w-[300px]">
+              Visit our docs to get started with the Email Verification API in
+              minutes.
+            </v-text>
+
+            <v-button
+              prepend-icon="i-heroicons-solid-arrow-top-right-on-square"
+              text="API Documentation"
+            />
+          </div>
+        </div>
+      </simple-card>
+    </div>
   </div>
 </template>
-
-<style></style>
