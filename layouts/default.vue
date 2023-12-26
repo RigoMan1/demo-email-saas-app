@@ -2,7 +2,7 @@
 
 <template>
   <v-app class="bg-[#F4F6F9]">
-    <EmailVerifyBanner />
+    <!-- <EmailVerifyBanner /> -->
     <AppBar />
     <v-main>
       <slot />

@@ -42,5 +42,6 @@ export default defineComponent({
     :class="['v-icon', icon, sizeClasses]"
     :style="sizeStyles"
   >
+    <slot />
   </span>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatWithCommas, abbreviateNumber } from '@/utils';
+import { formatWithCommas } from '@/utils';
 
 const presets = [
   {
@@ -166,12 +166,7 @@ const dialog = computed({
       <template #footer>
         <!-- flex-col -->
         <div
-          class="
-          
-          flex 
-          flex-col space-y-8 w-full justify-center items-center
-
-          sm:flex-row sm:justify-between sm:space-y-0"
+          class="flex w-full flex-col items-center justify-center space-y-8 sm:flex-row sm:justify-between sm:space-y-0"
         >
           <div>
             <div class="flex items-center space-x-2 text-[40px] leading-tight">
@@ -201,7 +196,7 @@ const dialog = computed({
             text="Next"
             append-icon="i-heroicons-arrow-right"
             size="xl"
-            class="w-full mx-40 sm:w-auto"
+            class="w-full sm:w-auto"
             @click="emit('checkOut')"
           />
         </div>
@@ -210,7 +205,7 @@ const dialog = computed({
   </v-dialog>
 </template>
 
-<style>
+<style scoped>
 .amount-cell {
   @apply h-[6.25rem] cursor-pointer  select-none flex-col;
   @apply rounded-lg border border-gray-200;

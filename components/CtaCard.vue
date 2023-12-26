@@ -15,7 +15,7 @@ const emit = defineEmits(['clickButton']);
 </script>
 
 <template>
-  <div class="mx-auto max-w-[43.5rem] rounded-lg bg-white p-14 shadow-md">
+  <div class="mx-auto max-w-[43.5rem] rounded-[20px] bg-white p-14 shadow-md">
     <v-heading-1 v-if="hasTitle">
       <slot name="title">{{ props.title }}</slot>
     </v-heading-1>
