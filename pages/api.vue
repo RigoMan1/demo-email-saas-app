@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { dialogs, openDialog } = useDialogManager({
+const { dialogs, openDialog, closeDialog } = useDialogManager({
   apiKeyManager: false,
   deleteKeyConfirm: false,
   rollKeyConfirm: false,
@@ -56,6 +56,14 @@ function clearSelectedApiKey() {
     selectedApiKey.value = undefined;
   }, 500);
 }
+
+function rollKey() {
+  openDialog('rollKeySuccess');
+}
+
+function deleteKey() {
+  openDialog('deleteKeySuccess');
+}
 </script>
 
 <template>
@@ -64,6 +72,8 @@ function clearSelectedApiKey() {
       v-model="dialogs.apiKeyManager"
       :data="selectedApiKey"
       @close="clearSelectedApiKey"
+      @roll="openDialog('rollKeyConfirm')"
+      @delete="openDialog('deleteKeyConfirm')"
     />
 
     <cta-card
@@ -128,6 +138,70 @@ function clearSelectedApiKey() {
           </div>
         </div>
       </simple-card>
+
+      <dialog-alert
+        v-model="dialogs.deleteKeyConfirm"
+        icon="i-heroicons-exclamation-circle"
+        icon-color="error"
+        title="Delete key"
+        text="Are you sure you want to permanently delete this API key? All requests made with it will stop working."
+        secondary-action-text="Cancel"
+        primary-action-color="error"
+        primary-action-text="Delete API Key"
+        @click:primary-action="deleteKey"
+        @click:secondary-action="closeDialog('deleteKeyConfirm')"
+      >
+        <vee-text-field
+          name="key-name"
+          class="text-left"
+        >
+          <template #label>
+            Type
+            <span class="font-bold"> {name-of-key} </span>
+            to confirm
+          </template>
+        </vee-text-field>
+      </dialog-alert>
+
+      <dialog-alert
+        v-model="dialogs.rollKeyConfirm"
+        icon="i-heroicons-exclamation-circle"
+        icon-color="error"
+        title="Roll Key"
+        text="Are you sure you want to replace this API key? All requests made to the old key will stop working."
+        secondary-action-text="Cancel"
+        primary-action-color="error"
+        primary-action-text="Roll API Key"
+        @click:primary-action="rollKey"
+        @click:secondary-action="closeDialog('rollKeyConfirm')"
+      >
+        <vee-text-field
+          name="key-name"
+          class="text-left"
+        >
+          <template #label>
+            Type
+            <span class="font-bold"> {name-of-key} </span>
+            to confirm
+          </template>
+        </vee-text-field>
+      </dialog-alert>
+
+      <dialog-alert
+        v-model="dialogs.deleteKeySuccess"
+        icon="i-heroicons-check-circle"
+        title="Your API key was deleted."
+        primary-action-text="Done"
+        @click:primary-action="closeDialog('deleteKeySuccess')"
+      />
+
+      <dialog-alert
+        v-model="dialogs.rollKeySuccess"
+        icon="i-heroicons-check-circle"
+        title="Your API key was replaced."
+        primary-action-text="Done"
+        @click:primary-action="closeDialog('rollKeySuccess')"
+      />
     </div>
   </div>
 </template>

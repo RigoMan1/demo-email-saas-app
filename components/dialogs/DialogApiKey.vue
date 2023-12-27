@@ -3,7 +3,7 @@ import { Ripple as vRipple } from '~/modules/sui/runtime/directives/ripple';
 import type { ApiKeyData, ApiKeyType } from '@/pages/api.vue';
 import { string } from 'yup';
 
-const emit = defineEmits(['close', 'update:modelValue']);
+const emit = defineEmits(['close', 'update:modelValue', 'roll', 'delete']);
 
 const props = defineProps<{
   modelValue: boolean;
@@ -245,6 +245,7 @@ watch(
             text="Roll Key"
             color="error"
             size="sm"
+            @click="emit('roll')"
           />
         </div>
 
@@ -262,6 +263,7 @@ watch(
             text="Delete Key"
             color="error"
             size="sm"
+            @click="emit('delete')"
           />
         </div>
       </div>

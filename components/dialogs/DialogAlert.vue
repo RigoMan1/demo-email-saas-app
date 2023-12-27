@@ -77,7 +77,10 @@ const dialog = computed({
       >{{ text }}</v-text
     >
 
-    <div class="mt-8">
+    <div
+      v-if="$slots.default"
+      class="mt-8"
+    >
       <slot />
     </div>
 
