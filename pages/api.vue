@@ -1,6 +1,10 @@
 <script setup lang="ts">
 const { dialogs, openDialog } = useDialogManager({
   apiKeyManager: false,
+  deleteKeyConfirm: false,
+  rollKeyConfirm: false,
+  deleteKeySuccess: false,
+  rollKeySuccess: false,
 });
 
 export type ApiKeyType = 'private' | 'public';
@@ -39,11 +43,29 @@ const apiKeysData: ApiKeyData[] = [
     test: 'no',
   },
 ];
+
+const selectedApiKey = ref<ApiKeyData | undefined>();
+function manageApiKey(apiKey: ApiKeyData) {
+  selectedApiKey.value = apiKey;
+
+  openDialog('apiKeyManager');
+}
+
+function clearSelectedApiKey() {
+  setTimeout(() => {
+    selectedApiKey.value = undefined;
+  }, 500);
+}
 </script>
 
 <template>
   <div class="container max-w-[1000px] pb-36 pt-10">
-     <dialog-api-key v-model="dialogs.apiKeyManager" />
+    <dialog-api-key
+      v-model="dialogs.apiKeyManager"
+      :data="selectedApiKey"
+      @close="clearSelectedApiKey"
+    />
+
     <cta-card
       v-if="apiKeysData.length === 0"
       title="Email Verification API"
@@ -83,7 +105,10 @@ const apiKeysData: ApiKeyData[] = [
             @click="openDialog('apiKeyManager')"
           />
         </template>
-        <api-keys-table :api-keys-data="apiKeysData" />
+        <api-keys-table
+          :api-keys-data="apiKeysData"
+          @manage-key="manageApiKey"
+        />
       </simple-card>
 
       <simple-card title="How to use the API">

@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import type { ApiKeyData } from '../pages/api.vue';
 
-const { dialogs, openDialog } = useDialogManager({
-  apiKeyManager: false,
-  otherDialog: false,
-});
-
 const tableHeaders = ref([
   {
     key: 'name',
@@ -61,28 +56,15 @@ function copyToClipboard(text: string) {
   showTooltip(text);
 }
 
-const selectedApiKey = ref<ApiKeyData | undefined>();
+const emit = defineEmits(['manageKey']);
+
 function handleManageApiKeyClick(apiKey: ApiKeyData) {
-  selectedApiKey.value = apiKey;
-
-  openDialog('apiKeyManager');
-}
-
-function clearSelectedApiKey() {
-  setTimeout(() => {
-    selectedApiKey.value = undefined;
-  }, 500);
+  emit('manageKey', apiKey);
 }
 </script>
 
 <template>
   <div class="overflow-auto">
-    <dialog-api-key
-      v-model="dialogs.apiKeyManager"
-      :data="selectedApiKey"
-      @close="clearSelectedApiKey"
-    />
-
     <table class="min-w-full">
       <thead class="mb-1 h-[25px] bg-gray-100">
         <tr>
