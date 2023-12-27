@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import type { ApiKeysData } from '../pages/api.vue';
+import type { ApiKeyData } from '../pages/api.vue';
+
+const { dialogs, openDialog } = useDialogManager({
+  apiKeyManager: false,
+  otherDialog: false,
+});
 
 const tableHeaders = ref([
   {
@@ -30,7 +35,7 @@ const tableHeaders = ref([
 ]);
 
 defineProps<{
-  apiKeysData: ApiKeysData[];
+  apiKeysData: ApiKeyData[];
 }>();
 
 const getColor = (type: string) => {
@@ -55,10 +60,29 @@ function copyToClipboard(text: string) {
 
   showTooltip(text);
 }
+
+const selectedApiKey = ref<ApiKeyData | undefined>();
+function handleManageApiKeyClick(apiKey: ApiKeyData) {
+  selectedApiKey.value = apiKey;
+
+  openDialog('apiKeyManager');
+}
+
+function clearSelectedApiKey() {
+  setTimeout(() => {
+    selectedApiKey.value = undefined;
+  }, 500);
+}
 </script>
 
 <template>
   <div class="overflow-auto">
+    <dialog-api-key
+      v-model="dialogs.apiKeyManager"
+      :data="selectedApiKey"
+      @close="clearSelectedApiKey"
+    />
+
     <table class="min-w-full">
       <thead class="mb-1 h-[25px] bg-gray-100">
         <tr>
@@ -72,10 +96,31 @@ function copyToClipboard(text: string) {
             {{ header.label }}
 
             <v-icon
-              v-if="header.key === ''"
-              class="text-gray-400"
+              v-if="header.key === 'test'"
+              class="mb-0.5 text-gray-400"
               name="i-heroicons-solid-information-circle"
-            />
+              size="sm"
+            >
+              <client-only>
+                <v-tooltip
+                  open-on-hover
+                  location="top center"
+                  activator="parent"
+                >
+                  <div class="v-tooltip__content">
+                    <div>
+                      API keys with test mode enabled will return randomly
+                      generated API responses. This is useful during
+                      development.k
+                    </div>
+
+                    <div class="mt-4">
+                      Requests to test keys do not cost any credits.
+                    </div>
+                  </div>
+                </v-tooltip>
+              </client-only>
+            </v-icon>
           </th>
         </tr>
       </thead>
@@ -126,16 +171,6 @@ function copyToClipboard(text: string) {
               size="xs"
             >
               <template #tooltip>
-                <template v-if="data.type === 'test'">
-                  <div>
-                    API keys with test mode enabled will return randomly
-                    generated API responses. This is useful during development.k
-                  </div>
-
-                  <div class="mt-4">
-                    Requests to test keys do not cost any credits.
-                  </div>
-                </template>
                 <template v-if="data.type === 'private'">
                   Private keys should only be used in server-side code and never
                   exposed to the client.
@@ -165,6 +200,7 @@ function copyToClipboard(text: string) {
               text="manage"
               size="xs"
               variant="text"
+              @click="handleManageApiKeyClick(data)"
             />
           </td>
         </tr>

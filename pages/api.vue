@@ -3,28 +3,31 @@ const { dialogs, openDialog } = useDialogManager({
   apiKeyManager: false,
 });
 
-export interface ApiKeysData {
+export type ApiKeyType = 'private' | 'public';
+export interface ApiKeyData {
   name: string;
   key: string;
-  type: 'public' | 'private' | 'test';
+  type: ApiKeyType;
   test: 'yes' | 'no';
+  trustedDomains?: string;
+  trustedIPs?: string;
 }
 
-const apiKeysData: ApiKeysData[] = [
+const apiKeysData: ApiKeyData[] = [
   {
-    name: 'live-prod-key',
+    name: 'live-prod-key-1',
     key: 'key_235t8fvjsjs09wa4tg4w39jfa0j90a',
     type: 'private',
     test: 'no',
   },
   {
-    name: 'live-prod-key',
+    name: 'live-prod-key-2',
     key: 'key_235t8fvjsjs09wa4tg4w39jfa0j90b',
     type: 'public',
     test: 'yes',
   },
   {
-    name: 'live-prod-key',
+    name: 'live-prod-key-3',
     key: 'key_235t8fvjsjs09wa4tg4w39jfa0j90c',
     type: 'public',
     test: 'yes',
@@ -32,7 +35,7 @@ const apiKeysData: ApiKeysData[] = [
   {
     name: 'test-key',
     key: 'key_235t8fvjsjs09wa4tg4w39jfa0j90d',
-    type: 'test',
+    type: 'private',
     test: 'no',
   },
 ];
@@ -40,7 +43,7 @@ const apiKeysData: ApiKeysData[] = [
 
 <template>
   <div class="container max-w-[1000px] pb-36 pt-10">
-    <dialog-api-key v-model="dialogs.apiKeyManager" />
+     <dialog-api-key v-model="dialogs.apiKeyManager" />
     <cta-card
       v-if="apiKeysData.length === 0"
       title="Email Verification API"

@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { Ripple as vRipple } from '~/modules/sui/runtime/directives/ripple';
+import type { ApiKeyData, ApiKeyType } from '@/pages/api.vue';
+import { string } from 'yup';
 
-const emit = defineEmits(['cancel', 'update:modelValue']);
+const emit = defineEmits(['close', 'update:modelValue']);
 
 const props = defineProps<{
   modelValue: boolean;
+  data?: ApiKeyData;
 }>();
 
 const dialog = computed({
@@ -16,7 +19,11 @@ const dialog = computed({
   },
 });
 
-type ApiKeyType = 'private' | 'public';
+function closeDialog() {
+  dialog.value = false;
+
+  emit('close');
+}
 
 const options = [
   {
@@ -33,9 +40,39 @@ const options = [
   },
 ];
 
-const selectedOption = ref<ApiKeyType>('private');
+const { handleSubmit, setValues } = useForm({
+  validationSchema: {
+    name: string().required(),
+    trustedDomains: string(),
+    trustedIPs: string(),
+  },
+});
 
-const testKey = ref(false);
+const formData: ApiKeyData = reactive({
+  name: '',
+  key: '',
+  type: 'private',
+  test: 'no',
+  trustedDomains: '',
+  trustedIPs: '',
+});
+
+watch(
+  () => props.data,
+  (value) => {
+    if (value) {
+      setValues({
+        name: value.name || '',
+        trustedDomains: value.trustedDomains || '',
+        trustedIPs: value.trustedIPs || '',
+      });
+
+      formData.key = value.key;
+      formData.type = value.type;
+      formData.test = value.test;
+    }
+  }
+);
 </script>
 
 <template>
@@ -43,17 +80,18 @@ const testKey = ref(false);
     v-model="dialog"
     persistent
     width="592px"
+    :eager="false"
   >
     <simple-card
       title="New API Key"
       closeable
       sticky
-      @close="dialog = false"
+      @close="closeDialog"
     >
       <template #content>
         <vee-text-field
           id=""
-          name=""
+          name="name"
           placeholder="enter a name for th is API key"
           label="Name"
         >
@@ -69,7 +107,7 @@ const testKey = ref(false);
           </v-text>
 
           <v-item-group
-            v-model="selectedOption"
+            v-model="formData.type"
             class="mt-2 flex space-x-4"
             mandatory
           >
@@ -109,9 +147,9 @@ const testKey = ref(false);
         </div>
 
         <vee-text-field
-          v-if="selectedOption === 'private'"
+          v-if="formData.type === 'private'"
           id=""
-          name=""
+          name="trustedIPs"
           placeholder="comma-separated list of IP addresses (optional)"
           class="mt-8"
         >
@@ -149,9 +187,9 @@ const testKey = ref(false);
         </vee-text-field>
 
         <vee-text-field
-          v-if="selectedOption === 'public'"
+          v-if="formData.type === 'public'"
           id=""
-          name=""
+          name="trustedDomains"
           placeholder="comma-separated list of domains (optional)"
           class="mt-8"
         >
@@ -188,10 +226,54 @@ const testKey = ref(false);
         </vee-text-field>
       </template>
       <!-- test key -->
-      <div class="flex space-x-6 border-t px-8 py-6">
+      <div
+        v-if="data"
+        class="mx-8 mb-8 rounded-lg border border-red-200 p-6"
+      >
+        <!-- roll key & delete key -->
+        <div class="flex justify-between">
+          <div>
+            <v-heading-4 class="text-[#344054]"> Roll Key </v-heading-4>
+            <v-text
+              variant="body-2"
+              class="mt-1"
+            >
+              This key’s value will be re-generated
+            </v-text>
+          </div>
+          <v-button
+            text="Roll Key"
+            color="error"
+            size="sm"
+          />
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <div>
+            <v-heading-4 class="text-[#344054]"> Delete Key </v-heading-4>
+            <v-text
+              variant="body-2"
+              class="mt-1"
+            >
+              This key will be deleted and can’t be recovered
+            </v-text>
+          </div>
+          <v-button
+            text="Delete Key"
+            color="error"
+            size="sm"
+          />
+        </div>
+      </div>
+      <div
+        v-else
+        class="flex space-x-6 border-t px-8 py-6"
+      >
         <div>
           <v-switch
-            v-model="testKey"
+            v-model="formData.test"
+            true-value="yes"
+            false-value="no"
             style="
               --track-active-color: #d99556;
               --track-active-border-color: #d99556;
@@ -216,9 +298,16 @@ const testKey = ref(false);
           size="sm"
           variant="outlined"
           color="light"
-          @click="dialog = false"
+          @click="closeDialog"
         />
         <v-button
+          v-if="data"
+          size="sm"
+          primary
+          text="save changes"
+        />
+        <v-button
+          v-else
           size="sm"
           primary
           text="create api key"
