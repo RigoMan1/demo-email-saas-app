@@ -67,7 +67,7 @@ function deleteKey() {
 </script>
 
 <template>
-  <div class="container max-w-[1000px] pb-36 pt-10">
+  <div class="container w-full max-w-[1100px] pb-36 pt-10">
     <dialog-api-key
       v-model="dialogs.apiKeyManager"
       :data="selectedApiKey"
@@ -93,12 +93,18 @@ function deleteKey() {
       <simple-card title="API Usage">
         <template #header-actions> { todo: dropdown } </template>
         <div>
-          <div class="px-8 py-7">
+          <div class="px-8 py-2">
             <bulk-stats />
           </div>
 
           <div class="mt-8 border-t p-8 text-center">
-            { todo: API Usage Chart }
+            <!-- <nuxt-img
+              class="h-full w-full"
+              src="/images/chart-loader.png"
+              height="auto"
+              alt="API Usage Chart"
+            /> -->
+            <api-key-chart />
           </div>
         </div>
       </simple-card>
@@ -124,7 +130,7 @@ function deleteKey() {
       <simple-card title="How to use the API">
         <div class="px-8 py-7">
           <div
-            class="flex items-center justify-between rounded bg-gray-100 px-8 py-6"
+            class="flex items-center justify-between rounded-lg bg-gray-100 px-8 py-6"
           >
             <v-text class="max-w-[300px]">
               Visit our docs to get started with the Email Verification API in
@@ -134,6 +140,7 @@ function deleteKey() {
             <v-button
               prepend-icon="i-heroicons-solid-arrow-top-right-on-square"
               text="API Documentation"
+              size="sm"
             />
           </div>
         </div>

@@ -20,7 +20,7 @@ const tableHeaders = ref([
   {
     key: 'test',
     label: 'Test',
-    width: '10%',
+    width: '5%',
   },
   {
     key: 'manage',
@@ -117,7 +117,11 @@ function handleManageApiKeyClick(apiKey: ApiKeyData) {
           </td>
 
           <td>
-            <v-text tag="span">{{ data.key }}</v-text>
+            <v-text
+              variant="body-2"
+              tag="span"
+              >{{ data.key }}</v-text
+            >
             <v-button
               class="ml-2 text-gray-400/80"
               size="xs"
@@ -180,7 +184,8 @@ function handleManageApiKeyClick(apiKey: ApiKeyData) {
           <td class="pr-2 text-right">
             <v-button
               text="manage"
-              size="xs"
+              unstyled
+              class="mr-2 rounded p-1 font-medium capitalize text-primary-600"
               variant="text"
               @click="handleManageApiKeyClick(data)"
             />
