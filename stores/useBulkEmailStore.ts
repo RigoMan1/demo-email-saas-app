@@ -10,7 +10,6 @@ export type ExportType =
 
 export type IncludesType = EmailStatus | EmailAttribute;
 export interface ExportTypeInfo {
-  icon: string;
   label: string;
   description: string;
   includes: IncludesType[];
@@ -18,25 +17,22 @@ export interface ExportTypeInfo {
 
 export const exportTypesMap: Record<ExportType, ExportTypeInfo> = {
   'maximum-deliverability': {
-    icon: 'i-heroicons-solid-shield-check',
     label: 'Maximum Deliverability',
     description: 'Includes only deliverable emails',
     includes: ['deliverable', 'free'],
   },
-  'only-bad-emails': {
-    icon: 'i-heroicons-solid-hand-thumb-down',
-    label: 'Only Bad Emails',
-    description: 'Includes only undeliverable emails',
-    includes: ['undeliverable', 'free', 'role', 'accept_all', 'disposable'],
-  },
   'maximum-reach': {
-    icon: 'i-heroicons-solid-paper-airplane',
     label: 'Maximum Reach',
     description: 'Most popular choice for email marketing',
     includes: ['deliverable', 'risky', 'unknown', 'free', 'role', 'accept_all'],
   },
+  'only-bad-emails': {
+    label: 'Only Bad Emails',
+    description: 'Includes only undeliverable emails',
+    includes: ['undeliverable', 'free', 'role', 'accept_all', 'disposable'],
+  },
+
   everything: {
-    icon: 'i-heroicons-solid-table-cells',
     label: 'Everything',
     description:
       'Includes all emails so you can do your own filtering & analysis',

@@ -11,6 +11,13 @@ const emit = defineEmits(['close', 'update:modelValue']);
 const selectedOption = ref<ExportTypeInfo>(
   exportTypesMap['maximum-deliverability']
 );
+
+const iconMap = {
+  'maximum-deliverability': 'i-heroicons-solid-shield-check',
+  'only-bad-emails': 'i-heroicons-solid-hand-thumb-down',
+  'maximum-reach': 'i-heroicons-solid-paper-airplane',
+  everything: 'i-heroicons-solid-table-cells',
+};
 </script>
 
 <template>
@@ -34,7 +41,7 @@ const selectedOption = ref<ExportTypeInfo>(
         <v-item-group v-model="selectedOption">
           <v-grid>
             <v-item
-              v-for="option in exportTypesMap"
+              v-for="(option, optionKey) in exportTypesMap"
               v-slot="{ select, isSelected }"
               :key="option.label"
               :value="option"
@@ -52,7 +59,7 @@ const selectedOption = ref<ExportTypeInfo>(
                 @click="select"
               >
                 <v-avatar
-                  :icon="option.icon"
+                  :icon="iconMap[optionKey]"
                   :color="isSelected ? 'primary' : 'light'"
                   variant="tonal"
                   class="-mt-1.5"
