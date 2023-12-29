@@ -18,7 +18,6 @@ defineProps({
     block
     variant="outlined"
     color="light"
-    class="space-x-1.5"
   >
     <template #prepend>
       <VProgressCircular
@@ -30,22 +29,22 @@ defineProps({
 
       <GoogleLogo
         v-if="type === 'google' && !loading"
-        class="w-5"
+        class="mr-1.5 w-5"
       />
 
       <MicrosoftLogo
         v-if="type === 'microsoft' && !loading"
-        class="w-5"
+        class="mr-1.5 w-5"
       />
 
       <GithubLogo
         v-if="type === 'github' && !loading"
-        class="w-5"
+        class="mr-1.5 w-5"
       />
 
       <LinkedInLogo
         v-if="type === 'linkedin' && !loading"
-        class="w-5"
+        class="mr-1.5 w-5"
       />
     </template>
 
