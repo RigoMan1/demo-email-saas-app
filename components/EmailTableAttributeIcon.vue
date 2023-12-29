@@ -3,7 +3,7 @@ import {} from '~/modules/sui/runtime/components/VIcon/VIcon.vue';
 
 defineProps<{
   attribute: string;
-  chip: boolean;
+  chip?: boolean;
 }>();
 
 const iconMap: Record<string, string> = {
