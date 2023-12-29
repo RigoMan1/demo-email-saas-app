@@ -138,6 +138,10 @@ const hasAppendInner = computed(
   --v-icon-size: 20px;
 }
 
+.v-text-field input {
+  @apply text-[#101828];
+}
+
 .v-text-field__prepend-inner .v-icon,
 .v-text-field__append-inner .v-icon {
   @apply text-[#A4A9AF];
