@@ -6,7 +6,7 @@ import {
 } from '@/stores/useBulkEmailStore';
 import type { ExportTypeInfo } from '@/stores/useBulkEmailStore';
 
-const emit = defineEmits(['close', 'update:modelValue']);
+const emit = defineEmits(['close']);
 
 const selectedOption = ref<ExportTypeInfo>(
   exportTypesMap['maximum-deliverability']

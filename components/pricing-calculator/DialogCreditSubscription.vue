@@ -31,21 +31,13 @@ const isActive = computed(
   () => (preset: any) => preset.qty === selectedPreset.value.qty
 );
 
-const emit = defineEmits(['cancel', 'checkOut', 'update:modelValue']);
+const emit = defineEmits(['cancel', 'checkOut']);
 
-const props = defineProps<{
-  modelValue: boolean;
+defineProps<{
   fromBillingPage?: boolean;
 }>();
 
-const dialog = computed({
-  get() {
-    return props.modelValue;
-  },
-  set(value) {
-    emit('update:modelValue', value);
-  },
-});
+const dialog = defineModel<boolean>();
 </script>
 
 <template>

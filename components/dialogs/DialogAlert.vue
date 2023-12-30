@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import type { Color } from '@/modules/sui/runtime/composables/color';
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
-    modelValue: boolean;
     loading?: boolean;
     disabled?: boolean;
 
@@ -34,25 +33,11 @@ const props = withDefaults(
   }
 );
 
-const emit = defineEmits([
-  'click:secondary-action',
-  'click:primary-action',
-  'update:modelValue',
-]);
-
-const dialog = computed({
-  get() {
-    return props.modelValue;
-  },
-  set(value) {
-    emit('update:modelValue', value);
-  },
-});
+const emit = defineEmits(['click:secondary-action', 'click:primary-action']);
 </script>
 
 <template>
   <v-dialog
-    v-model="dialog"
     persistent
     width="440px"
     content-class="rounded-lg bg-white px-4 py-6 text-center shadow-xl sm:px-6"

@@ -1,18 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{
-  modelValue: boolean;
-}>();
-
-const emit = defineEmits(['update:modelValue']);
-
-const dialog = computed({
-  get() {
-    return props.modelValue;
-  },
-  set(value) {
-    emit('update:modelValue', value);
-  },
-});
+const dialog = defineModel<boolean>();
 
 const SALES_TAX_RATE = 0.0775;
 const subtotal = ref(30.0);
@@ -31,7 +18,6 @@ const selectedPaymentMethod = ref(paymentMethods.value[0]);
 function purchase() {
   console.log('Purchase', selectedPaymentMethod.value);
 }
-// class="w-[30rem]"
 </script>
 
 <template>

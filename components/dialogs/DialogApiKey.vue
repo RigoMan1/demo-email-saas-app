@@ -1,23 +1,15 @@
 <script setup lang="ts">
 import { Ripple as vRipple } from '~/modules/sui/runtime/directives/ripple';
-import type { ApiKeyData, ApiKeyType } from '@/pages/api.vue';
+import type { ApiKeyData } from '@/pages/api.vue';
 import { string } from 'yup';
 
-const emit = defineEmits(['close', 'update:modelValue', 'roll', 'delete']);
+const emit = defineEmits(['close', 'roll', 'delete']);
 
 const props = defineProps<{
-  modelValue: boolean;
   data?: ApiKeyData;
 }>();
 
-const dialog = computed({
-  get() {
-    return props.modelValue;
-  },
-  set(value) {
-    emit('update:modelValue', value);
-  },
-});
+const dialog = defineModel<boolean>();
 
 function closeDialog() {
   dialog.value = false;
@@ -40,7 +32,7 @@ const options = [
   },
 ];
 
-const { handleSubmit, setValues } = useForm({
+const { setValues } = useForm({
   validationSchema: {
     name: string().required(),
     trustedDomains: string(),

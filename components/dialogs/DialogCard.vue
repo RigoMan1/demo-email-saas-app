@@ -1,23 +1,11 @@
 <script setup lang="ts">
-const props = defineProps<{
-  modelValue: boolean;
+defineProps<{
   title?: string;
 }>();
 
-const emit = defineEmits([
-  'click:secondary-action',
-  'click:primary-action',
-  'update:modelValue',
-]);
+const emit = defineEmits(['click:secondary-action', 'click:primary-action']);
 
-const dialog = computed({
-  get() {
-    return props.modelValue;
-  },
-  set(value) {
-    emit('update:modelValue', value);
-  },
-});
+const dialog = defineModel<boolean>();
 </script>
 
 <template>

@@ -1,18 +1,7 @@
 <script setup lang="ts">
-const props = defineProps<{
-  modelValue: boolean;
-}>();
+const emit = defineEmits(['checkOut', 'subscribe']);
 
-const emit = defineEmits(['update:modelValue', 'checkOut', 'subscribe']);
-
-const dialog = computed({
-  get() {
-    return props.modelValue;
-  },
-  set(value) {
-    emit('update:modelValue', value);
-  },
-});
+const dialog = defineModel<boolean>();
 </script>
 
 <template>
@@ -21,9 +10,11 @@ const dialog = computed({
     persistent
     width="1084px"
   >
-    <div class="rounded-xl border border-gray-200 bg-white shadow overflow-auto">
+    <div
+      class="overflow-auto rounded-xl border border-gray-200 bg-white shadow"
+    >
       <v-toolbar
-        class="border-b border-gray-200 pl-10 pr-4 sticky top-0 z-10 bg-white"
+        class="sticky top-0 z-10 border-b border-gray-200 bg-white pl-10 pr-4"
         title="Buy Credits"
       >
         <template #append>
