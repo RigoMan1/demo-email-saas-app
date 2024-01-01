@@ -18,36 +18,31 @@ export const useClerkStore = defineStore('clerkStore', () => {
   const { setActive } = useSessionList();
   const { createOrganization } = useClerk();
   const { user } = useUser();
-  const { isClerkLoaded } = useClerkProvide();
+  const { isClerkLoaded, state } = useClerkProvide();
   const auth = useAuth();
 
-  const activeOrg = ref<OrganizationMembershipResource | null>();
+  const isUserDataStale = ref(true);
+  const isOrgDataStale = ref(true);
   const orgMemberships = ref<OrganizationMembershipResource[]>();
-  const activeOrgMemberships = ref<OrganizationMembershipResource[]>();
-  const activeOrgPendingInvites = ref<OrganizationInvitationResource[]>();
   const orgInvites =
     ref<ClerkPaginatedResponse<UserOrganizationInvitationResource>>();
+  const activeOrg = ref<OrganizationMembershipResource | null>();
+  const activeOrgMemberships = ref<OrganizationMembershipResource[]>();
+  const activeOrgPendingInvites = ref<OrganizationInvitationResource[]>();
 
-  async function loadUserOrgData() {
-    const [orgInvitesResult, orgMembershipsResult] = await Promise.all([
-      user.value?.getOrganizationInvitations(),
-      user.value?.getOrganizationMemberships(),
-    ]);
+  watch(
+    () => state.user?.updatedAt,
+    () => (isUserDataStale.value = true)
+  );
 
-    orgInvites.value = orgInvitesResult;
-    orgMemberships.value = orgMembershipsResult;
-  }
+  watch(isUserDataStale, (stale) => stale && loadUserOrgData());
 
-  async function loadActiveOrgData() {
-    const [activeOrgMembershipsResult, activeOrgPendingInvitesResult] =
-      await Promise.all([
-        activeOrg.value?.organization.getMemberships(),
-        activeOrg.value?.organization.getPendingInvitations(),
-      ]);
+  watch(
+    () => state.organization?.updatedAt,
+    () => (isOrgDataStale.value = true)
+  );
 
-    activeOrgMemberships.value = activeOrgMembershipsResult;
-    activeOrgPendingInvites.value = activeOrgPendingInvitesResult;
-  }
+  watch(isOrgDataStale, (stale) => stale && loadActiveOrgData());
 
   function updateActiveOrg() {
     const orgId = auth.orgId.value;
@@ -55,15 +50,11 @@ export const useClerkStore = defineStore('clerkStore', () => {
       orgMemberships.value?.find((org) => org.organization.id === orgId) ||
       null;
 
-    if (activeOrg.value) {
-      loadActiveOrgData();
-    }
+    if (activeOrg.value) loadActiveOrgData();
   }
 
   function setActiveOrg(orgId: string | undefined) {
-    return setActive.value!({
-      organization: orgId || null,
-    });
+    return setActive.value!({ organization: orgId || null });
   }
 
   watch(isClerkLoaded, async (isLoaded) => {
@@ -75,9 +66,57 @@ export const useClerkStore = defineStore('clerkStore', () => {
 
   watch(auth.orgId, updateActiveOrg);
 
+  async function loadUserOrgData() {
+    if (!isUserDataStale.value) return;
+
+    try {
+      const [orgInvitesResult, orgMembershipsResult] = await Promise.all([
+        user.value?.getOrganizationInvitations(),
+        user.value?.getOrganizationMemberships(),
+      ]);
+
+      orgInvites.value = orgInvitesResult;
+      orgMemberships.value = orgMembershipsResult;
+
+      isUserDataStale.value = false;
+    } catch (error) {
+      console.error('Failed to load user organization data:', error);
+    }
+  }
+
+  async function loadActiveOrgData() {
+    if (!isOrgDataStale.value || !activeOrg.value?.organization) return;
+
+    try {
+      const [memberships, pendingInvites] = await Promise.all([
+        activeOrg.value.organization.getMemberships(),
+        activeOrg.value.organization.getPendingInvitations(),
+      ]);
+
+      activeOrgMemberships.value = memberships;
+      activeOrgPendingInvites.value = pendingInvites;
+
+      isOrgDataStale.value = false;
+    } catch (error) {
+      console.error('Failed to load active organization data:', error);
+    }
+  }
+
+  const handleFocus = () => {
+    isOrgDataStale.value = true;
+  };
+
+  onMounted(() => {
+    window.addEventListener('focus', handleFocus);
+  });
+
+  onUnmounted(() => {
+    window.removeEventListener('focus', handleFocus);
+  });
+
   const profileInitial = computed(() => {
     return (
-      activeOrg.value?.organization.name[0]?.toUpperCase() ||
+      state.organization?.name[0]?.toUpperCase() ||
       user.value?.primaryEmailAddress?.emailAddress[0]?.toUpperCase() ||
       ''
     );

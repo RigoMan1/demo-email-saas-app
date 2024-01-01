@@ -3,10 +3,11 @@ import type {
   OrganizationMembershipResource,
   OrganizationInvitationResource,
 } from '@clerk/types';
-import { useUser } from 'vue-clerk';
+import { useUser, useClerkProvide } from 'vue-clerk';
 
 import { string, object } from 'yup';
 
+const { state } = useClerkProvide();
 const { user } = useUser();
 const { activeOrg, activeOrgMemberships, activeOrgPendingInvites } =
   storeToRefs(useClerkStore());
@@ -214,7 +215,7 @@ const clearSelectedMember = () => {
 
   <settings-card
     v-if="activeOrg"
-    :title="activeOrg.organization.name || ''"
+    :title="state.organization?.name || ''"
   >
     <template #header-actions>
       <div class="flex space-x-2">
@@ -337,7 +338,7 @@ const clearSelectedMember = () => {
   >
     <v-text>
       This will give them full control over the
-      <span class="font-bold">{{ activeOrg?.organization.name }}</span>
+      <span class="font-bold">{{ state.organization?.name }}</span>
       account.
     </v-text>
   </dialog-alert>
@@ -345,7 +346,7 @@ const clearSelectedMember = () => {
   <dialog-alert
     v-model="dialogs.setAdminSuccess"
     icon="i-heroicons-check-circle"
-    :title="`${selectedMemberName} was given admin access to the ${activeOrg?.organization.name} account.`"
+    :title="`${selectedMemberName} was given admin access to the ${state.organization?.name} account.`"
     primary-action-text="Done"
     @click:primary-action="
       closeDialog('setAdminSuccess');
@@ -403,7 +404,7 @@ const clearSelectedMember = () => {
     <dialog-alert
       v-model="dialogs.deleteTeamConfirm"
       :loading="deleteTeamLoading"
-      :disabled="activeOrg?.organization.name !== values.name"
+      :disabled="state.organization?.name !== values.name"
       icon="i-heroicons-exclamation-circle"
       icon-color="error"
       title="Are you sure you want to delete this team?"
@@ -421,7 +422,7 @@ const clearSelectedMember = () => {
         <template #label>
           Type
           <span class="font-bold">
-            {{ activeOrg?.organization.name }}
+            {{ state.organization?.name }}
           </span>
           to confirm
         </template>
