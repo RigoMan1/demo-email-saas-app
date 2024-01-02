@@ -64,6 +64,13 @@ const recentExports: ExportsAbridged[] = [
     status: 'expired',
   },
 ];
+
+const exportTypeLabels = {
+  everything: 'Everything',
+  'maximum-reach': 'Maximum Reach',
+  'maximum-deliverability': 'Maximum Deliverability',
+  'only-bad-emails': 'Only Bad Emails',
+};
 </script>
 
 <template>
@@ -102,7 +109,9 @@ const recentExports: ExportsAbridged[] = [
             class="h-14"
           >
             <td class="whitespace-nowrap">
-              <v-heading-4 tag="span">{{ item.exportType }}</v-heading-4>
+              <v-heading-4 tag="span">
+                {{ exportTypeLabels[item.exportType] }}
+              </v-heading-4>
               <email-export-type-info-icon
                 :export-type="item.exportType"
                 class="ml-2"
