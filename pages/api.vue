@@ -127,10 +127,11 @@ function deleteKey() {
         />
       </simple-card>
 
+      <!-- Selected Card -->
       <simple-card title="How to use the API">
         <div class="px-8 py-7">
           <div
-            class="flex items-center justify-between rounded-lg bg-gray-100 px-8 py-6"
+            class="flex flex-col items-center justify-between rounded-lg bg-gray-100 px-8 py-6 sm:flex-row"
           >
             <v-text class="max-w-[300px]">
               Visit our docs to get started with the Email Verification API in
@@ -138,6 +139,7 @@ function deleteKey() {
             </v-text>
 
             <v-button
+              class="mt-8 sm:mt-0"
               prepend-icon="i-heroicons-solid-arrow-top-right-on-square"
               text="API Documentation"
               size="sm"

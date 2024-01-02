@@ -67,12 +67,12 @@ function handleManageApiKeyClick(apiKey: ApiKeyData) {
   <div class="overflow-auto">
     <table class="min-w-full">
       <thead class="mb-1 h-[25px] bg-gray-100">
-        <tr>
+        <tr class="[&>th]:px-4">
           <th
             v-for="header in tableHeaders"
             :key="header.key"
             scope="col"
-            class="text-left text-xs font-semibold uppercase tracking-wide text-gray-600 first:pl-5 last:text-right"
+            class="whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-gray-600 first:pl-5 last:text-right"
             :style="{ width: header.width }"
           >
             {{ header.label }}
@@ -110,20 +110,20 @@ function handleManageApiKeyClick(apiKey: ApiKeyData) {
         <tr
           v-for="data in apiKeysData"
           :key="data.key"
-          class="h-14 w-full"
+          class="h-14 w-full [&>td]:px-4"
         >
-          <td class="pl-5">
+          <td class="whitespace-nowrap pl-5">
             <v-text>{{ data.name }}</v-text>
           </td>
 
-          <td>
+          <td class="whitespace-nowrap">
             <v-text
               variant="body-2"
               tag="span"
               >{{ data.key }}</v-text
             >
             <v-button
-              class="ml-2 text-gray-400/80"
+              class="ml-2 !hidden text-gray-400/80 sm:!inline-flex"
               size="xs"
               variant="text"
               :color="null"
@@ -195,3 +195,10 @@ function handleManageApiKeyClick(apiKey: ApiKeyData) {
     </table>
   </div>
 </template>
+
+<style>
+td {
+  /* @apply px-2; */
+  /* border: 1px solid magenta; */
+}
+</style>
