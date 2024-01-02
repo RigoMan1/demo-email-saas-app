@@ -27,7 +27,7 @@ const tooltipVisible = ref(false);
 
     <v-chip
       v-if="attribute && chip"
-      :text="attribute"
+      :text="attribute.replace('_', '-')"
       color="light"
     />
 

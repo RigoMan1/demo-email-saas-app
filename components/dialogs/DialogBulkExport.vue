@@ -117,7 +117,7 @@ const iconMap = {
                   <email-table-attribute-icon
                     v-if="isEmailAttribute(val)"
                     :key="val"
-                    :attribute="val.toLowerCase().replace('-', '_')"
+                    :attribute="val.toLowerCase()"
                     chip
                   />
                 </template>

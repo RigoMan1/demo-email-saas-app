@@ -42,10 +42,11 @@ const exportTypeInfo = computed(() => exportTypesMap[props.exportType]);
               :color="emailStatusColors[val]"
               class="v-chip--dark"
             />
+
             <v-chip
               v-if="isEmailAttribute(val)"
               :key="val"
-              :text="val.toLowerCase().replace('-', '_')"
+              :text="val.toLowerCase().replace('_', '-')"
               color="light"
               class="v-chip--dark"
               size="sm"
