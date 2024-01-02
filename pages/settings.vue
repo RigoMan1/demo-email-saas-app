@@ -19,72 +19,74 @@ const drawer = lgAndUp;
       />
     </v-button>
 
-    <v-navigation-drawer
-      v-model="drawer"
-      :temporary="mdAndDown"
-      width="220"
-      class="bg-[#2D2B32]"
-    >
-      <div class="flex h-full flex-col text-[#74717c]">
-        <!-- header -->
-        <div class="flex items-center px-6 py-4">
-          <v-avatar
-            color="dark"
-            size="xs"
-          >
-            <v-icon
-              name="i-heroicons-solid-cog-6-tooth"
-              class="text-[#5E596B]"
-            />
-          </v-avatar>
-
-          <v-text
-            variant="subtitle-1"
-            class="ml-2 text-center text-[#E7E4EE] tracking-wide"
-          >
-            Settings
-          </v-text>
-        </div>
-
-        <v-divider class="!border-[#39363F]" />
-        <!-- main -->
-        <v-list class="mt-6 space-y-2 px-6">
-          <v-list-item
-            v-for="item in [
-              {
-                title: 'Profile',
-                icon: 'i-heroicons-solid-user',
-                href: '/settings/profile',
-              },
-              {
-                title: 'Account',
-                icon: 'i-heroicons-solid-building-office',
-                href: '/settings/account',
-              },
-              {
-                title: 'Billing',
-                icon: 'i-heroicons-solid-credit-card',
-                href: '/settings/billing',
-              },
-            ]"
-            :key="item.title"
-            :to="item.href"
-            class="rounded p-2 text-sm font-semibold text-[#9C99A4]"
-            active-class="settings-list-item--active"
-          >
-            <template #prepend>
+    <client-only>
+      <v-navigation-drawer
+        v-model="drawer"
+        :temporary="mdAndDown"
+        width="220"
+        class="bg-[#2D2B32]"
+      >
+        <div class="flex h-full flex-col text-[#74717c]">
+          <!-- header -->
+          <div class="flex items-center px-6 py-4">
+            <v-avatar
+              color="dark"
+              size="xs"
+            >
               <v-icon
+                name="i-heroicons-solid-cog-6-tooth"
                 class="text-[#5E596B]"
-                :name="item.icon"
-                size="base"
               />
-            </template>
+            </v-avatar>
 
-            <span class="ml-2">{{ item.title }}</span>
-          </v-list-item>
-        </v-list>
-      </div>
-    </v-navigation-drawer>
+            <v-text
+              variant="subtitle-1"
+              class="ml-2 text-center tracking-wide text-[#E7E4EE]"
+            >
+              Settings
+            </v-text>
+          </div>
+
+          <v-divider class="!border-[#39363F]" />
+          <!-- main -->
+          <v-list class="mt-6 space-y-2 px-6">
+            <v-list-item
+              v-for="item in [
+                {
+                  title: 'Profile',
+                  icon: 'i-heroicons-solid-user',
+                  href: '/settings/profile',
+                },
+                {
+                  title: 'Account',
+                  icon: 'i-heroicons-solid-building-office',
+                  href: '/settings/account',
+                },
+                {
+                  title: 'Billing',
+                  icon: 'i-heroicons-solid-credit-card',
+                  href: '/settings/billing',
+                },
+              ]"
+              :key="item.title"
+              :to="item.href"
+              class="rounded p-2 text-sm font-semibold text-[#9C99A4]"
+              active-class="settings-list-item--active"
+            >
+              <template #prepend>
+                <v-icon
+                  class="text-[#5E596B]"
+                  :name="item.icon"
+                  size="base"
+                />
+              </template>
+
+              <span class="ml-2">{{ item.title }}</span>
+            </v-list-item>
+          </v-list>
+        </div>
+      </v-navigation-drawer>
+    </client-only>
 
     <div class="mx-auto max-w-[695px] space-y-6 px-4 pt-12">
       <nuxt-page />

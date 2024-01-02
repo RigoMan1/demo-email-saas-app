@@ -35,7 +35,9 @@ const showSkeleton = computed(() => {
     class="relative h-full"
     :class="!selectedList ? 'bg-[#F4F6F9]' : 'bg-white'"
   >
-    <bulk-nav-drawer v-model="selectedList" />
+    <client-only>
+      <bulk-nav-drawer v-model="selectedList" />
+    </client-only>
 
     <dialog-bulk-uploader
       v-model="dialogs.uploadList"

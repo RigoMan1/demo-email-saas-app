@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { string } from 'yup';
-import { useClerk, useUser, useClerkProvide } from 'vue-clerk';
+import { useClerk, useUser } from 'vue-clerk';
 
 const { signOut } = useClerk();
 
 const { createOrganization, setActiveOrg } = useClerkStore();
-const { isClerkLoaded } = useClerkProvide();
 
 const { activeOrg, orgInvites, orgMemberships, profileInitial } =
   storeToRefs(useClerkStore());
@@ -104,13 +103,9 @@ const emit = defineEmits(['buy-credits']);
     @click="openDialog('rootMenu')"
   >
     <v-avatar tag="span">
-      <span v-if="isClerkLoaded">{{ profileInitial }}</span>
-      <v-icon
-        v-else
-        size="lg"
-        class="text-white opacity-75"
-        name="i-heroicons-solid-user-circle"
-      />
+      <client-only>
+        <span>{{ profileInitial }}</span>
+      </client-only>
     </v-avatar>
 
     <v-icon
