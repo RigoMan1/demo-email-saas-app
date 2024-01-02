@@ -84,7 +84,7 @@ watch(
         <vee-text-field
           id=""
           name="name"
-          placeholder="enter a name for th is API key"
+          placeholder="enter a name for this API key"
           label="Name"
         >
         </vee-text-field>
@@ -304,7 +304,7 @@ watch(
           v-else
           size="sm"
           primary
-          text="create api key"
+          text="create API key"
         />
       </div>
     </simple-card>

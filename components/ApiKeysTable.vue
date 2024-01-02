@@ -93,7 +93,7 @@ function handleManageApiKeyClick(apiKey: ApiKeyData) {
                     <div>
                       API keys with test mode enabled will return randomly
                       generated API responses. This is useful during
-                      development.k
+                      development.
                     </div>
 
                     <div class="mt-4">
