@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { reactive } from 'vue';
 import type { Color } from '~/modules/sui/runtime/composables/color';
+import { useClerkProvide } from 'vue-clerk';
 
 export type ExportType =
   | 'everything'
@@ -9,11 +10,66 @@ export type ExportType =
   | 'only-bad-emails';
 
 export type IncludesType = EmailStatus | EmailAttribute;
+
+export type EmailStatus = (typeof emailStatusValues)[number];
+export type EmailReason = (typeof emailReasonValues)[number];
+export type EmailAttribute = (typeof emailAttributeValues)[number];
+
 export interface ExportTypeInfo {
   label: string;
   description: string;
   includes: IncludesType[];
 }
+
+export interface EmailSchema {
+  email: string;
+  reason: EmailReason;
+  score: number;
+  status: EmailStatus;
+  domain: string;
+  smtp_provider: string;
+  mx_record: string;
+  free: boolean;
+  role: boolean;
+  disposable: boolean;
+  accept_all: boolean;
+}
+
+export interface EmailListData {
+  id: number;
+  name: string;
+  status: 'verified' | 'unverified' | 'processing' | 'uploading';
+  data: EmailSchema[];
+}
+
+export const emailStatusValues = [
+  'deliverable',
+  'undeliverable',
+  'risky',
+  'unknown',
+] as const;
+
+export const emailReasonValues = [
+  'accepted_email',
+  'accepted_domain',
+  'rejected_email',
+  'rejected_domain',
+  'low_quality',
+] as const;
+
+export const emailAttributeValues = [
+  'free',
+  'role',
+  'disposable',
+  'accept_all',
+] as const;
+
+export const emailStatusColors: Record<EmailStatus, Color> = {
+  deliverable: 'success',
+  unknown: 'light',
+  risky: 'warn',
+  undeliverable: 'error',
+};
 
 export const exportTypesMap: Record<ExportType, ExportTypeInfo> = {
   'maximum-deliverability': {
@@ -57,271 +113,25 @@ export function isEmailAttribute(val: IncludesType): val is EmailAttribute {
   return emailAttributeValues.includes(val as EmailAttribute);
 }
 
-const sampleData = [
-  {
-    email: 'brooke20@brown.info',
-    reason: 'accepted_email',
-    score: 41,
-    status: 'undeliverable',
-    domain: 'brown.info',
-    smtp_provider: 'Yoder-Howard',
-    mx_record: 'mx.brown.info',
-    free: true,
-    role: true,
-    disposable: true,
-    accept_all: false,
-  },
-  {
-    email: 'wongkaylee@yahoo.com',
-    reason: 'accepted_domain',
-    score: 74,
-    status: 'unknown',
-    domain: 'yahoo.com',
-    smtp_provider: 'Bauer-Walker',
-    mx_record: 'mx.yahoo.com',
-    free: true,
-    role: false,
-    disposable: true,
-    accept_all: true,
-  },
-  {
-    email: 'jamesburns@hotmail.com',
-    reason: 'rejected_domain',
-    score: 43,
-    status: 'risky',
-    domain: 'hotmail.com',
-    smtp_provider: 'Cook and Sons',
-    mx_record: 'mx.hotmail.com',
-    free: true,
-    role: false,
-    disposable: false,
-    accept_all: false,
-  },
-  {
-    email: 'ray33@hotmail.com',
-    reason: 'rejected_domain',
-    score: 34,
-    status: 'deliverable',
-    domain: 'hotmail.com',
-    smtp_provider: 'Powers-Murray',
-    mx_record: 'mx.hotmail.com',
-    free: false,
-    role: true,
-    disposable: true,
-    accept_all: true,
-  },
-  {
-    email: 'harrisadam@gmail.com',
-    reason: 'accepted_email',
-    score: 36,
-    status: 'undeliverable',
-    domain: 'gmail.com',
-    smtp_provider: 'Robinson, Cooper and Nelson',
-    mx_record: 'mx.gmail.com',
-    free: true,
-    role: false,
-    disposable: true,
-    accept_all: false,
-  },
-  {
-    email: 'sjackson@gmail.com',
-    reason: 'rejected_domain',
-    score: 61,
-    status: 'deliverable',
-    domain: 'gmail.com',
-    smtp_provider: 'Cox-Johns',
-    mx_record: 'mx.gmail.com',
-    free: false,
-    role: false,
-    disposable: false,
-    accept_all: true,
-  },
-  {
-    email: 'xsloan@gmail.com',
-    reason: 'low_quality',
-    score: 57,
-    status: 'undeliverable',
-    domain: 'gmail.com',
-    smtp_provider: 'Kirby-Thompson',
-    mx_record: 'mx.gmail.com',
-    free: true,
-    role: false,
-    disposable: false,
-    accept_all: true,
-  },
-  {
-    email: 'jeffreydavis@barnett.com',
-    reason: 'low_quality',
-    score: 28,
-    status: 'deliverable',
-    domain: 'barnett.com',
-    smtp_provider: 'Bailey and Sons',
-    mx_record: 'mx.barnett.com',
-    free: false,
-    role: true,
-    disposable: true,
-    accept_all: true,
-  },
-  {
-    email: 'cglenn@gmail.com',
-    reason: 'rejected_email',
-    score: 23,
-    status: 'risky',
-    domain: 'gmail.com',
-    smtp_provider: 'Sanchez Group',
-    mx_record: 'mx.gmail.com',
-    free: false,
-    role: true,
-    disposable: false,
-    accept_all: false,
-  },
-  {
-    email: 'torrestammy@gmail.com',
-    reason: 'low_quality',
-    score: 4,
-    status: 'risky',
-    domain: 'gmail.com',
-    smtp_provider: 'Lewis, Wood and Williams',
-    mx_record: 'mx.gmail.com',
-    free: true,
-    role: true,
-    disposable: false,
-    accept_all: true,
-  },
-  {
-    email: 'medinarachel@williams.com',
-    reason: 'accepted_domain',
-    score: 64,
-    status: 'undeliverable',
-    domain: 'williams.com',
-    smtp_provider: 'Guzman PLC',
-    mx_record: 'mx.williams.com',
-    free: true,
-    role: false,
-    disposable: true,
-    accept_all: true,
-  },
-  {
-    email: 'johnsonmichael@hall.com',
-    reason: 'accepted_email',
-    score: 26,
-    status: 'risky',
-    domain: 'hall.com',
-    smtp_provider: 'Miller LLC',
-    mx_record: 'mx.hall.com',
-    free: false,
-    role: true,
-    disposable: true,
-    accept_all: true,
-  },
-  {
-    email: 'huntermoses@jennings-smith.com',
-    reason: 'accepted_email',
-    score: 53,
-    status: 'deliverable',
-    domain: 'jennings-smith.com',
-    smtp_provider: 'Johnson LLC',
-    mx_record: 'mx.jennings-smith.com',
-    free: false,
-    role: true,
-    disposable: true,
-    accept_all: false,
-  },
-  {
-    email: 'burnsroger@hotmail.com',
-    reason: 'low_quality',
-    score: 76,
-    status: 'risky',
-    domain: 'hotmail.com',
-    smtp_provider: 'Ballard, Shaw and Lowe',
-    mx_record: 'mx.hotmail.com',
-    free: false,
-    role: false,
-    disposable: true,
-    accept_all: false,
-  },
-  {
-    email: 'davidbailey@hotmail.com',
-    reason: 'rejected_domain',
-    score: 81,
-    status: 'undeliverable',
-    domain: 'hotmail.com',
-    smtp_provider: 'Hogan, Neal and Rogers',
-    mx_record: 'mx.hotmail.com',
-    free: true,
-    role: false,
-    disposable: true,
-    accept_all: true,
-  },
-  {
-    email: 'cwoods@thomas.com',
-    reason: 'accepted_domain',
-    score: 51,
-    status: 'unknown',
-    domain: 'thomas.com',
-    smtp_provider: 'Hanson Inc',
-    mx_record: 'mx.thomas.com',
-    free: true,
-    role: true,
-    disposable: true,
-    accept_all: true,
-  },
-] as EmailSchema[];
+// TODO: use a third party library for this
+function csvToJson(csv: string): EmailSchema[] {
+  const lines: string[] = csv.split('\n');
+  const result: EmailSchema[] = [];
+  const headers: string[] = lines[0].split(',');
 
-export const emailStatusColors: Record<EmailStatus, Color> = {
-  deliverable: 'success',
-  unknown: 'light',
-  risky: 'warn',
-  undeliverable: 'error',
-};
+  for (let i = 1; i < lines.length; i++) {
+    const obj: EmailSchema = {} as EmailSchema;
+    const currentline: string[] = lines[i].split(',');
 
-export const emailStatusValues = [
-  'deliverable',
-  'undeliverable',
-  'risky',
-  'unknown',
-] as const;
+    for (let j = 0; j < headers.length; j++) {
+      // @ts-ignore
+      obj[headers[j]] = currentline[j];
+    }
 
-export type EmailStatus = (typeof emailStatusValues)[number];
+    result.push(obj);
+  }
 
-export const emailReasonValues = [
-  'accepted_email',
-  'accepted_domain',
-  'rejected_email',
-  'rejected_domain',
-  'low_quality',
-] as const;
-
-export type EmailReason = (typeof emailReasonValues)[number];
-
-export const emailAttributeValues = [
-  'free',
-  'role',
-  'disposable',
-  'accept_all',
-] as const;
-
-export type EmailAttribute = (typeof emailAttributeValues)[number];
-
-export interface EmailSchema {
-  email: string;
-  reason: EmailReason;
-  score: number;
-  status: EmailStatus;
-  domain: string;
-  smtp_provider: string;
-  mx_record: string;
-  free: boolean;
-  role: boolean;
-  disposable: boolean;
-  accept_all: boolean;
-}
-
-export interface EmailListData {
-  id: number;
-  name: string;
-  status: 'verified' | 'unverified' | 'processing' | 'uploading';
-  data: EmailSchema[];
+  return result;
 }
 
 interface State {
@@ -331,54 +141,22 @@ interface State {
 
 export const useBulkEmailStore = defineStore('bulkEmail', () => {
   const state = reactive<State>({
-    uploadedLists: [
-      {
-        id: 4,
-        name: 'My email list.csv',
-        status: 'verified',
-        data: sampleData,
-      },
-      {
-        id: 1,
-        name: 'Uploading List',
-        status: 'uploading',
-        data: [],
-      },
-      {
-        id: 2,
-        name: 'Verifying List',
-        status: 'processing',
-        data: [],
-      },
-      {
-        id: 3,
-        name: 'Unverified List',
-        status: 'unverified',
-        data: [],
-      },
-    ],
+    uploadedLists: [],
     filesToUpload: [],
   });
 
-  function csvToJson(csv: string): EmailSchema[] {
-    const lines: string[] = csv.split('\n');
-    const result: EmailSchema[] = [];
-    const headers: string[] = lines[0].split(',');
-
-    for (let i = 1; i < lines.length; i++) {
-      const obj: EmailSchema = {} as EmailSchema;
-      const currentline: string[] = lines[i].split(',');
-
-      for (let j = 0; j < headers.length; j++) {
-        // @ts-ignore
-        obj[headers[j]] = currentline[j];
-      }
-
-      result.push(obj);
+  async function fetchListData() {
+    const { data } = await useFetch<EmailListData[]>('/api/emailLists');
+    if (data.value) {
+      state.uploadedLists = data.value;
     }
-
-    return result;
   }
+
+  const { isClerkLoaded } = useClerkProvide();
+  watch(
+    () => isClerkLoaded.value,
+    (isLoaded) => isLoaded && fetchListData()
+  );
 
   function uploadFiles() {
     const reader = new FileReader();
