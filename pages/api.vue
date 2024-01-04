@@ -54,7 +54,7 @@ function manageApiKey(apiKey: ApiKeyData) {
 function clearSelectedApiKey() {
   setTimeout(() => {
     selectedApiKey.value = undefined;
-  }, 500);
+  }, 300);
 }
 
 function rollKey() {
