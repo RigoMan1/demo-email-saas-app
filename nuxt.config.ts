@@ -1,4 +1,3 @@
-
 export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: [
@@ -7,13 +6,10 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@vee-validate/nuxt',
     '@nuxt/image',
-    '@pinia/nuxt'
+    '@pinia/nuxt',
   ],
   sui: {
-    icons: [
-      'heroicons',
-      'heroicons-solid'
-    ]
+    icons: ['heroicons', 'heroicons-solid'],
   },
   components: {
     dirs: [
@@ -21,12 +17,10 @@ export default defineNuxtConfig({
         path: '~/components',
         global: true,
         pathPrefix: false,
-      }
+      },
     ],
   },
-  css: [
-    '~/assets/styles/main.css',
-  ],
+  css: ['~/assets/styles/main.css'],
   veeValidate: {
     autoImports: true,
     componentNames: {
@@ -46,7 +40,9 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       clerkPublishableKey: process.env.CLERK_PUBLISHABLE_KEY,
+      stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY,
     },
     clerkSecretKey: process.env.CLERK_SECRET_KEY,
+    stripeSecretKey: process.env.STRIPE_SECRET_KEY,
   },
-})
+});
