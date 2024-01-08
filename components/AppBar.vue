@@ -51,7 +51,10 @@ const { dialogs, openDialog } = useDialogManager({
           @check-out="openDialog('checkOut')"
         />
 
-        <dialog-credit-subscription v-model="dialogs.creditSubscription" />
+        <dialog-credit-subscription
+          v-model="dialogs.creditSubscription"
+          @check-out="openDialog('checkOut')"
+        />
 
         <dialog-checkout v-model="dialogs.checkOut" />
       </div>

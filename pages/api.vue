@@ -91,7 +91,25 @@ function deleteKey() {
       class="space-y-10"
     >
       <simple-card title="API Usage">
-        <template #header-actions> { todo: dropdown } </template>
+        <template #header-actions>
+          <v-select
+          class="min-w-[10rem]"
+            :items="[
+              {
+                name: 'Last 7 days',
+                value: 'last-7-days',
+              },
+              {
+                name: 'Last 30 days',
+                value: 'last-30-days',
+              },
+              {
+                name: 'Last 90 days',
+                value: 'last-90-days',
+              },
+            ]"
+          />
+        </template>
         <div>
           <div class="px-8 py-2">
             <bulk-stats />

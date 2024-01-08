@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const dialog = defineModel<boolean>();
+const paymentMethodsDialog = ref(false);
 
 const SALES_TAX_RATE = 0.0775;
 const subtotal = ref(30.0);
@@ -8,8 +9,18 @@ const totalDue = ref(subtotal.value + subtotal.value * SALES_TAX_RATE);
 const paymentMethods = ref([
   {
     name: 'MasterCard',
-    number: '**** **** **** 1220',
+    number: '1220',
     icon: 'mastercard-icon',
+  },
+  {
+    name: 'Visa',
+    number: '1221',
+    icon: 'visa-icon',
+  },
+  {
+    name: 'American Express',
+    number: '1222',
+    icon: 'amex-icon',
   },
 ]);
 
@@ -76,21 +87,101 @@ function purchase() {
         <!-- Payment Methods -->
         <v-divider class="-mx-8 my-8" />
 
-        <vee-text-field
-          id="payment-methods"
-          name="payment-methods"
-          class="vee-text-field"
+        <dialog-add-payment-method
+          v-model="paymentMethodsDialog"
+          @close="paymentMethodsDialog = false"
+        />
+
+        <v-button
+          v-if="paymentMethods.length === 0"
+          variant="outlined"
+          color="light"
+          class="!flex w-full !justify-between"
+          append-icon="i-heroicons-solid-plus"
+          @click="paymentMethodsDialog = true"
         >
-          <template #label>
+          <div class="flex items-center">
+            <v-icon
+              size="lg"
+              name="i-heroicons-solid-credit-card"
+            />
+            <span class="ml-3">Add Payment method</span>
+          </div>
+        </v-button>
+
+        <v-select
+          v-else
+          v-model="selectedPaymentMethod"
+          :items="paymentMethods"
+          item-text="number"
+          item-value="name"
+          class="mb-2 text-gray-500"
+        >
+          <template #dropdown-button="{ selectedItem }">
             <v-text
-              class="mb-2 text-gray-500"
+              tag="div"
               variant="subtitle-1"
-              tag="span"
+              class="flex items-center gap-2"
             >
-              Choose a payment method
+              <v-icon name="i-heroicons-credit-card" />
+              <span>
+                {{ selectedItem.name }}
+              </span>
+              <span>••••</span>
+              <span>
+                {{ selectedItem.number }}
+              </span>
             </v-text>
           </template>
-        </vee-text-field>
+
+          <template #menu-option="{ item, selected }">
+            <v-icon name="i-heroicons-credit-card" />
+            <v-text
+              variant="subtitle-1"
+              tag="div"
+              class="flex gap-2 text-[#344054]"
+              :class="{ 'text-primary-500': selected }"
+            >
+              <span>
+                {{ item.name }}
+              </span>
+              <span :class="{ 'text-[#6C7789]': !selected }">••••</span>
+              <span :class="{ 'text-[#6C7789]': !selected }">
+                {{ item.number }}
+              </span>
+            </v-text>
+          </template>
+
+          <template #footer>
+            <button
+              unstyled
+              class="flex w-full justify-between rounded px-2 py-2 text-[#344054] hover:bg-[#EDEFF2]"
+              color="light"
+              @click="paymentMethodsDialog = true"
+            >
+              <v-icon
+                size="lg"
+                name="i-heroicons-solid-credit-card"
+                class="text-[#667085]"
+              />
+
+              <v-text
+                span="tag"
+                class="ml-2"
+                variant="subtitle-1"
+              >
+                Add Payment method
+              </v-text>
+
+              <div class="flex-1" />
+
+              <v-icon
+                size="lg"
+                name="i-heroicons-solid-plus"
+              />
+            </button>
+          </template>
+        </v-select>
 
         <v-button
           class="mt-6"
