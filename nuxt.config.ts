@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     '@vee-validate/nuxt',
     '@nuxt/image',
     '@pinia/nuxt',
+    'nuxt-headlessui',
   ],
   sui: {
     icons: ['heroicons', 'heroicons-solid'],

@@ -513,3 +513,21 @@
 .fab-transition-leave-active {
   transition-property: transform !important;
 }
+
+.dropdown-transition-enter-active,
+.dropdown-transition-leave-active {
+  transition-duration: 0.1s !important;
+  transition-timing-function: var(--v-ease-in-out) !important;
+}
+
+.dropdown-transition-enter-from,
+.dropdown-transition-leave-to {
+  transform: scaleY(0.9);
+  opacity: 0;
+}
+
+.dropdown-transition-enter-to,
+.dropdown-transition-leave-from {
+  transform: scaleY(1);
+  opacity: 1;
+}
