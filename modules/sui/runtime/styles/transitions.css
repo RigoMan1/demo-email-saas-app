@@ -516,7 +516,7 @@
 
 .dropdown-transition-enter-active,
 .dropdown-transition-leave-active {
-  transition-duration: 0.1s !important;
+  transition-duration: 0.15s !important;
   transition-timing-function: var(--v-ease-in-out) !important;
 }
 
