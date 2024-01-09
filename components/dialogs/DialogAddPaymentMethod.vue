@@ -49,6 +49,27 @@ onMounted(async () => {
     console.error('Error setting up Stripe:', error);
   }
 });
+
+// country data
+const countries = ref<any[]>([]);
+const initialCountry = ref<any>(null);
+onMounted(async () => {
+  const baseUrl = 'https://restcountries.com/v3.1/all';
+  const fields = 'name,idd,cca2';
+  const res = await $fetch<any>(`${baseUrl}?fields=${fields}`);
+
+  countries.value = res
+    .map((c: any) => ({
+      name: c.name.common,
+      code: c.cca2.toLowerCase(),
+    }))
+    .sort((a: any, b: any) => a.name.localeCompare(b.name));
+
+  // set united states as initial value
+  initialCountry.value = countries.value.find(
+    (c) => c.name === 'United States'
+  );
+});
 </script>
 
 <template>
@@ -93,12 +114,22 @@ onMounted(async () => {
           <vee-text-field
             name="state"
             label="State"
-            placeholder="Select a state"
+            placeholder="Enter your state"
           />
-          <vee-text-field
-            name="country"
-            label="Country"
-          />
+
+          <div>
+            <v-combobox
+              v-if="countries.length > 0"
+              :items="countries"
+              :initial-value="initialCountry"
+              label="Country"
+            >
+              <template #prepend="{ selectedItem }">
+                <flag-emblem :country="selectedItem.code" />
+              </template>
+            </v-combobox>
+          </div>
+
           <vee-text-field
             name="postal-code"
             label="Postal Code"
