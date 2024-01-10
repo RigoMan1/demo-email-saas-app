@@ -3,8 +3,6 @@ defineProps<{
   title?: string;
 }>();
 
-const emit = defineEmits(['click:secondary-action', 'click:primary-action']);
-
 const dialog = defineModel<boolean>();
 </script>
 
