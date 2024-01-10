@@ -1,6 +1,13 @@
 <script setup lang="ts">
+defineProps<{
+  checkoutType: 'subscription' | 'one-time-purchase';
+}>();
+
 const dialog = defineModel<boolean>();
-const paymentMethodsDialog = ref(false);
+const { dialogs, openDialog, closeDialog } = useDialogManager({
+  paymentMethods: false,
+  taxId: false,
+});
 
 const SALES_TAX_RATE = 0.0775;
 const subtotal = ref(30.0);
@@ -29,6 +36,25 @@ const selectedPaymentMethod = ref(paymentMethods.value[0]);
 function purchase() {
   console.log('Purchase', selectedPaymentMethod.value);
 }
+
+function subscribe() {
+  console.log('Subscribe', selectedPaymentMethod.value);
+}
+
+const taxIdOptions = [
+  {
+    name: 'option-1',
+    value: 'option-1',
+  },
+  {
+    name: 'option-2',
+    value: 'option-2',
+  },
+  {
+    name: 'option-3',
+    value: 'option-3',
+  },
+];
 </script>
 
 <template>
@@ -45,6 +71,7 @@ function purchase() {
     >
       <template #content>
         <!-- Order Summary -->
+
         <div class="rounded-lg bg-[#EDEFF2]">
           <div class="flex justify-between border-b border-[#C8CDD4] p-5">
             <div>
@@ -88,8 +115,8 @@ function purchase() {
         <v-divider class="-mx-8 my-8" />
 
         <dialog-add-payment-method
-          v-model="paymentMethodsDialog"
-          @close="paymentMethodsDialog = false"
+          v-model="dialogs.paymentMethods"
+          @close="dialogs.paymentMethods = false"
         />
 
         <v-button
@@ -98,7 +125,7 @@ function purchase() {
           color="light"
           class="!flex w-full !justify-between"
           append-icon="i-heroicons-solid-plus"
-          @click="paymentMethodsDialog = true"
+          @click="dialogs.paymentMethods = true"
         >
           <div class="flex items-center">
             <v-icon
@@ -116,6 +143,7 @@ function purchase() {
           item-text="number"
           item-value="name"
           class="mb-2 text-gray-500"
+          label="Choose a payment method"
         >
           <template #dropdown-button="{ selectedItem }">
             <v-text
@@ -157,7 +185,7 @@ function purchase() {
               unstyled
               class="flex w-full justify-between rounded px-2 py-2 text-[#344054] hover:bg-[#EDEFF2]"
               color="light"
-              @click="paymentMethodsDialog = true"
+              @click="openDialog('paymentMethods')"
             >
               <v-icon
                 size="lg"
@@ -184,18 +212,56 @@ function purchase() {
         </v-select>
 
         <v-button
+          v-if="checkoutType === 'one-time-purchase'"
           class="mt-6"
           text="Purchase"
           block
           @click="purchase"
         />
 
+        <v-button
+          v-if="checkoutType === 'subscription'"
+          class="mt-6"
+          text="Subscribe"
+          block
+          @click="purchase"
+        />
+
         <div class="my-4 text-center">
+          <dialog-card
+            v-model="dialogs.taxId"
+            title="Set Tax ID"
+          >
+            <template #content>
+              <v-combobox
+                :items="taxIdOptions"
+                label="Type"
+              />
+
+              <vee-text-field
+                class="mt-8"
+                label="Tax ID"
+                name="taxId"
+                placeholder="Enter your tax ID"
+              />
+            </template>
+            <template #footer>
+              <div class="flex-1" />
+              <v-button
+                variant="outlined"
+                color="light"
+                text="cancel"
+                @click="closeDialog('taxId')"
+              />
+              <v-button text="save changes" />
+            </template>
+          </dialog-card>
           <v-text variant="body-2">
             Need a Tax ID on your invoice?
             <v-button
               unstyled
               class="rounded px-0.5 text-primary-600 underline hover:text-primary-700"
+              @click="openDialog('taxId')"
             >
               Click here
             </v-button>
@@ -203,20 +269,22 @@ function purchase() {
           </v-text>
         </div>
 
-        <v-divider
-          text="OR"
-          class="-mx-6 my-10"
-        />
-
-        <v-button
-          block
-          class="mb-2 !bg-[#FFC34B]"
-        >
-          <nuxt-img
-            class="h-6"
-            src="/images/paypal.svg"
+        <template v-if="checkoutType === 'one-time-purchase'">
+          <v-divider
+            text="OR"
+            class="-mx-6 my-10"
           />
-        </v-button>
+
+          <v-button
+            block
+            class="mb-2 !bg-[#FFC34B]"
+          >
+            <nuxt-img
+              class="h-6"
+              src="/images/paypal.svg"
+            />
+          </v-button>
+        </template>
       </template>
     </simple-card>
   </v-dialog>

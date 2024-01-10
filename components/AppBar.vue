@@ -4,6 +4,14 @@ const { dialogs, openDialog } = useDialogManager({
   creditSubscription: false,
   checkOut: false,
 });
+
+type CheckoutType = 'subscription' | 'one-time-purchase';
+const checkoutType = ref<CheckoutType>('one-time-purchase');
+
+function handleCheckoutDialog(type: CheckoutType) {
+  checkoutType.value = type;
+  openDialog('checkOut');
+}
 </script>
 
 <template>
@@ -48,15 +56,18 @@ const { dialogs, openDialog } = useDialogManager({
         <pricing-calculator
           v-model="dialogs.pricingCalculator"
           @subscribe="openDialog('creditSubscription')"
-          @check-out="openDialog('checkOut')"
+          @check-out="handleCheckoutDialog('one-time-purchase')"
         />
 
         <dialog-credit-subscription
           v-model="dialogs.creditSubscription"
-          @check-out="openDialog('checkOut')"
+          @check-out="handleCheckoutDialog('subscription')"
         />
 
-        <dialog-checkout v-model="dialogs.checkOut" />
+        <dialog-checkout
+          v-model="dialogs.checkOut"
+          :checkout-type="checkoutType"
+        />
       </div>
 
       <AppBarMenu @buy-credits="openDialog('creditSubscription')" />
