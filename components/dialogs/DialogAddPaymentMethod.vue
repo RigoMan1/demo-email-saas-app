@@ -127,6 +127,9 @@ onMounted(async () => {
               <template #prepend="{ selectedItem }">
                 <flag-emblem :country="selectedItem.code" />
               </template>
+              <template #option-prepend="{ item }">
+                <flag-emblem :country="item.code" />
+              </template>
             </v-combobox>
           </div>
 

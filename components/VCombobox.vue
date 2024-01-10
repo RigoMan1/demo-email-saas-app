@@ -104,7 +104,10 @@ const filteredItems = computed(() =>
                   { 'font-medium text-primary-500': selected },
                 ]"
               >
-                <flag-emblem :country="item.code" />
+                <slot
+                  name="option-prepend"
+                  :item="item"
+                />
 
                 <span class="block truncate">
                   {{ item.name }}
