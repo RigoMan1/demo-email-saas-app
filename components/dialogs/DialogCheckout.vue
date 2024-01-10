@@ -211,23 +211,37 @@ const taxIdOptions = [
           </template>
         </v-select>
 
-        <v-button
-          v-if="checkoutType === 'one-time-purchase'"
-          class="mt-6"
-          text="Purchase"
-          block
-          @click="purchase"
-        />
+        <template v-if="selectedPaymentMethod">
+          <v-button
+            v-if="checkoutType === 'one-time-purchase'"
+            class="mt-6"
+            text="Purchase"
+            block
+            @click="purchase"
+          />
 
-        <v-button
-          v-if="checkoutType === 'subscription'"
-          class="mt-6"
-          text="Subscribe"
-          block
-          @click="purchase"
-        />
+          <v-button
+            v-if="checkoutType === 'subscription'"
+            class="mt-6"
+            text="Subscribe"
+            block
+            @click="subscribe"
+          />
 
-        <div class="my-4 text-center">
+          <div class="my-4 text-center">
+            <v-text variant="body-2">
+              Need a Tax ID on your invoice?
+              <v-button
+                unstyled
+                class="rounded px-0.5 text-primary-600 underline hover:text-primary-700"
+                @click="openDialog('taxId')"
+              >
+                Click here
+              </v-button>
+              to set one now.
+            </v-text>
+          </div>
+
           <dialog-card
             v-model="dialogs.taxId"
             title="Set Tax ID"
@@ -256,18 +270,7 @@ const taxIdOptions = [
               <v-button text="save changes" />
             </template>
           </dialog-card>
-          <v-text variant="body-2">
-            Need a Tax ID on your invoice?
-            <v-button
-              unstyled
-              class="rounded px-0.5 text-primary-600 underline hover:text-primary-700"
-              @click="openDialog('taxId')"
-            >
-              Click here
-            </v-button>
-            to set one now.
-          </v-text>
-        </div>
+        </template>
 
         <template v-if="checkoutType === 'one-time-purchase'">
           <v-divider
