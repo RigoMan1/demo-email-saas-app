@@ -10,23 +10,17 @@ const { verifyEmails } = useBulkEmailStore();
 
 const selectedList = ref<EmailListData[]>();
 
-const isProcessing = computed(() => {
+function checkStatus(status: string) {
   if (!selectedList.value) return false;
-  return selectedList.value[0].status === 'processing';
-});
+  return selectedList.value[0].status === status;
+}
 
-const isUploading = computed(() => {
-  if (!selectedList.value) return false;
-  return selectedList.value[0].status === 'uploading';
-});
-
-const IsUnverified = computed(() => {
-  if (!selectedList.value) return false;
-  return selectedList.value[0].status === 'unverified';
-});
+const isProcessing = computed(() => checkStatus('processing'));
+const isUploading = computed(() => checkStatus('uploading'));
+const isUnverified = computed(() => checkStatus('unverified'));
 
 const showSkeleton = computed(() => {
-  return isProcessing.value || isUploading.value || IsUnverified.value;
+  return isProcessing.value || isUploading.value || isUnverified.value;
 });
 </script>
 
@@ -45,7 +39,7 @@ const showSkeleton = computed(() => {
     />
 
     <div class="container pt-12">
-      <!-- ================================ EMPTY STATE ================================= -->
+      <!-- empty state -->
       <template v-if="!selectedList">
         <cta-card
           class="mt-4"
@@ -61,7 +55,7 @@ const showSkeleton = computed(() => {
         </cta-card>
       </template>
 
-      <!-- ================================ TABLE ================================= -->
+      <!-- table -->
       <template v-else-if="selectedList[0].status === 'verified'">
         <bulk-table-header />
 
@@ -72,8 +66,8 @@ const showSkeleton = computed(() => {
         <bulk-table :emails="selectedList[0].data" />
       </template>
 
+      <!-- proccesing & uploading -->
       <template v-if="showSkeleton">
-        <!-- =========== PROCESSING & UPLOADING ============================= -->
         <div
           v-if="isProcessing || isUploading"
           class="mb-8 flex items-center justify-between"
@@ -91,13 +85,14 @@ const showSkeleton = computed(() => {
               50%
             </v-text>
           </v-progress-circular>
+
           <div class="ml-5">
             <div class="flex flex-1 items-center">
               <v-heading-2>List name</v-heading-2>
             </div>
-
             <v-text> 1,240 emails </v-text>
           </div>
+
           <div class="flex-1" />
 
           <v-progress-circular
@@ -119,7 +114,7 @@ const showSkeleton = computed(() => {
         <bulk-table-head-skeleton
           v-if="!isProcessing"
           :class="{
-            'mt-20': IsUnverified,
+            'mt-20': isUnverified,
           }"
         />
 
