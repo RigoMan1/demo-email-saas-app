@@ -7,10 +7,10 @@
 }
 
 .v-tooltip__content {
-  @apply w-[17rem] origin-top-left rounded bg-[#2D2B32] p-4 text-[#D7D5DE] text-sm;
+  @apply w-[17rem] origin-top-left rounded bg-[#2D2B32] p-4 text-sm text-[#D7D5DE];
 }
 
-/* tooltip tail */
+/* tooltip arrow */
 .v-tooltip__content::after {
   content: '';
   position: absolute;
@@ -18,7 +18,7 @@
   height: 0;
   border: 10px solid transparent;
   border-top-color: #2d2b32;
-  left: 50%;
+  left: var(--v-tooltip-arrow-pos, 50%);
   transform: translateX(-50%);
   bottom: -1.2rem;
 }
