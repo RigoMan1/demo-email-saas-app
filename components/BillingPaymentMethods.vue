@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useBillingStore } from '~/stores/useBillingStore';
 
-const { paymentMethods, selectedPaymentMethod } = storeToRefs(useBillingStore());
+const { paymentMethods, selectedPaymentMethod } =
+  storeToRefs(useBillingStore());
 
 const { dialogs, openDialog, closeDialog } = useDialogManager({
   removePaymentConfirm: false,
@@ -107,14 +108,19 @@ function setDefaultPaymentMethod(number: string) {
         <div class="ml-3">
           <div>
             <v-text
-              class="text-[#344054]"
+              tag="div"
               variant="subtitle-1"
+              class="flex items-center"
             >
-              <span>{{ paymentMethod.label }}</span>
+              <v-text
+                variant="subtitle-1"
+                class="text-[#344054]"
+              >
+                {{ paymentMethod.label }}
+              </v-text>
 
-              <span class="ml-4 text-[#6C7789]">
-                <span>••••</span>
-
+              <span class="ml-4 flex items-center gap-1">
+                <span class="text-xs">• • • •</span>
                 {{ paymentMethod.number }}
               </span>
             </v-text>
