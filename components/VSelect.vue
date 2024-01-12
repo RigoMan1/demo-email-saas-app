@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref, defineProps } from 'vue';
 import {
   Listbox,
   ListboxButton,
@@ -21,9 +20,7 @@ const props = withDefaults(defineProps<VSelectProps>(), {
   itemValue: 'id',
 });
 
-const selected = ref(props.initialValue ?? props.items[0]);
-
-const vSelectButton = ref(null);
+const selected = defineModel<any>();
 </script>
 
 <template>
@@ -52,7 +49,6 @@ const vSelectButton = ref(null);
       <!-- dropdown button -->
       <div class="relative">
         <ListboxButton
-          ref="vSelectButton"
           class="v-select__button rounded-md"
           :class="{ 'rounded-b-none': open }"
         >

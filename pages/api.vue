@@ -64,6 +64,11 @@ function rollKey() {
 function deleteKey() {
   openDialog('deleteKeySuccess');
 }
+
+const selectedTimeRange = ref({
+  name: 'Last 7 days',
+  value: 'last-7-days',
+});
 </script>
 
 <template>
@@ -93,7 +98,8 @@ function deleteKey() {
       <simple-card title="API Usage">
         <template #header-actions>
           <v-select
-          class="min-w-[10rem]"
+            v-model="selectedTimeRange"
+            class="min-w-[10rem]"
             :items="[
               {
                 name: 'Last 7 days',

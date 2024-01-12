@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useBillingStore } from '~/stores/useBillingStore';
 
-const { paymentMethods } = storeToRefs(useBillingStore());
+const { paymentMethods, selectedPaymentMethod } = storeToRefs(useBillingStore());
 
 const { dialogs, openDialog, closeDialog } = useDialogManager({
   removePaymentConfirm: false,
@@ -33,6 +33,7 @@ const sortedPaymentMethods = computed(() => {
 
 function removePaymentMethod(number: string) {
   paymentMethods.value.length = 0;
+  selectedPaymentMethod.value = null;
   openDialog('removePaymentSuccess');
 }
 
