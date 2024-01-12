@@ -73,10 +73,7 @@ const filteredItems = computed(() =>
           />
 
           <ComboboxButton class="v-combobox__append">
-            <v-icon
-              size="sm"
-              name="i-heroicons-chevron-down"
-            />
+            <v-icon name="i-heroicons-solid-chevron-down" />
           </ComboboxButton>
         </div>
         <transition name="dropdown-transition">

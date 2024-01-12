@@ -10,7 +10,7 @@ defineProps({
 <template>
   <div>
     <div
-      class="flag scale-[.625]"
+      class="flag scale-[.75]"
       :class="`flag-${country}`"
     />
   </div>
@@ -20,7 +20,8 @@ defineProps({
 .flag {
   width: 32px;
   height: 32px;
-  background: url('/images/flags-md.png') no-repeat;
+  opacity: 0.75;
+  background: url('/images/flags-md-flat.png') no-repeat;
 }
 .flag.flag-ad {
   background-position: 0 0;
