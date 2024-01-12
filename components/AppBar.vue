@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const { dialogs, openDialog } = useDialogManager({
+const { dialogs, openDialog, closeDialog } = useDialogManager({
   pricingCalculator: false,
   creditSubscription: false,
+  upateSubscription: false,
   checkOut: false,
 });
 
@@ -62,7 +63,28 @@ function handleCheckoutDialog(type: CheckoutType) {
         <dialog-credit-subscription
           v-model="dialogs.creditSubscription"
           @check-out="handleCheckoutDialog('subscription')"
+          @update-subscription="openDialog('upateSubscription')"
         />
+
+        <dialog-card
+          v-model="dialogs.upateSubscription"
+          title="Update Subscription"
+          width="480px"
+        >
+          <template #content>
+            <credit-card-select />
+          </template>
+          <template #footer>
+            <div class="flex-1" />
+            <v-button
+              variant="outlined"
+              color="light"
+              text="cancel"
+              @click="closeDialog('upateSubscription')"
+            />
+            <v-button text="save changes" />
+          </template>
+        </dialog-card>
 
         <dialog-checkout
           v-model="dialogs.checkOut"

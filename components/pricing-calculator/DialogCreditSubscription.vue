@@ -23,6 +23,7 @@ const selectedPreset = ref(presets[0]);
 function selectFrequency(preset: any) {
   selectedPreset.value = preset;
 }
+
 function validateNumericInput() {}
 
 const customUserAmount = ref(0);
@@ -31,13 +32,17 @@ const isActive = computed(
   () => (preset: any) => preset.qty === selectedPreset.value.qty
 );
 
-const emit = defineEmits(['cancel', 'checkOut']);
+const emit = defineEmits(['cancel', 'checkOut', 'updateSubscription']);
 
 defineProps<{
   fromBillingPage?: boolean;
 }>();
 
 const dialog = defineModel<boolean>();
+
+function handleNext() {
+  emit('updateSubscription');
+}
 </script>
 
 <template>
@@ -189,7 +194,7 @@ const dialog = defineModel<boolean>();
             append-icon="i-heroicons-arrow-right"
             size="xl"
             class="w-full sm:w-auto"
-            @click="emit('checkOut')"
+            @click="handleNext"
           />
         </div>
       </template>
