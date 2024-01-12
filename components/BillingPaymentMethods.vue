@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useBillingStore } from '~/stores/useBillingStore';
 
-const { paymentMethods } = useBillingStore();
+const { paymentMethods } = storeToRefs(useBillingStore());
 
 const { dialogs, openDialog, closeDialog } = useDialogManager({
   removePaymentConfirm: false,
@@ -12,34 +12,39 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
 });
 
 const sortedPaymentMethods = computed(() => {
-  return paymentMethods
+  return paymentMethods.value
     .slice()
     .sort((a, b) => Number(b.default) - Number(a.default));
 });
 
 // TODO
+// function removePaymentMethod(number: string) {
+//   // simulate loading
+//   // openDialog('paymenthMethodLoading');
+//   setTimeout(() => {
+//     paymentMethods.splice(
+//       paymentMethods.findIndex((method) => method.number === number),
+//       1
+//     );
+//     closeDialog('paymenthMethodLoading');
+//     openDialog('removePaymentSuccess');
+//   }, 1000);
+// }
+
 function removePaymentMethod(number: string) {
-  // simulate loading
-  openDialog('paymenthMethodLoading');
-  setTimeout(() => {
-    paymentMethods.splice(
-      paymentMethods.findIndex((method) => method.number === number),
-      1
-    );
-    closeDialog('paymenthMethodLoading');
-    openDialog('removePaymentSuccess');
-  }, 1000);
+  paymentMethods.value.length = 0;
+  openDialog('removePaymentSuccess');
 }
 
 function setDefaultPaymentMethod(number: string) {
   // simulate loading
   openDialog('paymenthMethodLoading');
   setTimeout(() => {
-    paymentMethods.forEach((method) => {
+    paymentMethods.value.forEach((method) => {
       method.default = false;
     });
 
-    const selectedMethod = paymentMethods.find(
+    const selectedMethod = paymentMethods.value.find(
       (method) => method.number === number
     );
     if (selectedMethod) {
@@ -172,6 +177,7 @@ function setDefaultPaymentMethod(number: string) {
       </div>
     </div>
   </settings-card>
+
   <dialog-alert
     v-model="dialogs.removePaymentConfirm"
     title="Are you sure you want to remove this payment method?"
@@ -180,7 +186,7 @@ function setDefaultPaymentMethod(number: string) {
     primary-action-text="Remove"
     primary-action-color="error"
     secondary-action-text="Cancel"
-    @click:primary-action="closeDialog('removePaymentConfirm')"
+    @click:primary-action="removePaymentMethod('')"
     @click:secondary-action="closeDialog('removePaymentConfirm')"
   />
 

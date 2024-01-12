@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useBillingStore } from '~/stores/useBillingStore';
 
-const { paymentMethods } = useBillingStore();
+const { paymentMethods } = storeToRefs(useBillingStore());
 
 defineProps<{
   checkoutType: 'subscription' | 'one-time-purchase';
@@ -204,6 +204,7 @@ const taxIdOptions = [
         </v-select>
 
         <template v-if="selectedPaymentMethod">
+          <div>test: {{ selectedPaymentMethod }}</div>
           <v-button
             v-if="checkoutType === 'one-time-purchase'"
             class="mt-6"
