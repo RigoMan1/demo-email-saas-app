@@ -33,8 +33,12 @@ const vSelectButton = ref(null);
       v-model="selected"
     >
       <!-- label -->
+      <ListboxLabel v-if="$slots.label">
+        <slot name="label" />
+      </ListboxLabel>
+
       <ListboxLabel
-        v-if="props.label"
+        v-if="!$slots.label && props.label"
         class="listbox-label mb-1 block text-[#344054]"
       >
         <v-text
@@ -57,13 +61,12 @@ const vSelectButton = ref(null);
             :selected-item="selected"
           >
             {{ selected[props.itemText] }}
-
-            <v-icon
-              size="sm"
-              name="i-heroicons-chevron-down"
-              class="mr-3"
-            />
           </slot>
+
+          <v-icon
+            name="i-heroicons-solid-chevron-down"
+            class="mr-3"
+          />
         </ListboxButton>
         <!-- options menu -->
         <transition name="dropdown-transition">

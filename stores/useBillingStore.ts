@@ -22,7 +22,7 @@ export const useBillingStore = defineStore('billing', () => {
     {
       id: '1',
       cardType: 'mastercard',
-      label: 'Master Card',
+      label: 'Mastercard',
       number: '1200',
       expiry: '12/2026',
       default: true,

@@ -17,7 +17,7 @@ const SALES_TAX_RATE = 0.0775;
 const subtotal = ref(30.0);
 const totalDue = ref(subtotal.value + subtotal.value * SALES_TAX_RATE);
 
-const selectedPaymentMethod = ref(paymentMethods[0]);
+const selectedPaymentMethod = computed(() => paymentMethods.value[0]);
 
 function purchase() {
   console.log('Purchase', selectedPaymentMethod.value);
@@ -55,11 +55,11 @@ const taxIdOptions = [
       sticky
       @close="dialog = false"
     >
-      <template #content>
+      <div class="p-8 px-8">
         <!-- Order Summary -->
 
         <div class="rounded-lg bg-[#EDEFF2]">
-          <div class="flex justify-between border-b border-[#C8CDD4] p-5">
+          <div class="flex justify-between border-b border-[#C8CDD4] px-5 py-4">
             <div>
               <div class="text-2xl font-semibold text-[#101828]">5,000</div>
               <v-text variant="subtitle-1">credits</v-text>
@@ -72,7 +72,7 @@ const taxIdOptions = [
             </div>
           </div>
 
-          <div class="space-y-3 px-5 py-6">
+          <div class="space-y-3 px-5 py-5">
             <v-text
               variant="subtitle-1"
               class="flex justify-between"
@@ -85,14 +85,14 @@ const taxIdOptions = [
               class="flex justify-between"
             >
               <span>Sales tax (7.75%)</span>
-              <span>{{ subtotal * SALES_TAX_RATE }}</span>
+              <span>${{ (subtotal * SALES_TAX_RATE).toFixed(2) }}</span>
             </v-text>
             <v-text
               variant="subtitle-1"
               class="flex justify-between font-bold"
             >
               <span>Total due today</span>
-              <span class="text-[#101828]">{{ totalDue }}</span>
+              <span class="text-[#101828]">${{ totalDue.toFixed(2) }}</span>
             </v-text>
           </div>
         </div>
@@ -129,44 +129,61 @@ const taxIdOptions = [
           item-text="number"
           item-value="name"
           class="mb-2 text-gray-500"
-          label="Choose a payment method"
         >
+          <template #label>
+            <v-text
+              class="mb-3 text-gray-500"
+              variant="subtitle-1"
+            >
+              Choose a payment method
+            </v-text>
+          </template>
           <template #dropdown-button="{ selectedItem }">
             <v-text
               tag="div"
               variant="subtitle-1"
-              class="flex items-center gap-3"
+              class="flex items-center"
             >
               <credit-card-icon
                 :type="selectedItem.cardType"
                 size="small"
               />
-              <span>
+
+              <v-text
+                variant="subtitle-1"
+                class="ml-3 text-[#344054]"
+              >
                 {{ selectedItem.label }}
-              </span>
-              <span>••••</span>
-              <span>
+              </v-text>
+
+              <span class="ml-4 flex items-center gap-1">
+                <span class="text-xs">• • • •</span>
                 {{ selectedItem.number }}
               </span>
             </v-text>
           </template>
 
           <template #menu-option="{ item, selected }">
-            <credit-card-icon
-              :type="item.cardType"
-              size="small"
-            />
             <v-text
-              variant="subtitle-1"
               tag="div"
-              class="flex gap-3 text-[#344054]"
-              :class="{ 'text-primary-500': selected }"
+              variant="subtitle-1"
+              class="flex items-center"
             >
-              <span>
+              <credit-card-icon
+                :type="item.cardType"
+                size="small"
+              />
+
+              <v-text
+                variant="subtitle-1"
+                class="ml-3 text-[#344054]"
+                :class="{ 'text-primary-500': selected }"
+              >
                 {{ item.label }}
-              </span>
-              <span :class="{ 'text-[#6C7789]': !selected }">••••</span>
-              <span :class="{ 'text-[#6C7789]': !selected }">
+              </v-text>
+
+              <span class="ml-4 flex items-center gap-1">
+                <span class="text-xs">• • • •</span>
                 {{ item.number }}
               </span>
             </v-text>
@@ -204,10 +221,9 @@ const taxIdOptions = [
         </v-select>
 
         <template v-if="selectedPaymentMethod">
-          <div>test: {{ selectedPaymentMethod }}</div>
           <v-button
             v-if="checkoutType === 'one-time-purchase'"
-            class="mt-6"
+            class="mt-4"
             text="Purchase"
             block
             @click="purchase"
@@ -215,13 +231,13 @@ const taxIdOptions = [
 
           <v-button
             v-if="checkoutType === 'subscription'"
-            class="mt-6"
+            class="mt-4"
             text="Subscribe"
             block
             @click="subscribe"
           />
 
-          <div class="my-4 text-center">
+          <div class="my-5 text-center">
             <v-text variant="body-2">
               Need a Tax ID on your invoice?
               <v-button
@@ -268,12 +284,12 @@ const taxIdOptions = [
         <template v-if="checkoutType === 'one-time-purchase'">
           <v-divider
             text="OR"
-            class="-mx-6 my-10"
+            class="-mx-6 mb-12 mt-10 text-sm"
           />
 
           <v-button
             block
-            class="mb-2 !bg-[#FFC34B]"
+            class="!bg-[#FFC34B]"
           >
             <nuxt-img
               class="h-6"
@@ -281,7 +297,7 @@ const taxIdOptions = [
             />
           </v-button>
         </template>
-      </template>
+      </div>
     </simple-card>
   </v-dialog>
 </template>
