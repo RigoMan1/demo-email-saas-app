@@ -168,6 +168,7 @@ onMounted(async () => {
             <v-text
               tag="label"
               variant="subtitle-2"
+              class="text-[#101828]"
             >
               Expiration
             </v-text>
@@ -180,6 +181,7 @@ onMounted(async () => {
             <v-text
               tag="label"
               variant="subtitle-2"
+              class="text-[#101828]"
             >
               CVC
             </v-text>
