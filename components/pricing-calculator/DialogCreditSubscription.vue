@@ -41,7 +41,12 @@ defineProps<{
 const dialog = defineModel<boolean>();
 
 function handleNext() {
-  emit('updateSubscription');
+  dialog.value = false;
+  if (customUserAmount.value > 0 || selectedPreset.value.qty != 5000) {
+    emit('checkOut');
+  } else {
+    emit('updateSubscription');
+  }
 }
 </script>
 
