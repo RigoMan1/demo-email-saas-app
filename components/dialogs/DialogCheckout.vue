@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useBillingStore } from '~/stores/useBillingStore';
+
+const { paymentMethods } = useBillingStore();
+
 defineProps<{
   checkoutType: 'subscription' | 'one-time-purchase';
 }>();
@@ -13,25 +17,7 @@ const SALES_TAX_RATE = 0.0775;
 const subtotal = ref(30.0);
 const totalDue = ref(subtotal.value + subtotal.value * SALES_TAX_RATE);
 
-const paymentMethods = ref([
-  {
-    name: 'MasterCard',
-    number: '1220',
-    icon: 'mastercard-icon',
-  },
-  {
-    name: 'Visa',
-    number: '1221',
-    icon: 'visa-icon',
-  },
-  {
-    name: 'American Express',
-    number: '1222',
-    icon: 'amex-icon',
-  },
-]);
-
-const selectedPaymentMethod = ref(paymentMethods.value[0]);
+const selectedPaymentMethod = ref(paymentMethods[0]);
 
 function purchase() {
   console.log('Purchase', selectedPaymentMethod.value);
@@ -149,11 +135,14 @@ const taxIdOptions = [
             <v-text
               tag="div"
               variant="subtitle-1"
-              class="flex items-center gap-2"
+              class="flex items-center gap-3"
             >
-              <v-icon name="i-heroicons-credit-card" />
+              <credit-card-icon
+                :type="selectedItem.cardType"
+                size="small"
+              />
               <span>
-                {{ selectedItem.name }}
+                {{ selectedItem.label }}
               </span>
               <span>••••</span>
               <span>
@@ -163,15 +152,18 @@ const taxIdOptions = [
           </template>
 
           <template #menu-option="{ item, selected }">
-            <v-icon name="i-heroicons-credit-card" />
+            <credit-card-icon
+              :type="item.cardType"
+              size="small"
+            />
             <v-text
               variant="subtitle-1"
               tag="div"
-              class="flex gap-2 text-[#344054]"
+              class="flex gap-3 text-[#344054]"
               :class="{ 'text-primary-500': selected }"
             >
               <span>
-                {{ item.name }}
+                {{ item.label }}
               </span>
               <span :class="{ 'text-[#6C7789]': !selected }">••••</span>
               <span :class="{ 'text-[#6C7789]': !selected }">

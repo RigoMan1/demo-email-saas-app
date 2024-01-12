@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useBillingStore } from '~/stores/useBillingStore';
+
+const { paymentMethods } = useBillingStore();
+
 const { dialogs, openDialog, closeDialog } = useDialogManager({
   removePaymentConfirm: false,
   removePaymentSuccess: false,
@@ -6,37 +10,6 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
   paymentMethodForm: false,
   paymenthMethodLoading: false,
 });
-
-const paymentMethods = reactive([
-  {
-    id: '1',
-    type: 'Master Card',
-    number: '•••• 1200',
-    expires: '12/2026',
-    default: true,
-  },
-  {
-    id: '2',
-    type: 'Visa',
-    number: '•••• 1201',
-    expires: '12/2026',
-    default: false,
-  },
-  {
-    id: '3',
-    type: 'Discover',
-    number: '•••• 1202',
-    expires: '12/2026',
-    default: false,
-  },
-  {
-    id: '4',
-    type: 'American Express',
-    number: '•••• 1203',
-    expires: '12/2026',
-    default: false,
-  },
-]);
 
 const sortedPaymentMethods = computed(() => {
   return paymentMethods
@@ -46,20 +19,16 @@ const sortedPaymentMethods = computed(() => {
 
 // TODO
 function removePaymentMethod(number: string) {
-  console.log('removePaymentMethod', number);
-  if (paymentMethods.length === 1) {
-    openDialog('setPaymentDefaultAlert');
-    return;
-  }
-
-  const selectedMethod = paymentMethods.find(
-    (method) => method.number === number
-  );
-
-  if (selectedMethod) {
-    paymentMethods.splice(paymentMethods.indexOf(selectedMethod), 1);
+  // simulate loading
+  openDialog('paymenthMethodLoading');
+  setTimeout(() => {
+    paymentMethods.splice(
+      paymentMethods.findIndex((method) => method.number === number),
+      1
+    );
+    closeDialog('paymenthMethodLoading');
     openDialog('removePaymentSuccess');
-  }
+  }, 1000);
 }
 
 function setDefaultPaymentMethod(number: string) {
@@ -128,25 +97,26 @@ function setDefaultPaymentMethod(number: string) {
         :key="paymentMethod.number"
         class="flex items-center"
       >
-        <div class="h-10 w-10 rounded bg-gray-300">
-          <!-- placeholder -->
-        </div>
+        <credit-card-icon :type="paymentMethod.cardType" />
         <div class="ml-3">
           <div>
             <v-text
               class="text-[#344054]"
               variant="subtitle-1"
             >
-              <span>{{ paymentMethod.type }}</span>
+              <span>{{ paymentMethod.label }}</span>
+
               <span class="ml-4 text-[#6C7789]">
+                <span>••••</span>
+
                 {{ paymentMethod.number }}
               </span>
             </v-text>
             <v-text
-              variant="body-2"
+              variant="subtitle-2"
               class="mt-0.5"
             >
-              Expires 10/2023
+              Expires {{ paymentMethod.expiry }}
             </v-text>
           </div>
         </div>
