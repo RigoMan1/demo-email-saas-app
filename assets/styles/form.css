@@ -23,3 +23,10 @@
 .v-otp-input__field {
   @apply rounded-md border border-gray-300 text-xl;
 }
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button,
+input[type='number'] {
+  -webkit-appearance: none;
+  -moz-appearance: textfield !important;
+}
