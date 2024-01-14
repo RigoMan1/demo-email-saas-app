@@ -112,7 +112,6 @@ export const VTooltip = genericComponent<OverlaySlots>()({
           persistent
           role="tooltip"
           activatorProps={activatorProps.value}
-          _disableGlobalStack
           {...scopeId}
         >
           {{
