@@ -88,7 +88,7 @@ watch(selectedList, (newVal) => {
           v-for="list in state.uploadedLists"
           v-slot="{ isActive }"
           :key="list.name"
-          class="px-8 py-4 font-medium"
+          class="px-8 py-4 font-medium hover:bg-[#3a3840]"
           active-class="bg-[#252329]"
           :value="list"
         >
