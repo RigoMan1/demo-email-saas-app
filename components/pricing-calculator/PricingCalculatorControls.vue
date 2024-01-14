@@ -113,6 +113,6 @@ function validateNumericInput(event: Event) {
 }
 
 .amount-cell--active {
-  @apply border-primary-600 bg-[#E3D7FF] !text-primary-800;
+  @apply border-primary-600 !bg-[#E3D7FF] !text-primary-800;
 }
 </style>
