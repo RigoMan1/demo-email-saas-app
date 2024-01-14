@@ -67,16 +67,19 @@ const preferences = {
         <vee-text-field
           label="First Name"
           name="firstName"
+          placeholder="Enter first name"
         />
         <vee-text-field
           label="Last Name"
           name="lastName"
+          placeholder="Enter last name"
         />
       </div>
       <vee-text-field
         label="Email"
         name="email"
         prepend-inner="i-heroicons-solid-envelope"
+        placeholder="Enter email"
       />
     </div>
   </settings-card>
