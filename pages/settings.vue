@@ -70,12 +70,12 @@ const drawer = lgAndUp;
               ]"
               :key="item.title"
               :to="item.href"
-              class="rounded p-2 text-sm font-semibold text-[#9C99A4]"
+              class="group rounded p-2 text-sm font-semibold text-[#9C99A4] hover:text-primary-500"
               active-class="settings-list-item--active"
             >
               <template #prepend>
                 <v-icon
-                  class="text-[#5E596B]"
+                  class="text-[#5E596B] group-hover:text-primary-500"
                   :name="item.icon"
                   size="base"
                 />
