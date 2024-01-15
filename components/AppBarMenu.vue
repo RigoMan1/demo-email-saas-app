@@ -196,7 +196,7 @@ const emit = defineEmits(['buy-credits']);
             },
           ]"
           :key="item.title"
-          class="px-4 py-2.5 font-medium text-[#344054] first:mt-2.5"
+          class="px-4 py-2.5 font-medium text-[#344054] first:mt-2.5 hover:bg-gray-100"
           :to="item.href"
         >
           <template #prepend>
@@ -210,7 +210,7 @@ const emit = defineEmits(['buy-credits']);
         </v-list-item>
 
         <v-list-item
-          class="px-4 py-2.5 font-medium text-[#344054]"
+          class="px-4 py-2.5 font-medium text-[#344054] hover:bg-gray-100"
           @click="handleSignOut"
         >
           <template #prepend>
@@ -224,7 +224,7 @@ const emit = defineEmits(['buy-credits']);
         </v-list-item>
 
         <v-list-item
-          class="mb-2.5 px-4 py-2.5 font-medium text-red-500"
+          class="mb-2.5 px-4 py-2.5 font-medium text-red-500 hover:bg-gray-100"
           @click="openDialog('confirmDeleteUser')"
         >
           <template #prepend>
