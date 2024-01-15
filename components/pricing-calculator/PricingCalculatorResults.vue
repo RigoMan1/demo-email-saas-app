@@ -82,14 +82,12 @@ function handleNext() {
               </span>
 
               <Transition name="anim-fir">
-                <v-chip
+                <div
                   v-if="monthly"
-                  class="absolute ml-[125%] inline-block whitespace-nowrap rounded bg-primary-500 bg-opacity-25 px-2 !text-[.75rem] text-sm font-medium text-primary-400"
-                  :text="`Save $${savings}`"
-                  color="success"
-                  label
-                  size="sm"
-                />
+                  class="absolute ml-[125%] inline-block whitespace-nowrap rounded bg-[#57F281]/25 px-1 py-0.5 text-xs font-semibold text-[#369D53]"
+                >
+                  Save ${{ savings }}.00
+                </div>
               </Transition>
             </div>
 
@@ -98,7 +96,7 @@ function handleNext() {
               class="monthly-price flex items-center space-x-2 leading-tight"
             >
               <span
-                class="relative select-none text-center font-bold text-[#101828]"
+                class="relative select-none text-center text-[40px] font-bold text-[#101828]"
               >
                 ${{ monthlyTotal }}
               </span>
@@ -148,7 +146,7 @@ function handleNext() {
   display: block;
   position: absolute;
 
-  transform: rotate(30deg);
+  transform: rotate(-30deg);
 
   width: 90%;
   height: 5px;
@@ -157,7 +155,7 @@ function handleNext() {
   left: 12.5%;
 
   border-radius: 1.125rem;
-  border: 1px solid #161e23;
+  border: 1px solid #fff;
   background: #ff7070;
 
   flex-shrink: 1;
