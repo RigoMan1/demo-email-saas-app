@@ -22,10 +22,10 @@ const emit = defineEmits(['set-admin', 'remove']);
         :disabled="disabled"
       />
     </template>
-    <div>
+    <div class="px-1 py-2">
       <template v-if="isPending">
         <v-list-item
-          class="px-4 py-3 font-medium text-[#344054]"
+          class="rounded p-2 font-medium text-[#344054] hover:bg-gray-100"
           @click="emit('remove')"
         >
           <v-icon
@@ -37,7 +37,7 @@ const emit = defineEmits(['set-admin', 'remove']);
       </template>
       <template v-else>
         <v-list-item
-          class="px-4 py-3 font-medium text-[#344054]"
+          class="rounded p-2 font-medium text-[#344054] hover:bg-gray-100"
           @click="emit('set-admin')"
         >
           <v-icon
@@ -48,7 +48,7 @@ const emit = defineEmits(['set-admin', 'remove']);
         </v-list-item>
 
         <v-list-item
-          class="px-4 py-3 font-medium text-[#344054]"
+          class="rounded p-2 font-medium text-[#344054] hover:bg-gray-100"
           @click="emit('remove')"
         >
           <v-icon

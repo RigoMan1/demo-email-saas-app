@@ -157,9 +157,9 @@ function setDefaultPaymentMethod(number: string) {
               size="xs"
             />
           </template>
-          <div>
+          <div class="px-1 py-2">
             <v-list-item
-              class="px-4 py-3 font-medium text-[#344054]"
+              class="p-2 rounded font-medium text-[#344054] hover:bg-gray-100"
               @click="setDefaultPaymentMethod(paymentMethod.number)"
             >
               <v-icon
@@ -170,7 +170,7 @@ function setDefaultPaymentMethod(number: string) {
             </v-list-item>
 
             <v-list-item
-              class="px-4 py-3 font-medium text-[#344054]"
+              class="p-2 rounded font-medium text-[#344054] hover:bg-gray-100"
               @click="openDialog('removePaymentConfirm')"
             >
               <v-icon
