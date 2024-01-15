@@ -123,7 +123,7 @@
 
 .v-button--color-light {
   @apply border-gray-300 bg-gray-400 text-[#344054];
-  @apply hover:border-gray-400 hover:bg-gray-400;
+  @apply hover:border-gray-400 hover:bg-gray-500;
 
   --vpc-fill-color: theme('colors.gray.600');
   --vpc-track-color: theme('colors.gray.300');
