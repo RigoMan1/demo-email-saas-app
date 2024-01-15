@@ -67,7 +67,7 @@ const selected = defineModel<any>();
         <!-- options menu -->
         <transition name="dropdown-transition">
           <ListboxOptions
-            class="absolute z-10 -mt-0.5 max-h-60 w-full origin-top overflow-auto rounded-b-md border-2 bg-white"
+            class="absolute z-10 -mt-0.5 max-h-60 w-full origin-top overflow-auto rounded-b-md border-2 bg-white p-1"
           >
             <ListboxOption
               v-for="item in props.items"
@@ -81,7 +81,7 @@ const selected = defineModel<any>();
                     { 'bg-[#EDEFF2]': active },
                     { 'text-primary-500': selected },
                   ]"
-                  class="m-2 flex cursor-pointer select-none items-center gap-2 rounded px-2 py-2.5"
+                  class="flex cursor-pointer select-none items-center gap-2 rounded px-2 py-2.5"
                 >
                   <slot
                     name="menu-option"
@@ -104,7 +104,7 @@ const selected = defineModel<any>();
               </template>
             </ListboxOption>
 
-            <li class="m-2">
+            <li>
               <slot name="footer" />
             </li>
           </ListboxOptions>

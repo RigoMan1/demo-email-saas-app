@@ -119,7 +119,7 @@ const taxIdOptions = [
       <template #footer>
         <button
           unstyled
-          class="flex w-full justify-between rounded px-2 py-2 text-[#344054] hover:bg-[#EDEFF2]"
+          class="flex w-full justify-between rounded p-2 text-[#344054] hover:bg-[#EDEFF2]"
           color="light"
           @click="openDialog('paymentMethods')"
         >
