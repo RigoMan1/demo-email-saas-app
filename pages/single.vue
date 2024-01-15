@@ -132,12 +132,12 @@ const recentlyVerified: EmailSchema[] = [
           </table>
         </div>
 
-        <div class="border-t px-8 py-4">
+        <div class="border-t px-8 py-2">
           <v-button
             variant="text"
             unstyled
             text="See older verifications"
-            class="rounded px-1 text-base font-medium text-primary-600"
+            class="-ml-2 rounded p-2 text-base font-medium text-primary-600"
           />
         </div>
       </simple-card>
