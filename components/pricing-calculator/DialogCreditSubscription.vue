@@ -114,7 +114,7 @@ function handleNext() {
             }"
           >
             <v-button
-              class="amount-cell flex-center !h-32 w-full !rounded-lg"
+              class="amount-cell flex-center !h-[140px] w-full space-y-0.5 !rounded-lg"
               :class="{
                 'amount-cell--active': isActive(preset),
               }"
@@ -147,7 +147,7 @@ function handleNext() {
                     :class="{
                       '!bg-primary-600 !text-white': isActive(preset),
                     }"
-                    class="mt-3"
+                    class="mt-3 !capitalize"
                   >
                     Save ${{ preset.save }}
                   </v-chip>

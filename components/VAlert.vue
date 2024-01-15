@@ -32,7 +32,7 @@ const { colorClasses } = useColor(props);
       size="lg"
     />
 
-    <v-text class="ml-2">
+    <v-text class="ml-2 !font-medium">
       <slot>
         {{ text }}
       </slot>
