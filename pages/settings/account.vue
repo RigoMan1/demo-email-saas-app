@@ -7,6 +7,8 @@ import { useUser, useClerkProvide } from 'vue-clerk';
 
 import { string, object } from 'yup';
 
+useSeoMeta({ title: 'Account Settings - ListCleanser' });
+
 const { state } = useClerkProvide();
 const { user } = useUser();
 const { activeOrg, activeOrgMemberships, activeOrgPendingInvites } =

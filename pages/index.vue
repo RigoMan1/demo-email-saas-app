@@ -2,6 +2,8 @@
 import type { EmailListData } from '~/stores/useBulkEmailStore';
 import { useBulkEmailStore } from '~/stores/useBulkEmailStore';
 
+useSeoMeta({ title: 'Bulk Checker - ListCleanser' });
+
 const { dialogs, openDialog, closeDialog } = useDialogManager({
   uploadList: false,
 });

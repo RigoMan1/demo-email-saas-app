@@ -1,4 +1,6 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+useSeoMeta({title: 'Billing Settings - ListCleanser',});
+</script>
 
 <template>
   <billing-credit-subscription />

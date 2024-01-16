@@ -1,4 +1,6 @@
 <script setup lang="ts">
+useSeoMeta({ title: 'API - ListCleanser' });
+
 const { dialogs, openDialog, closeDialog } = useDialogManager({
   apiKeyManager: false,
   deleteKeyConfirm: false,

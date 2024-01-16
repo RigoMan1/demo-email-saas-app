@@ -1,4 +1,6 @@
 <script setup lang="ts">
+useSeoMeta({title: 'Profile Settings - ListCleanser',});
+
 const preferences = {
   oauthAccounts: [
     {

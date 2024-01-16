@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { emailStatusColors } from '@/stores/useBulkEmailStore';
 import type { EmailStatus } from '@/stores/useBulkEmailStore';
+
+useSeoMeta({ title: 'Single Checker - ListCleanser' });
+
 const { openDialog } = useDialogManager({
   email: false,
 });
