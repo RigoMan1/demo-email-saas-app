@@ -23,6 +23,10 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  size: {
+    type: String as PropType<'md' | 'lg'>,
+    default: 'md',
+  },
 });
 
 const { value, errorMessage, validate } = useField(() => props.name);
@@ -50,7 +54,13 @@ const hasAppendInner = computed(
     class="v-text-field"
     :error-messages="hasBlurred ? errorMessage : ''"
     :label="label"
-    :class="props.class"
+    :class="[
+      props.class,
+      {
+        'v-text-field--size-md': props.size === 'md',
+        'v-text-field--size-lg': props.size === 'lg',
+      },
+    ]"
     :prepend-icon="prependIcon"
     :append-icon="appendIcon"
   >
@@ -185,5 +195,13 @@ const hasAppendInner = computed(
 
 .v-text-field__append-inner {
   @apply right-0 pr-3;
+}
+
+.v-text-field--size-md .v-text-field__input {
+  @apply text-base;
+}
+
+.v-text-field--size-lg .v-text-field__input {
+  @apply text-lg font-medium;
 }
 </style>

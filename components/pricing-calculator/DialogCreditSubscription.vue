@@ -70,6 +70,7 @@ function handleNext() {
           inputmode="numeric"
           placeholder="1,000"
           maxlength="12"
+          size="lg"
           @input="validateNumericInput($event)"
         >
           <template #labelHint>

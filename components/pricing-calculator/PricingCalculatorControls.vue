@@ -87,6 +87,7 @@ function validateNumericInput(event: Event) {
         inputmode="numeric"
         placeholder="1,000"
         maxlength="12"
+        size="lg"
         @input="validateNumericInput($event)"
       >
         <template #label>
