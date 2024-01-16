@@ -2,6 +2,11 @@
 import { loadStripe } from '@stripe/stripe-js';
 import type { StripeElementStyle } from '@stripe/stripe-js';
 
+import countries from '~/assets/countries.json';
+
+const initialCountry = ref<any>(null);
+initialCountry.value = countries.find((c) => c.name === 'United States');
+
 const emit = defineEmits(['close']);
 
 const config = useRuntimeConfig();
@@ -48,27 +53,6 @@ onMounted(async () => {
   } catch (error) {
     console.error('Error setting up Stripe:', error);
   }
-});
-
-// country data
-const countries = ref<any[]>([]);
-const initialCountry = ref<any>(null);
-onMounted(async () => {
-  const baseUrl = 'https://restcountries.com/v3.1/all';
-  const fields = 'name,idd,cca2';
-  const res = await $fetch<any>(`${baseUrl}?fields=${fields}`);
-
-  countries.value = res
-    .map((c: any) => ({
-      name: c.name.common,
-      code: c.cca2.toLowerCase(),
-    }))
-    .sort((a: any, b: any) => a.name.localeCompare(b.name));
-
-  // set united states as initial value
-  initialCountry.value = countries.value.find(
-    (c) => c.name === 'United States'
-  );
 });
 </script>
 
