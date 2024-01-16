@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { emailStatusColors } from '@/stores/useBulkEmailStore';
-import type { EmailStatus } from '@/stores/useBulkEmailStore';
+import type { EmailSchema } from '@/stores/useBulkEmailStore';
 
 useSeoMeta({ title: 'Single Checker - ListCleanser' });
 
-const { openDialog } = useDialogManager({
+const { openDialog, closeDialog, dialogs } = useDialogManager({
   email: false,
+  emailData: false,
 });
 
 const tableHeaders = [
@@ -27,32 +28,71 @@ const tableHeaders = [
   },
 ];
 
-interface EmailSchema {
-  email: string;
-  score: number;
-  status: EmailStatus;
-}
-
 const recentlyVerified: EmailSchema[] = [
   {
     email: 'sakibhasan65@mail.com',
     score: 90,
     status: 'deliverable',
+    reason: 'accepted_domain',
+    domain: 'yahoo.com',
+    smtp_provider: 'Bauer-Walker',
+    mx_record: 'mx.yahoo.com',
+    free: true,
+    role: false,
+    disposable: true,
+    accept_all: true,
   },
   {
     email: 'sakibhasan65@mail.com',
     score: 65,
     status: 'risky',
+    reason: 'accepted_domain',
+    domain: 'yahoo.com',
+    smtp_provider: 'Bauer-Walker',
+    mx_record: 'mx.yahoo.com',
+    free: true,
+    role: false,
+    disposable: true,
+    accept_all: true,
   },
   {
     email: 'sakibhasan65@mail.com',
     score: 20,
     status: 'undeliverable',
+    reason: 'accepted_domain',
+    domain: 'yahoo.com',
+    smtp_provider: 'Bauer-Walker',
+    mx_record: 'mx.yahoo.com',
+    free: true,
+    role: false,
+    disposable: true,
+    accept_all: true,
   },
 ];
+
+const activeRow = ref<EmailSchema>();
+function handleRowClick(email: EmailSchema) {
+  activeRow.value = email;
+  openDialog('emailData');
+}
+
+function clearActiveRow() {
+  setTimeout(() => {
+    activeRow.value = undefined;
+  }, 300);
+}
 </script>
 
 <template>
+  <dialog-bulk-table-row
+    v-model="dialogs.emailData"
+    :email="activeRow || ({} as EmailSchema)"
+    @close="
+      closeDialog('emailData');
+      clearActiveRow();
+    "
+  />
+
   <div class="container">
     <div class="mx-auto max-w-[43.4375rem] space-y-6 pt-12">
       <simple-card title="Email Verifier">
@@ -113,6 +153,7 @@ const recentlyVerified: EmailSchema[] = [
                 v-for="(item, index) in recentlyVerified"
                 :key="index"
                 class="h-14 w-full cursor-pointer hover:bg-gray-100"
+                @click="handleRowClick(item)"
               >
                 <td class="pl-8">
                   <v-text>{{ item.email }}</v-text>
