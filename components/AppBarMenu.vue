@@ -99,7 +99,7 @@ const emit = defineEmits(['buy-credits']);
 
   <v-button
     unstyled
-    class="ml-5 hidden max-h-[4rem] rounded-full pr-2 md:block"
+    class="p-1 ml-4 hidden max-h-[4rem] rounded-full pr-2 transition-colors duration-200 hover:bg-[#39363F] md:block"
     @click="openDialog('rootMenu')"
   >
     <v-avatar tag="span">

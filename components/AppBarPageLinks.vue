@@ -11,8 +11,8 @@ defineProps<{
   >
     <v-button
       variant="text"
-      color="white"
-      class="!rounded-full hover:bg-primary-500"
+      :color="null"
+      class="appbar-link"
       active-class="appbar-link--active"
       to="/"
     >
@@ -30,8 +30,8 @@ defineProps<{
 
     <v-button
       variant="text"
-      color="white"
-      class="!rounded-full hover:bg-primary-500"
+      :color="null"
+      class="appbar-link"
       active-class="appbar-link--active"
       to="/single"
     >
@@ -49,8 +49,8 @@ defineProps<{
 
     <v-button
       variant="text"
-      color="white"
-      class="!rounded-full hover:bg-primary-500"
+      :color="null"
+      class="appbar-link"
       active-class="appbar-link--active"
       to="/api"
     >
@@ -92,5 +92,18 @@ defineProps<{
 
 .appbar--light .appbar-link--active .v-avatar {
   @apply bg-primary-600 !text-[#e7e4ee];
+}
+
+.appbar-link {
+  @apply rounded-full hover:bg-[#39363F]/100;
+  @apply rounded-full;
+}
+
+.appbar-link .v-avatar {
+  @apply transition-colors duration-200;
+}
+
+.appbar-link:hover:not(.appbar-link--active) .v-avatar {
+  @apply bg-[#524C5D];
 }
 </style>
