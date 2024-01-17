@@ -4,6 +4,8 @@ import { useSignIn } from 'vue-clerk';
 
 definePageMeta({ layout: 'auth' });
 
+useSeoMeta({ title: 'Reset Password - ListCleanser' });
+
 const clerkError = computed(() => {
   return createError.value || verifyError.value || resetError.value;
 });

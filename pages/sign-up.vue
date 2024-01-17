@@ -4,6 +4,8 @@ import { useSignUp } from 'vue-clerk';
 
 definePageMeta({ layout: 'auth' });
 
+useSeoMeta({ title: 'Sign up - ListCleanser' });
+
 const { handleSubmit } = useForm({
   validationSchema: {
     email: string().required().email(),
