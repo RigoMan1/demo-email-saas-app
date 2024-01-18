@@ -106,7 +106,7 @@ const filteredItems = computed(() =>
                   { 'bg-[#F4F4FD]': active },
                   { 'font-medium text-primary-500': selected },
                   { 'p-2': !dense },
-                  { 'p-1': dense },
+                  { 'px-2 py-1': dense },
                 ]"
               >
                 <slot
@@ -115,7 +115,7 @@ const filteredItems = computed(() =>
                 />
 
                 <span class="block truncate">
-                  {{ item.name }}
+                  {{ item[props.itemText] }}
                 </span>
 
                 <span class="absolute inset-y-0 right-2 flex items-center">

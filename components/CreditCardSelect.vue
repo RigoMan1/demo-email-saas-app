@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useBillingStore } from '~/stores/useBillingStore';
+import taxIdTypes from '~/assets/tax_id_types.json';
 
 const { paymentMethods, selectedPaymentMethod } =
   storeToRefs(useBillingStore());
@@ -9,20 +10,9 @@ const { dialogs, openDialog, closeDialog } = useDialogManager({
   paymentMethods: false,
 });
 
-const taxIdOptions = [
-  {
-    name: 'option-1',
-    value: 'option-1',
-  },
-  {
-    name: 'option-2',
-    value: 'option-2',
-  },
-  {
-    name: 'option-3',
-    value: 'option-3',
-  },
-];
+const selectedTaxIdType = ref(
+  taxIdTypes.find((type) => type.type === 'us_ein')
+);
 </script>
 
 <template>
@@ -169,9 +159,19 @@ const taxIdOptions = [
     >
       <template #content>
         <v-combobox
-          :items="taxIdOptions"
+          v-model="selectedTaxIdType"
+          :items="taxIdTypes"
+          item-text="type"
           label="Type"
-        />
+          dense
+        >
+          <template #prepend="{ selectedItem }">
+            <flag-emblem :country="selectedItem.countryCode.toLowerCase()" />
+          </template>
+          <template #option-prepend="{ item }">
+            <flag-emblem :country="item.countryCode.toLowerCase()" />
+          </template>
+        </v-combobox>
 
         <vee-text-field
           class="mt-8"
