@@ -15,6 +15,8 @@ interface VComboboxProps {
   itemValue?: string;
   initialValue?: any;
   label?: string;
+  disabled?: boolean;
+  dense?: boolean;
 }
 
 const props = withDefaults(defineProps<VComboboxProps>(), {
@@ -40,7 +42,12 @@ const filteredItems = computed(() =>
 </script>
 
 <template>
-  <div class="dropdown-container v-combobox">
+  <div
+    class="dropdown-container v-combobox"
+    :class="{
+      'pointer-events-none opacity-40': props.disabled,
+    }"
+  >
     <Combobox v-model="selected">
       <combobox-label
         v-if="props.label"
@@ -94,11 +101,12 @@ const filteredItems = computed(() =>
               :value="item"
             >
               <li
-                class="relative m-1 flex cursor-default select-none items-center gap-2 rounded p-1"
+                class="relative m-1 flex cursor-default select-none items-center gap-2 rounded"
                 :class="[
                   { 'bg-[#F4F4FD]': active },
-
                   { 'font-medium text-primary-500': selected },
+                  { 'p-2': !dense },
+                  { 'p-1': dense },
                 ]"
               >
                 <slot

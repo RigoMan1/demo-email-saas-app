@@ -100,11 +100,11 @@ onMounted(async () => {
             placeholder="Enter your city"
           />
 
-          <v-select
+          <v-combobox
             v-model="selectedState"
             name="state"
             label="State"
-            dense
+            
             placeholder="Enter your state"
             :disabled="selectedCountry?.name !== 'United States'"
             :items="states"
@@ -116,6 +116,7 @@ onMounted(async () => {
               v-model="selectedCountry"
               :items="countries"
               label="Country"
+              dense
             >
               <template #prepend="{ selectedItem }">
                 <flag-emblem :country="selectedItem.code" />
