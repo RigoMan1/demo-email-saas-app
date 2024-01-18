@@ -3,6 +3,7 @@ import { loadStripe } from '@stripe/stripe-js';
 import type { StripeElementStyle } from '@stripe/stripe-js';
 
 import countries from '~/assets/countries.json';
+import states from '~/assets/us_states.json';
 
 const selectedCountry = ref(countries.find((c) => c.name === 'United States'));
 const selectedState = ref({
@@ -106,10 +107,7 @@ onMounted(async () => {
             dense
             placeholder="Enter your state"
             :disabled="selectedCountry?.name !== 'United States'"
-            :items="[
-              { name: 'Texas', value: 'texas' },
-              { name: 'California', value: 'california' },
-            ]"
+            :items="states"
           />
 
           <div>
