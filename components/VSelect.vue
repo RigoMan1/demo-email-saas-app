@@ -13,6 +13,8 @@ interface VSelectProps {
   itemValue: string;
   initialValue: any;
   label: string;
+  dense: boolean;
+  disabled: boolean;
 }
 
 const props = withDefaults(defineProps<VSelectProps>(), {
@@ -24,7 +26,12 @@ const selected = defineModel<any>();
 </script>
 
 <template>
-  <div class="dropdown-container v-select">
+  <div
+    class="dropdown-container v-select"
+    :class="{
+      'pointer-events-none opacity-40': props.disabled,
+    }"
+  >
     <Listbox
       v-slot="{ open }"
       v-model="selected"
@@ -50,7 +57,12 @@ const selected = defineModel<any>();
       <div class="relative">
         <ListboxButton
           class="v-select__button rounded-md"
-          :class="{ 'rounded-b-none': open }"
+          :class="{
+            'rounded-b-none': open,
+            'py-2.5': !props.dense,
+            'py-2': props.dense,
+            '!text-white': disabled,
+          }"
         >
           <slot
             name="dropdown-button"
@@ -116,7 +128,7 @@ const selected = defineModel<any>();
 
 <style scoped>
 .v-select__button {
-  @apply w-full py-2.5 pl-3 text-sm leading-5 text-gray-900 shadow-sm focus:ring-0;
+  @apply w-full pl-3 text-sm leading-5 text-gray-900 shadow-sm focus:ring-0;
   @apply inline-flex items-center justify-between gap-2 self-stretch border-2 bg-white;
   @apply shrink grow basis-0 text-base font-normal leading-normal text-gray-500;
   @apply outline-none focus:border-primary-600;

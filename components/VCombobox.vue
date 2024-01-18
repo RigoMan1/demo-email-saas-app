@@ -24,7 +24,7 @@ const props = withDefaults(defineProps<VComboboxProps>(), {
   label: '',
 });
 
-const selected = ref(props.initialValue ?? props.items[0]);
+const selected = defineModel<any>();
 
 const query = ref('');
 const filteredItems = computed(() =>

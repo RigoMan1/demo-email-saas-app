@@ -4,8 +4,11 @@ import type { StripeElementStyle } from '@stripe/stripe-js';
 
 import countries from '~/assets/countries.json';
 
-const initialCountry = ref<any>(null);
-initialCountry.value = countries.find((c) => c.name === 'United States');
+const selectedCountry = ref(countries.find((c) => c.name === 'United States'));
+const selectedState = ref({
+  name: 'Texas',
+  value: 'texas',
+});
 
 const emit = defineEmits(['close']);
 
@@ -95,17 +98,25 @@ onMounted(async () => {
             label="City"
             placeholder="Enter your city"
           />
-          <vee-text-field
+
+          <v-select
+            v-model="selectedState"
             name="state"
             label="State"
+            dense
             placeholder="Enter your state"
+            :disabled="selectedCountry?.name !== 'United States'"
+            :items="[
+              { name: 'Texas', value: 'texas' },
+              { name: 'California', value: 'california' },
+            ]"
           />
 
           <div>
             <v-combobox
               v-if="countries.length > 0"
+              v-model="selectedCountry"
               :items="countries"
-              :initial-value="initialCountry"
               label="Country"
             >
               <template #prepend="{ selectedItem }">
