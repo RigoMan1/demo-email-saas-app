@@ -76,10 +76,10 @@ export const VDialog = genericComponent<OverlaySlots>()({
         const firstElement = focusable[0];
         const lastElement = focusable[focusable.length - 1];
 
-        if (before === firstElement) {
-          lastElement.focus();
-        } else {
+        if (before === lastElement || before === null) {
           firstElement.focus();
+        } else {
+          lastElement.focus();
         }
       }
     }
@@ -145,10 +145,8 @@ export const VDialog = genericComponent<OverlaySlots>()({
       );
     });
 
-    // return forwardRefs({}, overlay);
+    return forwardRefs({}, overlay);
   },
 });
-
-export type VDialog = InstanceType<typeof VDialog>;
 
 export default VDialog;
