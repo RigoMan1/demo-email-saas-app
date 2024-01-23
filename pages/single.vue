@@ -97,7 +97,10 @@ function clearActiveRow() {
     <div class="mx-auto max-w-[43.4375rem] space-y-6 pt-12">
       <simple-card title="Email Verifier">
         <div class="px-8 py-7">
-          <vee-text-field name="email">
+          <vee-text-field
+            name="email"
+            placeholder="person@example.com"
+          >
             <template #label>
               <v-text
                 class="mb-2 text-gray-500"
