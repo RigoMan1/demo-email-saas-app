@@ -84,7 +84,7 @@ function clearActiveRow() {
 </script>
 
 <template>
-  <dialog-bulk-table-row
+  <dialog-email-details
     v-model="dialogs.emailData"
     :email="activeRow || ({} as EmailSchema)"
     @close="
