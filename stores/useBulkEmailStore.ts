@@ -1,7 +1,6 @@
 import { defineStore } from 'pinia';
 import { reactive } from 'vue';
 import type { Color } from '~/modules/sui/runtime/composables/color';
-import { useClerkProvide } from 'vue-clerk';
 
 export type ExportType =
   | 'everything'
@@ -123,18 +122,13 @@ export const useBulkEmailStore = defineStore('bulkEmail', () => {
   });
 
   async function fetchListData() {
-    const { data } = await useFetch<EmailListData[]>('/api/emailLists');
-    if (data.value) {
-      state.uploadedLists = data.value;
+    const data = await $fetch<EmailListData[]>('/api/emailLists');
+    if (data) {
+      state.uploadedLists = data;
     }
   }
 
-  const { isClerkLoaded } = useClerkProvide();
-
-  watch(
-    () => isClerkLoaded.value,
-    (isLoaded) => isLoaded && fetchListData()
-  );
+  fetchListData();
 
   function verifyEmails(id: number) {
     const list = state.uploadedLists.find((list) => list.id === id);
