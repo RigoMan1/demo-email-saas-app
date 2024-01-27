@@ -29,42 +29,11 @@ const clerkError = ref({
   title: '',
 });
 
-function isOrganizationMembershipResource(
-  member: any
-): member is OrganizationMembershipResource {
-  return (
-    'role' in member && 'organization' in member && 'publicUserData' in member
-  );
-}
-
-function isOrganizationInvitationResource(
-  member: any
-): member is OrganizationInvitationResource {
-  return (
-    'emailAddress' in member &&
-    'organizationId' in member &&
-    'role' in member &&
-    'status' in member
-  );
-}
-
 const selectedMember = ref<
   OrganizationMembershipResource | OrganizationInvitationResource | null
 >(null);
 
-const selectedMemberName = computed(() => {
-  if (selectedMember.value) {
-    if (isOrganizationMembershipResource(selectedMember.value)) {
-      return selectedMember.value.publicUserData.identifier;
-    }
-
-    if (isOrganizationInvitationResource(selectedMember.value)) {
-      return selectedMember.value.emailAddress;
-    }
-  }
-
-  return '';
-});
+const selectedMemberName = useMemberName(selectedMember.value as any);
 
 // Rename team
 const teamNameSchema = object({
@@ -104,50 +73,6 @@ const { execute: sendInvite, pending: sendInviteLoading } = useAsyncClerk(
     onError: (error: any) => {
       clerkError.value.text = error;
       clerkError.value.title = 'Failed to Send Invite';
-      openDialog('clerkError');
-    },
-  }
-);
-
-// Set admin
-const { execute: setAdmin, pending: setAdminLoading } = useAsyncClerk(
-  async () => {
-    if (selectedMember.value) {
-      if (isOrganizationMembershipResource(selectedMember.value)) {
-        await selectedMember.value.update({ role: 'admin' });
-
-        openDialog('setAdminSuccess');
-      }
-    }
-  },
-  {
-    onError: (error: any) => {
-      clerkError.value.text = error;
-      clerkError.value.title = 'Failed to Set Admin';
-      openDialog('clerkError');
-    },
-  }
-);
-
-// Remove member
-const { execute: removeMember, pending: removeMemberLoading } = useAsyncClerk(
-  async () => {
-    if (selectedMember.value) {
-      if (isOrganizationMembershipResource(selectedMember.value)) {
-        await selectedMember.value.destroy();
-      }
-
-      if (isOrganizationInvitationResource(selectedMember.value)) {
-        await selectedMember.value.revoke();
-      }
-
-      openDialog('removeMemberSuccess');
-    }
-  },
-  {
-    onError: (error: any) => {
-      clerkError.value.text = error;
-      clerkError.value.title = 'Failed to Remove Member';
       openDialog('clerkError');
     },
   }
@@ -275,6 +200,7 @@ const clearSelectedMember = () => {
           :member="member"
         >
           <team-member-menu
+            :member="member"
             :disabled="
               user?.id === member.publicUserData.userId ||
               activeOrg?.role !== 'admin'
@@ -296,6 +222,7 @@ const clearSelectedMember = () => {
           :member-pending="member"
         >
           <team-member-menu
+            :member="member"
             is-pending
             @set-admin="
               openDialog('setAdminConfirm');
@@ -326,49 +253,12 @@ const clearSelectedMember = () => {
   />
 
   <dialog-alert
-    v-model="dialogs.setAdminConfirm"
-    :loading="setAdminLoading"
-    icon="i-heroicons-building-library"
-    :title="`Are you sure you want to set ${selectedMemberName} as an admin?`"
-    secondary-action-text="Cancel"
-    primary-action-text="Confirm"
-    @click:primary-action="setAdmin"
-    @click:secondary-action="
-      closeDialog('setAdminConfirm');
-      clearSelectedMember();
-    "
-  >
-    <v-text>
-      This will give them full control over the
-      <span class="font-bold">{{ state.organization?.name }}</span>
-      account.
-    </v-text>
-  </dialog-alert>
-
-  <dialog-alert
     v-model="dialogs.setAdminSuccess"
     icon="i-heroicons-check-circle"
     :title="`${selectedMemberName} was given admin access to the ${state.organization?.name} account.`"
     primary-action-text="Done"
     @click:primary-action="
       closeDialog('setAdminSuccess');
-      clearSelectedMember();
-    "
-  />
-
-  <dialog-alert
-    v-model="dialogs.removeMemberConfirm"
-    :loading="removeMemberLoading"
-    icon="i-heroicons-exclamation-circle"
-    icon-color="error"
-    :title="`Are you sure you want to remove ${selectedMemberName}?`"
-    text="They will no longer be able to access this account."
-    secondary-action-text="Cancel"
-    primary-action-text="Confirm"
-    primary-action-color="error"
-    @click:primary-action="removeMember"
-    @click:secondary-action="
-      closeDialog('removeMemberConfirm');
       clearSelectedMember();
     "
   />
