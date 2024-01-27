@@ -154,5 +154,22 @@ const { execute: removeMember, pending: removeMemberLoading } = useAsyncClerk(
       @click:primary-action="removeMember"
       @click:secondary-action="closeDialog('removeMemberConfirm')"
     />
+
+    <dialog-alert
+      v-model="dialogs.setAdminSuccess"
+      icon="i-heroicons-check-circle"
+      :title="`${member} was given admin access to the ${state.organization?.name} account.`"
+      primary-action-text="Done"
+      @click:primary-action="closeDialog('setAdminSuccess')"
+    />
+
+    <dialog-alert
+      v-model="dialogs.removeMemberSuccess"
+      icon="i-heroicons-check-circle"
+      :title="`${member} was removed from this account.`"
+      text="You can re-invite them at any time."
+      primary-action-text="Done"
+      @click:primary-action="closeDialog('removeMemberSuccess')"
+    />
   </div>
 </template>

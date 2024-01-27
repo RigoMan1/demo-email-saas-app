@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import type {
-  OrganizationMembershipResource,
-  OrganizationInvitationResource,
-} from '@clerk/types';
 import { useUser, useClerkProvide } from 'vue-clerk';
-
 import { string, object } from 'yup';
 
 useSeoMeta({ title: 'Account Settings - ListCleanser' });
@@ -15,10 +10,6 @@ const { activeOrg, activeOrgMemberships, activeOrgPendingInvites } =
   storeToRefs(useClerkStore());
 
 const { dialogs, closeDialog, openDialog } = useDialogManager({
-  setAdminConfirm: false,
-  setAdminSuccess: false,
-  removeMemberConfirm: false,
-  removeMemberSuccess: false,
   leaveTeamConfirm: false,
   deleteTeamConfirm: false,
   clerkError: false,
@@ -28,12 +19,6 @@ const clerkError = ref({
   text: '',
   title: '',
 });
-
-const selectedMember = ref<
-  OrganizationMembershipResource | OrganizationInvitationResource | null
->(null);
-
-const selectedMemberName = useMemberName(selectedMember.value as any);
 
 const handleClerkError = (error: string, title: string) => {
   clerkError.value.text = error;
@@ -101,12 +86,6 @@ const { execute: deleteTeam, pending: deleteTeamLoading } = useAsyncClerk(
     onError: (error: any) => handleClerkError(error, 'Failed to Delete Team'),
   }
 );
-
-const clearSelectedMember = () => {
-  setTimeout(() => {
-    selectedMember.value = null;
-  }, 300);
-};
 </script>
 
 <template>
@@ -195,14 +174,6 @@ const clearSelectedMember = () => {
               user?.id === member.publicUserData.userId ||
               activeOrg?.role !== 'admin'
             "
-            @set-admin="
-              openDialog('setAdminConfirm');
-              selectedMember = member;
-            "
-            @remove="
-              openDialog('removeMemberConfirm');
-              selectedMember = member;
-            "
             @clerk-error="handleClerkError"
           />
         </profile-info-tile>
@@ -215,14 +186,6 @@ const clearSelectedMember = () => {
           <team-member-menu
             :member="member"
             is-pending
-            @set-admin="
-              openDialog('setAdminConfirm');
-              selectedMember = member;
-            "
-            @remove="
-              openDialog('removeMemberConfirm');
-              selectedMember = member;
-            "
             @clerk-error="handleClerkError"
           />
         </profile-info-tile>
@@ -238,33 +201,7 @@ const clearSelectedMember = () => {
     :title="clerkError.title"
     :text="clerkError.text"
     primary-action-text="Done"
-    @click:primary-action="
-      closeDialog('clerkError');
-      clearSelectedMember();
-    "
-  />
-
-  <dialog-alert
-    v-model="dialogs.setAdminSuccess"
-    icon="i-heroicons-check-circle"
-    :title="`${selectedMemberName} was given admin access to the ${state.organization?.name} account.`"
-    primary-action-text="Done"
-    @click:primary-action="
-      closeDialog('setAdminSuccess');
-      clearSelectedMember();
-    "
-  />
-
-  <dialog-alert
-    v-model="dialogs.removeMemberSuccess"
-    icon="i-heroicons-check-circle"
-    :title="`${selectedMemberName} was removed from this account.`"
-    text="You can re-invite them at any time."
-    primary-action-text="Done"
-    @click:primary-action="
-      closeDialog('removeMemberSuccess');
-      clearSelectedMember();
-    "
+    @click:primary-action="closeDialog('clerkError')"
   />
 
   <dialog-alert
