@@ -35,6 +35,12 @@ const selectedMember = ref<
 
 const selectedMemberName = useMemberName(selectedMember.value as any);
 
+const handleClerkError = (error: string, title: string) => {
+  clerkError.value.text = error;
+  clerkError.value.title = title;
+  openDialog('clerkError');
+};
+
 // Rename team
 const teamNameSchema = object({
   name: string().required(),
@@ -47,11 +53,7 @@ const { execute: renameTeam, pending: renameTeamLoading } = useAsyncClerk(
     resetField('name');
   },
   {
-    onError: (error: any) => {
-      clerkError.value.text = error;
-      clerkError.value.title = 'Failed to Rename Team';
-      openDialog('clerkError');
-    },
+    onError: (error: any) => handleClerkError(error, 'Failed to Rename Team'),
   }
 );
 
@@ -70,11 +72,7 @@ const { execute: sendInvite, pending: sendInviteLoading } = useAsyncClerk(
     resetField('email');
   },
   {
-    onError: (error: any) => {
-      clerkError.value.text = error;
-      clerkError.value.title = 'Failed to Send Invite';
-      openDialog('clerkError');
-    },
+    onError: (error: any) => handleClerkError(error, 'Failed to Send Invite'),
   }
 );
 
@@ -88,11 +86,7 @@ const { execute: leaveTeam, pending: leaveTeamLoading } = useAsyncClerk(
     }
   },
   {
-    onError: (error: any) => {
-      clerkError.value.text = error;
-      clerkError.value.title = 'Failed to Leave Team';
-      openDialog('clerkError');
-    },
+    onError: (error: any) => handleClerkError(error, 'Failed to Leave Team'),
   }
 );
 
@@ -104,11 +98,7 @@ const { execute: deleteTeam, pending: deleteTeamLoading } = useAsyncClerk(
     closeDialog('deleteTeamConfirm');
   },
   {
-    onError: (error: any) => {
-      clerkError.value.text = error;
-      clerkError.value.title = 'Failed to Delete Team';
-      openDialog('clerkError');
-    },
+    onError: (error: any) => handleClerkError(error, 'Failed to Delete Team'),
   }
 );
 
@@ -213,6 +203,7 @@ const clearSelectedMember = () => {
               openDialog('removeMemberConfirm');
               selectedMember = member;
             "
+            @clerk-error="handleClerkError"
           />
         </profile-info-tile>
 
@@ -232,6 +223,7 @@ const clearSelectedMember = () => {
               openDialog('removeMemberConfirm');
               selectedMember = member;
             "
+            @clerk-error="handleClerkError"
           />
         </profile-info-tile>
       </div>

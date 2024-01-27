@@ -31,14 +31,6 @@ const props = defineProps<{
 // emit clerk error
 const emit = defineEmits(['clerkError']);
 
-// ! temporary duplicate ---
-const clerkError = ref({
-  text: '',
-  title: '',
-});
-
-// !  ----------------------
-
 const memberName = useMemberName(props.member);
 
 // Set admin
@@ -51,11 +43,7 @@ const { execute: setAdmin, pending: setAdminLoading } = useAsyncClerk(
     }
   },
   {
-    onError: (error: any) => {
-      clerkError.value.text = error;
-      clerkError.value.title = 'Failed to Set Admin';
-      emit('clerkError');
-    },
+    onError: (error: any) => emit('clerkError', error, 'Failed to Set Admin'),
   }
 );
 
@@ -75,11 +63,8 @@ const { execute: removeMember, pending: removeMemberLoading } = useAsyncClerk(
     }
   },
   {
-    onError: (error: any) => {
-      clerkError.value.text = error;
-      clerkError.value.title = 'Failed to Remove Member';
-      emit('clerkError');
-    },
+    onError: (error: any) =>
+      emit('clerkError', error, 'Failed to Remove Member'),
   }
 );
 </script>
