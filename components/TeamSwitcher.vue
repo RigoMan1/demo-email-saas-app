@@ -5,10 +5,11 @@ import type {
   OrganizationMembershipResource,
   UserResource,
 } from '@clerk/types';
+import { useClerkProvide } from 'vue-clerk';
+const { state } = useClerkProvide();
 
 defineProps<{
   orgInvites?: ClerkPaginatedResponse<UserOrganizationInvitationResource>;
-  orgMemberships?: OrganizationMembershipResource[];
   activeOrg?: OrganizationMembershipResource | null | undefined;
   user?: UserResource | null | undefined;
 }>();
@@ -67,7 +68,7 @@ const emit = defineEmits(['click:header-button', 'click:new-team']);
 
       <!-- orgs -->
       <template
-        v-for="org in orgMemberships"
+        v-for="org in state.user?.organizationMemberships"
         :key="org.id"
       >
         <ProfileInfoTile

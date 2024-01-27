@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { string } from 'yup';
-import { useClerk, useUser } from 'vue-clerk';
+import { useClerk, useUser, useClerkProvide } from 'vue-clerk';
 
 const { signOut } = useClerk();
+const { state } = useClerkProvide();
 
-const { createOrganization, setActiveOrg } = useClerkStore();
+const { createOrg } = useClerkStore();
 
-const { activeOrg, orgInvites, orgMemberships, profileInitial } =
-  storeToRefs(useClerkStore());
+const { activeOrg, orgInvites } = storeToRefs(useClerkStore());
 
 const { user } = useUser();
+
+const emit = defineEmits(['buy-credits']);
 
 function handleSignOut() {
   signOut();
@@ -39,14 +41,20 @@ const { handleSubmit, resetField } = useForm({
 
 const { execute: createNewTeam, pending: createNewTeamLoading } = useAsyncClerk(
   handleSubmit(async ({ orgName }) => {
-    const res = await createOrganization({ name: orgName });
-    await setActiveOrg(res.id);
+    createOrg(orgName);
+
     closeDialog('newTeam');
     navigateTo('/settings/account');
   })
 );
 
-const emit = defineEmits(['buy-credits']);
+const profileInitial = computed(() => {
+  return (
+    state.organization?.name[0]?.toUpperCase() ||
+    user.value?.primaryEmailAddress?.emailAddress[0]?.toUpperCase() ||
+    ''
+  );
+});
 </script>
 
 <template>
@@ -99,7 +107,7 @@ const emit = defineEmits(['buy-credits']);
 
   <v-button
     unstyled
-    class="p-1 ml-4 hidden max-h-[4rem] rounded-full pr-2 transition-colors duration-200 hover:bg-[#39363F] md:block"
+    class="ml-4 hidden max-h-[4rem] rounded-full p-1 pr-2 transition-colors duration-200 hover:bg-[#39363F] md:block"
     @click="openDialog('rootMenu')"
   >
     <v-avatar tag="span">
@@ -152,22 +160,6 @@ const emit = defineEmits(['buy-credits']);
           name="i-heroicons-chevron-up-down"
         />
       </ProfileInfoTile>
-      <div v-else>
-        <v-text
-          variant="subtitle-2"
-          class="capitalize !text-[#344054]"
-        >
-          <pre>
-          activeOrg: {{ activeOrg }}
-        </pre
-          >
-
-          <pre>
-          user: {{ user }}
-        </pre
-          >
-        </v-text>
-      </div>
 
       <v-divider />
 
@@ -245,7 +237,6 @@ const emit = defineEmits(['buy-credits']);
   >
     <TeamSwitcher
       :user="user"
-      :org-memberships="orgMemberships"
       :org-invites="orgInvites"
       :active-org="activeOrg"
       @click:header-button="openDialog('rootMenu')"

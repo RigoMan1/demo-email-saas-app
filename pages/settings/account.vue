@@ -73,7 +73,7 @@ const teamNameSchema = object({
 
 const { execute: renameTeam, pending: renameTeamLoading } = useAsyncClerk(
   async (name: string, resetField: any) => {
-    await activeOrg?.value?.organization.update({ name });
+    await state.organization?.update({ name });
 
     resetField('name');
   },
@@ -93,7 +93,7 @@ const emailSchema = object({
 
 const { execute: sendInvite, pending: sendInviteLoading } = useAsyncClerk(
   async (email: string, resetField: any) => {
-    await activeOrg?.value?.organization.inviteMember({
+    await state.organization?.inviteMember({
       emailAddress: email,
       role: 'basic_member',
     });
@@ -156,8 +156,8 @@ const { execute: removeMember, pending: removeMemberLoading } = useAsyncClerk(
 // Leave team
 const { execute: leaveTeam, pending: leaveTeamLoading } = useAsyncClerk(
   async () => {
-    if (activeOrg?.value?.organization.id) {
-      await user?.value?.leaveOrganization(activeOrg?.value?.organization.id);
+    if (state.organization?.id) {
+      await user?.value?.leaveOrganization(state.organization?.id);
 
       closeDialog('leaveTeamConfirm');
     }
@@ -174,7 +174,7 @@ const { execute: leaveTeam, pending: leaveTeamLoading } = useAsyncClerk(
 // Delete team
 const { execute: deleteTeam, pending: deleteTeamLoading } = useAsyncClerk(
   async () => {
-    await activeOrg?.value?.organization.destroy();
+    await state.organization?.destroy();
 
     closeDialog('deleteTeamConfirm');
   },
