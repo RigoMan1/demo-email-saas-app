@@ -27,13 +27,12 @@ export const useClerkStore = defineStore('clerkStore', () => {
   const activeOrgMemberships = ref<OrganizationMembershipResource[]>();
   const activeOrgPendingInvites = ref<OrganizationInvitationResource[]>();
 
-  const isUserDataStale = ref(true);
-  const isOrgDataStale = ref(true);
+  let isUserDataStale = true;
+  let isOrgDataStale = true;
 
   async function fetchUserOrgData() {
-    console.log('👤invoked:fetchUserOrgData');
-    if (!isUserDataStale.value) return;
-    console.log('👤updating:fetchUserOrgData');
+    if (!isUserDataStale) return;
+
     try {
       const [orgInvitesResult, orgMembershipsResult] = await Promise.all([
         user.value?.getOrganizationInvitations(),
@@ -43,16 +42,14 @@ export const useClerkStore = defineStore('clerkStore', () => {
       orgInvites.value = orgInvitesResult;
       orgMemberships.value = orgMembershipsResult;
 
-      isUserDataStale.value = false;
+      isUserDataStale = false;
     } catch (error) {
       console.error('Failed to load user organization data:', error);
     }
   }
 
   async function fetchActiveOrgData() {
-    console.log('🏢invoked:fetchActiveOrgData');
-    if (!isOrgDataStale.value || !activeOrg.value?.organization) return;
-    console.log('🏢updating:fetchActiveOrgData');
+    if (!isOrgDataStale || !activeOrg.value?.organization) return;
 
     try {
       const [memberships, pendingInvites] = await Promise.all([
@@ -63,20 +60,19 @@ export const useClerkStore = defineStore('clerkStore', () => {
       activeOrgMemberships.value = memberships;
       activeOrgPendingInvites.value = pendingInvites;
 
-      isOrgDataStale.value = false;
+      isOrgDataStale = false;
     } catch (error) {
       console.error('Failed to load active organization data:', error);
     }
   }
 
   function setActiveOrg(orgId: string | undefined) {
-    console.log('invoked:setActiveOrg');
     return setActive.value!({ organization: orgId || null });
   }
 
   function updateActiveOrg() {
-    console.log('invoked:updateActiveOrg');
     const orgId = auth.orgId.value;
+
     activeOrg.value =
       orgMemberships.value?.find((org) => org.organization.id === orgId) ||
       null;
@@ -87,7 +83,8 @@ export const useClerkStore = defineStore('clerkStore', () => {
   async function createOrg(name: string) {
     try {
       const newOrg = await createOrganization({ name });
-      console.log('Organization created:', newOrg);
+
+      await fetchUserOrgData();
       setActiveOrg(newOrg.id);
     } catch (error) {
       console.error('Failed to create organization:', error);
@@ -106,23 +103,39 @@ export const useClerkStore = defineStore('clerkStore', () => {
     { immediate: true }
   );
 
+  const resetCooldown = 1000;
+
+  let canCallResetUserStale = true;
+  let canCallResetOrgStale = true;
+
   function resetUserStale() {
-    console.log('🔁user data: reset flag');
-    isUserDataStale.value = true;
+    if (canCallResetUserStale) {
+      isUserDataStale = true;
+      canCallResetUserStale = false;
+      setTimeout(() => {
+        canCallResetUserStale = true;
+      }, resetCooldown);
+    }
   }
 
   function resetOrgStale() {
-    console.log('🔁org data: reset flag');
-    isOrgDataStale.value = true;
+    if (canCallResetOrgStale) {
+      isOrgDataStale = true;
+      canCallResetOrgStale = false;
+      setTimeout(() => {
+        canCallResetOrgStale = true;
+      }, resetCooldown);
+    }
   }
+
   // watch:change active org
   watch(auth.orgId, updateActiveOrg);
   // watch:reset stale flags when data is updated
   watch(() => state.user?.updatedAt, resetUserStale);
   watch(() => state.organization?.updatedAt, resetOrgStale);
   // watch:update data when stale
-  watch(isUserDataStale, (stale) => stale && fetchUserOrgData());
-  watch(isOrgDataStale, (stale) => stale && fetchActiveOrgData());
+  watch(() => isUserDataStale,(stale) => stale && fetchUserOrgData()); // prettier-ignore
+  watch(() => isOrgDataStale,(stale) => stale && fetchActiveOrgData()); // prettier-ignore
 
   return {
     auth,
