@@ -113,6 +113,7 @@ const { isOverDropZone } = useDropZone(fileInputDropZone, onDrop);
   <v-dialog
     width="480px"
     content-class="rounded-lg bg-white p-6 shadow-md"
+    persistent
   >
     <div>
       <v-heading-3>Upload your email list(s) to verify</v-heading-3>

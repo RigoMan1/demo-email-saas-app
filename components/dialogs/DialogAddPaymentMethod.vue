@@ -64,6 +64,7 @@ onMounted(async () => {
   <v-dialog
     width="636px"
     eager
+    persistent
   >
     <simple-card
       title="Add Payment Method"
