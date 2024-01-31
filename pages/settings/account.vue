@@ -89,109 +89,117 @@ const { execute: deleteTeam, pending: deleteTeamLoading } = useAsyncClerk(
 </script>
 
 <template>
-  <vee-form
-    v-slot="{ values, handleSubmit, resetField }"
-    :validation-schema="teamNameSchema"
-  >
+  <template v-if="!activeOrg">
     <settings-card
-      :loading="renameTeamLoading"
       title="Account"
-      :hide-footer="!values.name?.length"
-      @click:primary-action="
-        handleSubmit(() => renameTeam(values.name, resetField))
-      "
-      @click:secondary-action="resetField('name')"
+      hide-footer
     >
-      <vee-text-field
-        label="Company Name"
-        name="name"
-      />
+      <v-text> Select a team to view and manage its members. </v-text>
     </settings-card>
-  </vee-form>
+  </template>
 
-  <settings-card
-    v-if="activeOrg"
-    :title="state.organization?.name || ''"
-  >
-    <template #header-actions>
-      <div class="flex space-x-2">
-        <v-button
-          text="Leave"
-          prepend-icon="i-heroicons-arrow-left-on-rectangle"
-          color="light"
-          variant="outlined"
-          size="sm"
-          @click="openDialog('leaveTeamConfirm')"
-        />
-        <v-button
-          v-if="activeOrg.role === 'admin'"
-          text="Delete"
-          prepend-icon="i-heroicons-trash"
-          color="error"
-          variant="outlined"
-          size="sm"
-          @click="openDialog('deleteTeamConfirm')"
-        />
-      </div>
-    </template>
+  <template v-if="activeOrg">
     <vee-form
       v-slot="{ values, handleSubmit, resetField }"
-      :validation-schema="emailSchema"
+      :validation-schema="teamNameSchema"
     >
-      <vee-text-field
-        label="Invite New Member"
-        name="email"
-        prepend-inner="i-heroicons-solid-envelope"
+      <settings-card
+        :loading="renameTeamLoading"
+        title="Account"
+        :hide-footer="!values.name?.length"
+        @click:primary-action="
+          handleSubmit(() => renameTeam(values.name, resetField))
+        "
+        @click:secondary-action="resetField('name')"
       >
-        <template #appendOuter>
-          <v-button
-            :loading="sendInviteLoading"
-            size="sm"
-            @click.prevent="
-              handleSubmit(() => sendInvite(values.email, resetField))
-            "
-          >
-            <span class="hidden sm:block">send invite</span>
-            <v-icon
-              class="sm:!hidden"
-              name="i-heroicons-paper-airplane"
-            />
-          </v-button>
-        </template>
-      </vee-text-field>
+        <vee-text-field
+          label="Company Name"
+          name="name"
+        />
+      </settings-card>
     </vee-form>
 
-    <template #footer>
-      <div class="w-full">
-        <profile-info-tile
-          v-for="member in activeOrgMemberships"
-          :key="member.id"
-          :member="member"
-        >
-          <team-member-menu
-            :member="member"
-            :disabled="
-              user?.id === member.publicUserData.userId ||
-              activeOrg?.role !== 'admin'
-            "
-            @clerk-error="handleClerkError"
+    <settings-card :title="state.organization?.name || ''">
+      <template #header-actions>
+        <div class="flex space-x-2">
+          <v-button
+            text="Leave"
+            prepend-icon="i-heroicons-arrow-left-on-rectangle"
+            color="light"
+            variant="outlined"
+            size="sm"
+            @click="openDialog('leaveTeamConfirm')"
           />
-        </profile-info-tile>
+          <v-button
+            v-if="activeOrg.role === 'admin'"
+            text="Delete"
+            prepend-icon="i-heroicons-trash"
+            color="error"
+            variant="outlined"
+            size="sm"
+            @click="openDialog('deleteTeamConfirm')"
+          />
+        </div>
+      </template>
+      <vee-form
+        v-slot="{ values, handleSubmit, resetField }"
+        :validation-schema="emailSchema"
+      >
+        <vee-text-field
+          label="Invite New Member"
+          name="email"
+          prepend-inner="i-heroicons-solid-envelope"
+        >
+          <template #appendOuter>
+            <v-button
+              :loading="sendInviteLoading"
+              size="sm"
+              @click.prevent="
+                handleSubmit(() => sendInvite(values.email, resetField))
+              "
+            >
+              <span class="hidden sm:block">send invite</span>
+              <v-icon
+                class="sm:!hidden"
+                name="i-heroicons-paper-airplane"
+              />
+            </v-button>
+          </template>
+        </vee-text-field>
+      </vee-form>
 
-        <profile-info-tile
-          v-for="member in activeOrgPendingInvites"
-          :key="member.id"
-          :member-pending="member"
-        >
-          <team-member-menu
+      <template #footer>
+        <div class="w-full">
+          <profile-info-tile
+            v-for="member in activeOrgMemberships"
+            :key="member.id"
             :member="member"
-            is-pending
-            @clerk-error="handleClerkError"
-          />
-        </profile-info-tile>
-      </div>
-    </template>
-  </settings-card>
+          >
+            <team-member-menu
+              :member="member"
+              :disabled="
+                user?.id === member.publicUserData.userId ||
+                activeOrg?.role !== 'admin'
+              "
+              @clerk-error="handleClerkError"
+            />
+          </profile-info-tile>
+
+          <profile-info-tile
+            v-for="member in activeOrgPendingInvites"
+            :key="member.id"
+            :member-pending="member"
+          >
+            <team-member-menu
+              :member="member"
+              is-pending
+              @clerk-error="handleClerkError"
+            />
+          </profile-info-tile>
+        </div>
+      </template>
+    </settings-card>
+  </template>
 
   <!-- dialogs -->
   <dialog-alert
